@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#14251f"><title>Ôn tập Quốc phòng · Trạm học 01</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" aria-label="Trang chủ"><span class="brand-mark">Q</span><span><b>QUỐC PHÒNG</b><small>TRẠM ÔN TẬP SỐ 01</small></span></a>
+    <div class="side-label">KHÔNG GIAN HỌC</div>
+    <nav class="nav-list" aria-label="Chủ đề">
+      <button class="nav-item active" data-topic="all"><span class="nav-icon">◈</span><span>Tổng quan</span><span class="nav-count">10</span></button>
+      <button class="nav-item" data-topic="chien-tranh"><span class="nav-icon">✳</span><span>Chiến tranh & tư tưởng</span></button>
+      <button class="nav-item" data-topic="quoc-phong"><span class="nav-icon">⌂</span><span>Quốc phòng toàn dân</span></button>
+      <button class="nav-item" data-topic="luc-luong"><span class="nav-icon">⟡</span><span>Lực lượng vũ trang</span></button>
+      <button class="nav-item" data-topic="bien-gioi"><span class="nav-icon">⌁</span><span>Biển đảo & biên giới</span></button>
+      <button class="nav-item" data-topic="an-ninh"><span class="nav-icon">◎</span><span>An ninh & xã hội</span></button>
+    </nav>
+    <div class="sidebar-bottom"><div class="mini-card"><span class="mini-star">✦</span><p>Học chắc từng ý.<br><b>Vững vàng từng câu.</b></p><span class="mini-line"></span><small>GỢI NHỚ · HIỂU · VẬN DỤNG</small></div><div class="side-footer">BỘ ĐỀ CƯƠNG HỌC PHẦN I<br>Ôn tập chủ động · 2026</div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button class="mobile-menu" id="menuBtn" aria-label="Mở danh mục">☰</button><div class="crumb">KHO HỌC LIỆU <span>/</span> <b id="crumbTitle">TỔNG QUAN</b></div><div class="top-right"><span class="status-dot"></span> CHẾ ĐỘ TỰ HỌC <span class="avatar">HV</span></div></header>
+    <section class="hero"><div class="hero-copy"><div class="eyebrow"><span class="eyebrow-line"></span> HỌC PHẦN I · KIẾN THỨC CỐT LÕI</div><h1>Hiểu sâu để<br><em>vững vàng.</em></h1><p>Hệ thống hóa kiến thức Quốc phòng – An ninh qua những câu hỏi ngắn, rõ trọng tâm và có giải thích.</p><button class="primary-btn" id="startBtn">Bắt đầu ôn tập <span>↗</span></button></div><div class="hero-art"><div class="art-ring ring-one"></div><div class="art-ring ring-two"></div><div class="art-cross">+</div><div class="art-label label-top">HỌC · HIỂU · NHỚ</div><div class="art-center"><span>01</span><small>FIELD<br>NOTES</small></div><div class="art-label label-bottom">TRI THỨC LÀ SỨC MẠNH</div><div class="art-coord">21°01' N<br>105°51' E</div></div><div class="hero-index">01 — 10</div></section>
+    <section class="dashboard"><div class="section-heading"><div><div class="eyebrow muted">LỘ TRÌNH CỦA BẠN</div><h2>Ôn tập theo chủ đề</h2></div><button class="text-btn" id="shuffleBtn">Trộn câu hỏi <span>⤨</span></button></div>
+      <div class="topic-grid">
+        <button class="topic-card olive" data-topic="chien-tranh"><span class="topic-num">01 / 02</span><span class="topic-symbol">✳</span><span class="topic-title">Chiến tranh<br>& tư tưởng</span><span class="topic-meta">Bài 1 · Bài 3 <i>→</i></span><span class="card-decor">01</span></button>
+        <button class="topic-card sand" data-topic="quoc-phong"><span class="topic-num">03 / 04</span><span class="topic-symbol">⌂</span><span class="topic-title">Quốc phòng<br>toàn dân</span><span class="topic-meta">Bài 2 · Bài 5 <i>→</i></span><span class="card-decor">02</span></button>
+        <button class="topic-card rust" data-topic="luc-luong"><span class="topic-num">05 / 08</span><span class="topic-symbol">⟡</span><span class="topic-title">Lực lượng<br>vũ trang</span><span class="topic-meta">Bài 4 · Bài 8 <i>→</i></span><span class="card-decor">03</span></button>
+        <button class="topic-card blue" data-topic="bien-gioi"><span class="topic-num">06 / 07</span><span class="topic-symbol">⌁</span><span class="topic-title">Biển đảo<br>& biên giới</span><span class="topic-meta">Bài 6 · Bài 7 <i>→</i></span><span class="card-decor">04</span></button>
+        <button class="topic-card dark" data-topic="an-ninh"><span class="topic-num">09 / 10</span><span class="topic-symbol">◎</span><span class="topic-title">An ninh<br>& xã hội</span><span class="topic-meta">Bài 9 · Bài 10 <i>→</i></span><span class="card-decor">05</span></button>
+      </div>
+    </section>
+    <section class="quiz-area" id="quizArea"><div class="quiz-heading"><div><div class="eyebrow muted">KIỂM TRA NHANH · 10 CÂU</div><h2>Thử sức ngay</h2></div><div class="quiz-tools"><span class="question-counter" id="counter">01 <i>/ 10</i></span><button class="icon-btn" id="resetBtn" aria-label="Làm lại" title="Làm lại">↻</button></div></div>
+      <div class="quiz-card"><div class="quiz-progress"><span id="progressFill"></span></div><div class="question-top"><span class="tag" id="questionTag">BÀI 1 · TƯ TƯỞNG</span><span class="q-number" id="qNumber">CÂU HỎI 01</span></div><h3 id="questionText">Đang tải câu hỏi…</h3><div class="answer-list" id="answerList"></div><div class="feedback" id="feedback" aria-live="polite"></div><div class="quiz-bottom"><span class="hint"><span>↳</span> Chọn một đáp án phù hợp nhất</span><button class="next-btn" id="nextBtn" disabled>Tiếp theo <span>→</span></button></div></div>
+      <div class="quiz-footnote"><span>✦</span> Mỗi câu trả lời đúng là một bước tiến gần hơn đến sự tự tin.</div>
+    </section>
+    <footer><span>TRẠM ÔN TẬP SỐ 01</span><span>ĐƯỢC THIẾT KẾ ĐỂ HỌC CHỦ ĐỘNG <b>✳</b></span></footer>
+  </main>
+</div><div class="toast" id="toast"></div><script src="app.js"></script></body></html>
