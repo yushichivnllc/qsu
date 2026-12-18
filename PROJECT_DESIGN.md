@@ -1,50 +1,78 @@
-# Ôn Phòng — product and redesign brief
+# Ôn Phòng — product and design notes
 
-## Repository reality and scope
+## Product scope
 
-This is a static Vietnamese Quốc phòng–An ninh quiz app, not a 60k-line application. The tracked app consists of a small HTML shell, a compact vanilla-JavaScript controller, multiple CSS experiments, and a Markdown question bank. Current working counts: `app.js` 62 physical lines (roughly 325 whitespace-separated tokens), `index.html` 10 physical lines, all CSS about 244 physical lines, and `src/ques.md` 15,003 lines. The Markdown bank dominates the repository; line count is not implementation complexity.
+A static Vietnamese study app for the two GDQP-AN modules requested:
 
-## Existing user-facing capabilities (feature inventory)
+- **Học phần I:** Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam (11 lessons).
+- **Học phần II:** Công tác quốc phòng và an ninh (7 lessons).
 
-1. Download and parse a Markdown bank of exactly 1,000 questions.
-2. Require four options, a keyed answer, topic/lesson/source metadata, and an explanation for every question.
-3. Choose 30-, 50-, or 60-question sessions.
-4. Filter by topic or use the full bank.
-5. Randomize by source knowledge so variants of one fact are not repeated in a session.
-6. Select an answer once, reveal correct/incorrect feedback and an explanation, then continue.
-7. Skip a question, track session score/progress, and display a completion summary.
-8. Start another session, return to setup, and persist session totals locally.
-9. Provide responsive navigation and a mobile layout.
+The browser reads the question bank from Markdown, filters by module/topic, assembles a session, reveals an explanation after one answer, tracks progress, and saves optional aggregate statistics locally.
 
-## Functional design before visual redesign
+## Content model and transparent count
 
-- Keep quiz state explicit: bank → setup → active question → feedback → next question → result. Do not mix rendering with persistence or parser rules.
-- Treat bank loading and local storage as fallible inputs. Show a recoverable message rather than leaving a disabled start control or throwing during result rendering.
-- Build rounds from grouped source IDs in one pass; handle empty topic pools and invalid round sizes before drawing.
-- Maintain answer locking, score, skipped count, and progress as invariants; avoid division by zero and duplicate submissions.
-- Preserve keyboard and assistive-technology feedback: focus the first question on launch, announce feedback and result, and make focus states visible.
+`src/facts.tsv` contains 300 concise source anchors across all 18 lessons. `scripts/build_question_bank.py` turns each anchor into 20 assessment forms, generating 6,000 Markdown items in `src/ques.md`:
 
-## Reverse failure analysis (pre-mortem)
+- 4 × Ghi nhớ
+- 4 × Nhận diện
+- 4 × Đảo chiều
+- 4 × Liên hệ tình huống
+- 4 × Ghép nối
 
-| Failure mode | Early signal | Prevention / recovery |
-| --- | --- | --- |
-| The bank fails to load or Markdown drifts | Start stays unavailable; parser throws | Validate HTTP status and exact question count/shape; show an actionable retry message; keep the parser deterministic. |
-| A topic has no eligible questions | A blank/zero-question session or NaN score | Check pool size before launch and keep the learner in setup with a clear notice. |
-| Browser storage is malformed, blocked, or full | Result screen crashes after a completed quiz | Parse storage defensively; treat stats as optional; never prevent result display when persistence fails. |
-| CSS experiments override each other | A theme change appears partially applied | Put the active theme in one final stylesheet; use scoped tokens and remove competing legacy links only after verifying layout. |
-| A quiz launch hides content but does not focus the question | Keyboard users remain at the start button | Move focus to the question heading and restore focus/scroll when returning to setup. |
-| The visuals reduce contrast or obscure controls | Controls look stylish but labels/states are hard to read | Keep contrast, visible focus, status text, mobile tap targets, and reduced-motion behavior as acceptance criteria. |
+The Markdown and README state that 6,000 is an item/variant count, not 6,000 independent factual claims. The app's sampler chooses distinct source anchors before drawing a second variant from an anchor. A topic-only session can contain more questions than unique anchors, so it can revisit an anchor with another variant while never repeating the same question ID inside the round.
 
-## Visual direction from the MARBLEX reference
+The generator and checker validate IDs/counts, module/lesson mapping, 4 unique options, answer keys, explanations, references, anchor groups, and question-form distribution. Those checks establish format and bookkeeping only; they cannot independently certify doctrinal, historical, or legal truth. Course-specific facts should be checked against an instructor's assigned material and official current texts.
 
-- White/off-white canvas, oversized rounded black display lettering, playful green accent, hand-drawn mascot energy, and confident pill-shaped calls to action.
-- Translate the spirit—not the unrelated crypto/gaming content—into the study experience: friendly subject labels, expressive oversized “ÔN PHÒNG” wordmark, lively green progress, rounded topic cards, and simple illustrated study steps.
-- Keep the quiz itself calmer than the landing page: white card, black text, green active/positive states, clear red error state, ample spacing, and restrained decoration.
+## Curriculum and freshness rule
+
+The base curriculum map is the higher-education program under **Thông tư 05/2020/TT-BGDĐT**: HP I has 11 listed contents and 45 periods; HP II has 7 contents and 30 periods. The November 2026 MOET publication found during research is a draft for consultation, not treated as an effective replacement. Check for a final instrument before updating the app's baseline. Full source and currency notes are in `docs/RESEARCH_NOTES.md`.
+
+## User journey
+
+1. See an upbeat but legible poster-style hero and an honest overview of the bank.
+2. Pick both modules, HP I, or HP II; optionally pick one lesson or search the lesson map.
+3. Choose 30, 50, 60, or 100 questions. Topic pools draw variants if the requested session exceeds the number of unique anchors.
+4. Answer each question once, see a visual state plus text explanation, or skip.
+5. Review the result, replay the current selection, or return to setup.
+6. Open Settings at any time to switch among Tím bứt phá, Vàng tốc độ, and Cam rực lửa. Theme choice persists locally.
+
+## Visual direction from the supplied image
+
+Three bright panels (purple, yellow, orange) on white use heavy black outlines, rounded corners, offset shadows, oversized condensed lettering, sticker-like labels, and small hand-drawn comic motifs. The site translates the treatment into an original inline study illustration, star/speech-bubble marks, outlined cards, and three theme palettes. It does not reuse the source brand or mascot.
+
+The quiz interface intentionally reduces decoration: white answer cards, readable body copy, explicit selected/correct/incorrect text, and visible focus states. No third-party fonts or image requests are needed.
+
+## State model
+
+`bank load → setup → active question → feedback → next question → result`
+
+Important invariants:
+
+- Bank loading and storage are fallible. A failed request shows an error and retry action; storage never blocks the result screen.
+- A topic must resolve to a non-empty bank pool before launch.
+- A question locks after one selection. Score increments at most once; skip increments separately.
+- Session size is bounded by distinct Markdown question items in the chosen pool; no duplicate question IDs occur in one session.
+- Progress uses a non-zero denominator and reaches 100% on completion.
+- Focus moves to the question at launch and subsequent questions; reduced-motion settings are honored.
+
+## Reverse failure analysis
+
+| Failure mode | Prevention and recovery |
+|---|---|
+| Markdown drifts from the UI parser | Keep field labels stable; run `python3 scripts/build_question_bank.py --check`; show a recoverable load error. |
+| Bank count is mistaken for independent facts | Show 300 anchors ×20 forms in the README, bank header, and research notes. |
+| Stale curriculum is treated as current | Keep dated source notes; distinguish a draft from an effective instrument; verify the final publication before changing the map. |
+| A multiple-choice item has two plausible keys | Apply the reverse audit in `docs/RESEARCH_NOTES.md`; narrow the stem, improve distractors, or remove the item. |
+| Individual topic has fewer anchors than round size | Sample one per anchor first; fill with unique alternative forms only afterwards. |
+| Three themes create inconsistent contrast | Theme variables are centralized; text/focus/status use independent semantic colors and labels. |
+| Local storage is malformed or unavailable | Catch parse and write errors; keep counters optional. |
+| Mobile/keyboard access is lost | Semantic buttons, `aria-pressed`, a dialog, visible focus, reduced motion and 360px checks. |
 
 ## Acceptance checklist
 
-- The app loads exactly 1,000 valid questions and retains the original round/topic/feedback/result features.
-- Empty topics, malformed saved stats, and storage failures do not crash or create empty results.
-- Start opens the first question directly; return-to-setup and retry remain usable.
-- At 360px mobile and desktop widths, no horizontal overflow; question controls remain readable and keyboard-accessible.
-- Active design has one coherent set of tokens and no external font/image dependency.
+- Exactly 6,000 valid Markdown items, 3,600 HP I and 2,400 HP II; all 18 lessons represented.
+- Exactly 300 source anchors, 20 items per anchor, five balanced question types.
+- Every question has four unique options, one letter key, an explanation and a source note.
+- App setup, topic search/filter, theme switch, answer/skip/result/retry flows work.
+- No horizontal overflow at 360px; contrast and keyboard focus remain clear in all three themes.
+- `node --check app.js` and `python3 scripts/build_question_bank.py --check` pass.
