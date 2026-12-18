@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="vi" data-layout="sky">
+<html lang="vi" data-theme="poster">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e9f8f5">
+  <meta name="theme-color" content="#e2f4f1">
   <meta name="description" content="Ôn tập Giáo dục quốc phòng và an ninh với 6.000 biến thể có giải thích và nguồn, theo khung dự thảo 2026 cho Học phần I và II.">
   <title>Ôn Phòng — Học vui, nhớ dai</title>
   <link rel="preload" as="image" href="assets/poster-hero.jpg">
-  <link rel="stylesheet" href="styles/sky-study-poster.css?v=poster-3">
+  <link rel="stylesheet" href="styles/sky-study-poster.css?v=single-poster-2">
 </head>
 <body>
   <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
@@ -22,9 +22,7 @@
       <a href="#source-note">Nguồn</a>
     </nav>
     <div class="header-actions">
-      <button class="theme-trigger" id="layoutButton" type="button" aria-haspopup="dialog" aria-controls="layoutDialog">
-        <span aria-hidden="true">✦</span> Giao diện <b id="currentLayoutLabel">Poster</b>
-      </button>
+      <a class="header-cta" href="#practice">Bắt đầu ôn <span aria-hidden="true">→</span></a>
     </div>
     <button class="menu-toggle" id="menuToggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="mainNav">☰</button>
   </header>
@@ -35,6 +33,7 @@
       <div class="poster-copy">
         <p class="poster-kicker"><span class="poster-vol">VOL. 01</span><span>GDQP-AN · 2026</span></p>
         <h1 id="heroTitle">HỌC VUI.<br><span>NHỚ DAI.</span></h1>
+        <p class="poster-hand" aria-hidden="true">mỗi ngày một chút</p>
         <p class="poster-sub">Một trang mỗi ngày.<br>Một nguồn rõ ràng.</p>
         <a class="hero-search" href="#practice">
           <span class="hero-search-label">BẮT ĐẦU</span>
@@ -43,7 +42,7 @@
         </a>
         <p class="poster-proof"><b id="questionCountIntro">6.000</b> biến thể <span>·</span> 17 chủ đề</p>
       </div>
-      <div class="poster-art" aria-hidden="true"><img src="assets/poster-hero.jpg" alt="" fetchpriority="high" decoding="async"></div>
+      <div class="poster-art" aria-hidden="true"><img class="poster-photo" src="assets/poster-hero.jpg" alt="" fetchpriority="high" decoding="async"></div>
     </section>
 
     <p class="draft-notice page-section" id="source-note" role="note"><span class="notice-icon" aria-hidden="true">i</span><span><strong>Lưu ý nguồn:</strong> nội dung theo <b>dự thảo</b> chương trình GDQP-AN của Bộ GDĐT (11/2026), chưa phải văn bản đang có hiệu lực. Hãy đối chiếu thông tư ban hành và đề cương của trường trước kỳ thi.</span></p>
@@ -152,19 +151,8 @@
     <a href="#home" class="to-top">Lên đầu trang ↑</a>
   </footer>
 
-  <dialog class="theme-dialog layout-dialog" id="layoutDialog" aria-labelledby="layoutTitle">
-    <form method="dialog" class="theme-dialog-inner">
-      <div class="theme-dialog-heading"><div><p class="section-kicker">BA BỐ CỤC</p><h2 id="layoutTitle">Chọn không gian học</h2><p>Đổi bố cục và phong cách hiển thị, không chỉ đổi màu.</p></div><button class="dialog-close" id="closeLayouts" type="button" aria-label="Đóng cài đặt bố cục">×</button></div>
-      <div class="theme-choices" role="group" aria-label="Các bố cục giao diện">
-        <button class="theme-choice layout-choice" type="button" data-layout-choice="sky" aria-pressed="true"><span class="layout-swatch layout-swatch-sky" aria-hidden="true"><i></i><i></i><i></i></span><span class="layout-choice-copy"><b>Poster</b><small>Nền lưới cyan · tiêu đề lớn · minh họa sách 3D</small></span><span class="theme-check" aria-hidden="true">✓</span></button>
-        <button class="theme-choice layout-choice" type="button" data-layout-choice="editorial" aria-pressed="false"><span class="layout-swatch layout-swatch-editorial" aria-hidden="true"><i></i><i></i><i></i></span><span class="layout-choice-copy"><b>Bài học</b><small>Trang tạp chí hồng–xanh · module ngang · đáp án hai cột</small></span><span class="theme-check" aria-hidden="true">✓</span></button>
-        <button class="theme-choice layout-choice" type="button" data-layout-choice="focus" aria-pressed="false"><span class="layout-swatch layout-swatch-focus" aria-hidden="true"><i></i><i></i><i></i></span><span class="layout-choice-copy"><b>Tập trung</b><small>Trang worksheet xanh nhạt · gọn · một cột đáp án</small></span><span class="theme-check" aria-hidden="true">✓</span></button>
-      </div>
-      <p class="theme-footnote">Lựa chọn được lưu trên thiết bị này. Cả ba bố cục giữ bàn phím, focus và reduced motion.</p>
-    </form>
-  </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=poster-3" defer></script>
+  <script src="app.js?v=single-poster-2" defer></script>
 </body>
 </html>

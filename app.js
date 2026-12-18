@@ -37,11 +37,7 @@ const TOPICS = [
   { id: 'hp2-07', module: 'hp2', lesson: 7, hours: 4, title: 'An ninh phi truyền thống và các mối đe dọa an ninh phi truyền thống ở Việt Nam', short: 'An ninh phi truyền thống' }
 ];
 
-const LAYOUTS = [
-  { id: 'sky', name: 'Poster', short: 'Poster', description: 'Nền lưới cyan, tiêu đề lớn, minh họa sách 3D và quiz có thanh bên.', color: '#e9f8f5' },
-  { id: 'editorial', name: 'Bài học', short: 'Sách', description: 'Trang tạp chí hồng–xanh, module ngang và đáp án hai cột.', color: '#fff3f8' },
-  { id: 'focus', name: 'Tập trung', short: 'Gọn', description: 'Trang worksheet xanh nhạt, gọn và một cột đáp án.', color: '#f1f8ff' }
-];
+const THEME_ID = 'poster';
 const STATUS_SHORT = { draft: 'Dự thảo', law: 'Nguồn luật đã đối chiếu', review: 'Cần đề cương xác nhận', practice: 'Hướng dẫn thực hành' };
 const TYPE_ROTATION = ['Ghi nhớ', 'Nhận diện', 'Đảo chiều', 'Liên hệ', 'Ghép nối'];
 const EXPECTED_QUESTION_COUNT = 6000;
@@ -482,25 +478,6 @@ function showToast(message) {
   toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 2300);
 }
 
-function applyLayout(layoutId, persist = true) {
-  const layout = LAYOUTS.find((item) => item.id === layoutId) || LAYOUTS[0];
-  document.documentElement.dataset.layout = layout.id;
-  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
-  if (themeColorMeta) themeColorMeta.setAttribute('content', layout.color);
-  document.querySelectorAll('.layout-choice').forEach((button) => {
-    button.setAttribute('aria-pressed', String(button.dataset.layoutChoice === layout.id));
-  });
-  if ($('currentLayoutLabel')) $('currentLayoutLabel').textContent = layout.short;
-  if (persist) {
-    try {
-      localStorage.setItem('onphong.layout', layout.id);
-    } catch (error) {
-      console.warn('Không lưu được bố cục:', error);
-    }
-  }
-  return layout;
-}
-
 function bindControls() {
   document.querySelectorAll('.module-card').forEach((button) => {
     button.addEventListener('click', () => {
@@ -524,23 +501,6 @@ function bindControls() {
       selectedMode = Number(button.dataset.count);
       updateSelection();
     });
-  });
-  document.querySelectorAll('.layout-choice').forEach((button) => {
-    button.addEventListener('click', () => {
-      applyLayout(button.dataset.layoutChoice);
-      showToast(`Đã chuyển sang bố cục ${LAYOUTS.find((item) => item.id === button.dataset.layoutChoice).name}.`);
-    });
-  });
-
-  $('layoutButton').addEventListener('click', () => {
-    const dialog = $('layoutDialog');
-    if (typeof dialog.showModal === 'function') dialog.showModal();
-    else dialog.setAttribute('open', '');
-  });
-  $('closeLayouts').addEventListener('click', () => {
-    const dialog = $('layoutDialog');
-    if (typeof dialog.close === 'function') dialog.close();
-    else dialog.removeAttribute('open');
   });
   $('startExam').addEventListener('click', () => {
     if (!bank.length || bankState === 'error') initializeBank();
@@ -633,13 +593,7 @@ async function initializeBank() {
 }
 
 function initialize() {
-  try {
-    const savedLayout = localStorage.getItem('onphong.layout');
-    applyLayout(savedLayout || 'sky', false);
-  } catch (error) {
-    console.warn('Không đọc được cài đặt bố cục:', error);
-    applyLayout('sky', false);
-  }
+  document.documentElement.dataset.theme = THEME_ID;
   createTopicCards();
   bindControls();
   initializeBank();
@@ -648,6 +602,6 @@ function initialize() {
 // Export pure parser/sampler functions for the repository's Node tests. The
 // browser initializes only when a document exists.
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { MODULES, TOPICS, LAYOUTS, parseQuestionBank, validateBank, chooseRoundQuestions, applyLayout };
+  module.exports = { MODULES, TOPICS, THEME_ID, parseQuestionBank, validateBank, chooseRoundQuestions };
 }
 if (typeof document !== 'undefined') initialize();

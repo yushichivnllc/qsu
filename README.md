@@ -64,17 +64,15 @@ Each source anchor carries one of four statuses:
 
 This distinction is intentional. The repository does **not** claim that all 300 anchors have been independently certified by a subject-matter expert. See [`docs/CONTENT_AUDIT.md`](docs/CONTENT_AUDIT.md) for the reverse audit and remaining review work.
 
-## Three independent layouts
+## One unified poster theme
 
-The header's **Giao diện** setting switches complete presentation systems, not just palettes:
+The app now has **one fixed theme**, not a theme or layout picker. The header's **Bắt đầu ôn** action leads directly to practice setup; there is no `Giao diện` dialog and no `onphong.layout` preference.
 
-1. **Poster / Sky** — a cyan graph-paper background, oversized headline, original 3D book/paper illustration, search-style CTA, spacious module cards and a quiz sidebar.
-2. **Bài học / Editorial** — pink–cyan magazine rows with horizontal module cards on desktop, compact cards on mobile and a two-column quiz answer layout.
-3. **Tập trung / Focus** — a compact blue worksheet with larger question text, one answer column, no hero art and no quiz sidebar.
+The unified **Poster** theme uses a cyan graph-paper canvas, a soft diagonal light wash, oversized deep-teal typography, a handwritten accent, original dimensional book/paper illustrations, yellow flower and pink butterfly details, a search-style CTA, spacious module cards and a quiz sidebar. The same visual language continues through the quiz and result screens.
 
-The selection is saved under `onphong.layout` with `try/catch`; storage failure does not block the app. All layouts retain keyboard focus, text labels for correct/incorrect states, responsive rules, and `prefers-reduced-motion` support. Only `styles/sky-study-poster.css` is loaded by `index.html`; the other root CSS files are unreferenced experiments and must not be loaded together.
+Only `styles/sky-study-poster.css` is loaded by `index.html`; the other root CSS files are unreferenced experiments and must not be loaded together. The theme retains keyboard focus, text labels for correct/incorrect states, responsive rules, and `prefers-reduced-motion` support.
 
-The supplied reference image informed the graph-paper grid, oversized dark typography, dimensional green books and floating papers, yellow flower, pink butterfly and search-like action bar. The app does not copy the TikTok/Douyin logo, Chinese wording or exact characters; the bundled poster illustrations are original local artwork.
+The supplied reference image informed the graph-paper grid, oversized dark typography, dimensional green books and floating papers, yellow flower, pink butterfly and search-like action bar. The app does not copy the reference's logo, Chinese wording, characters or brand identity; all bundled illustrations are original local artwork.
 
 ## Tests and checks
 
@@ -85,7 +83,7 @@ python3 -m unittest discover -s tests -p 'test_*.py' -v
 python3 scripts/build_question_bank.py --check
 ```
 
-The tests cover the 6,000-item parse, 300×20 grouping, 10+7 map, draft hours, distinct options, source statuses, explicit application pairs, sampler uniqueness, malformed-input rejection, and layout presets. A jsdom smoke test also passed bank loading, all 17 topic cards, layout persistence, answer/feedback, skip-to-result, failed-load recovery and retry. A headless Chromium pass covered all three layouts at 320, 360, 390, 768 and 1440px, poster-image loading and card geometry, horizontal overflow, answer feedback/source, keyboard dialog operation, topic search/selection and reduced motion. Structural validation is not proof of academic truth; the remaining content audit still requires subject-matter review.
+The tests cover the 6,000-item parse, 300×20 grouping, 10+7 map, draft hours, distinct options, source statuses, explicit application pairs, sampler uniqueness, malformed-input rejection, and the single fixed poster theme. A jsdom smoke test also passed bank loading, all 17 topic cards, answer/feedback, skip-to-result, failed-load recovery and retry. A headless Chromium pass covered the unified theme at 320, 360, 390, 768 and 1440px, local image loading and card geometry, horizontal overflow, answer feedback/source, keyboard navigation, topic search/selection and reduced motion. Structural validation is not proof of academic truth; the remaining content audit still requires subject-matter review.
 
 ## Reusable prompt and design notes
 

@@ -4,13 +4,13 @@
 
 ## 1. Ảnh tham chiếu và hướng thị giác
 
-Ảnh người dùng cung cấp có nền cyan với lưới giấy, tiêu đề lớn màu xanh đậm, minh họa sách–giấy 3D, hoa vàng, bướm hồng và thanh hành động giống ô tìm kiếm. Chỉ các đặc điểm trừu tượng được chuyển sang sản phẩm: nền lưới, typography đậm, minh họa dimensional và khoảng trắng thoáng.
+Ảnh tham chiếu mới nhất có nền cyan với lưới giấy, tiêu đề lớn màu xanh đậm, minh họa sách–giấy 3D, hoa vàng, bướm hồng và thanh hành động giống ô tìm kiếm. Chỉ các đặc điểm trừu tượng được chuyển sang sản phẩm: nền lưới, typography đậm, minh họa dimensional, điểm nhấn vàng–hồng và khoảng trắng thoáng.
 
-Không sao chép logo TikTok/Douyin, chữ tiếng Trung, nhân vật hoặc nhận diện thương hiệu chính xác. `assets/poster-hero.jpg`, `assets/poster-hp-both.jpg`, `assets/poster-hp1.jpg` và `assets/poster-hp2.jpg` là minh họa poster local nguyên bản; không tải font/ảnh ngoài. Ba bố cục được chọn là:
+Không sao chép logo, chữ, nhân vật hoặc nhận diện thương hiệu của ảnh tham chiếu. `assets/poster-hero.jpg`, `assets/poster-hp-both.jpg`, `assets/poster-hp1.jpg` và `assets/poster-hp2.jpg` là minh họa poster local nguyên bản. Không tải font/ảnh ngoài. Sản phẩm dùng **một theme Poster thống nhất**:
 
-- `sky`: nền lưới cyan, tiêu đề lớn, minh họa sách 3D, CTA dạng thanh tìm kiếm, card thoáng và quiz có thanh bên.
-- `editorial`: trang tạp chí hồng–cyan, module ngang trên desktop, quiz hai cột; mobile dùng card gọn thay vì tràn.
-- `focus`: worksheet xanh nhạt gọn hơn, chữ lớn, một cột câu trả lời, không hero art hoặc thanh bên.
+- Nền lưới cyan có ánh sáng chéo mềm, tiêu đề lớn, dòng viết tay phụ và minh họa sách 3D.
+- CTA dạng thanh tìm kiếm, card học phần thoáng và quiz có thanh bên.
+- Cùng một theme được dùng cho setup, quiz và kết quả; không có bộ chọn theme hoặc layout preference.
 
 `index.html` chỉ nạp `styles/sky-study-poster.css`. Các CSS thực nghiệm ở root không được nạp đồng thời.
 
@@ -24,7 +24,7 @@ Sau thay đổi:
 - `src/facts.tsv` có 300 dòng nguồn, 7 cột, gồm reference và `source_status`.
 - `src/ques.md` được sinh lại: 6.000 biến thể, 300 nhóm × 20, HP I 3.600/HP II 2.400.
 - Parser của app kiểm tra đủ 17 chủ đề, trạng thái nguồn, bốn lựa chọn và phân bổ câu.
-- Settings đổi `data-layout` giữa `sky`, `editorial`, `focus`; lựa chọn lưu tại `onphong.layout`.
+- `data-theme="poster"` được giữ cố định; không đọc/ghi `onphong.layout` và không có settings chọn theme.
 - Câu liên hệ dùng cặp `nhãn — nội dung` để giảm trường hợp nhiều nguyên tắc đúng cùng lúc; validator kiểm tra định dạng này.
 
 ## 3. Nguồn chương trình được chọn
@@ -109,7 +109,7 @@ TT05/2020, Hiến pháp 2013, Luật An ninh quốc gia 2004, Luật Biển Vi�
 4. **Đảo chiều lỗi:** reverse items yêu cầu một nhãn khớp một mô tả; kiểm tra nhãn trong cùng chủ đề là duy nhất.
 5. **Dự thảo bị trình bày như luật:** thêm cảnh báo ở header bank, landing, README và `source_status` cho từng câu.
 6. **Ý nền siêu dữ liệu/lệch chủ đề:** thay các câu hỏi lại tên chủ đề bằng nội dung đối tượng, phương pháp, nguyên tắc và điều khoản liên quan; rút các ý an ninh quốc gia khỏi chủ đề nền QP-AN khi không còn bài riêng trong map dự thảo.
-7. **Ba style chỉ đổi màu:** thêm ba bộ quy tắc cấu trúc riêng, preview trong dialog và kiểm tra `data-layout`.
+7. **Style chỉ đổi màu:** dùng một bộ token và component stylesheet chung cho toàn bộ setup, quiz và kết quả; kiểm tra `data-theme="poster"` và không tạo preset phụ.
 
 Sau rà soát, `facts.tsv` có **239 `review`, 41 `law`, 13 `draft`, 7 `practice`**. Con số này không phải chứng nhận học thuật; các ý `review` vẫn cần giảng viên/đề cương xác nhận.
 
@@ -124,4 +124,4 @@ node --test tests/app.test.js
 python3 -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
-Kết quả cục bộ: validator 6.000 câu/300 ý nền/17 chủ đề khớp bản tái tạo; 5 test Python và 5 test Node đạt. Smoke test jsdom đã kiểm tra tải bank, 17 chủ đề, ba bố cục, trả lời/giải thích, kết quả và phục hồi lỗi tải. Chromium đã kiểm tra trực quan cả ba bố cục tại 320/360/390/768/1440px, tải ảnh poster, geometry card, tương tác quiz/dialog/topic và reduced motion; server static trả HTTP 200 cho HTML, JS, CSS, Markdown và asset. Vẫn cần rà soát của giảng viên độc lập cho toàn bộ 239 ý nền `review`.
+Kết quả cục bộ: validator 6.000 câu/300 ý nền/17 chủ đề khớp bản tái tạo; 5 test Python và 5 test Node đạt. Smoke test jsdom đã kiểm tra tải bank, 17 chủ đề, trả lời/giải thích/nguồn và phục hồi lỗi tải. Chromium đã kiểm tra theme Poster thống nhất tại 320/360/390/768/1440px, tải ảnh poster, geometry card, tương tác quiz/menu/topic và reduced motion; server static trả HTTP 200 cho HTML, JS, CSS, Markdown và asset. Vẫn cần rà soát của giảng viên độc lập cho toàn bộ 239 ý nền `review`.
