@@ -14,7 +14,7 @@ Bạn là một **AI product designer, UX researcher, front-end engineer và bi�
 
 Tôi đang phát triển web ôn tập Giáo dục quốc phòng và an ninh. Hãy nâng cấp đồng thời:
 
-1. **UX/UI** theo ảnh tham chiếu mới nhất: poster mùa xuân tông mint, chữ tiêu đề đậm màu mực, bố cục bất đối xứng, nhân vật/đồ vật đất sét 3D thủ công, nền cỏ xanh, nhãn sticker coral-vàng. Giữ sản phẩm sinh động và có cá tính, nhưng không sao chép chữ, logo hoặc vật phẩm thương hiệu của ảnh.
+1. **UX/UI** theo ảnh tham chiếu mới nhất: poster mùa xuân nền cyan sáng, chữ lớn biểu cảm, mascot đồ chơi 3D bóng bẩy, mây/bong bóng nhẹ và hoa vàng. Bố cục thoáng, một CTA chính, không lặp thẻ/chữ; giữ sản phẩm sinh động nhưng không sao chép chữ, logo hoặc mascot của ảnh.
 2. **Ngân hàng câu hỏi** cho:
    - Học phần I: *Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam*.
    - Học phần II: *Công tác quốc phòng và an ninh*.
@@ -34,16 +34,15 @@ Trước khi viết mã, kiểm tra tên nhánh và `git status`. Không chuyể
 
 ### 4. Phân tích hình ảnh tham chiếu — tách “tinh thần” khỏi nội dung
 
-Lấy **ảnh mới nhất** làm hướng thị giác: poster mùa xuân với nền mint sáng, mảng xanh lá uốn lượn, headline đen khổng lồ, điểm nhấn coral/vàng, nhân vật đất sét có biểu cảm và bệ cỏ có texture. Bố cục có chủ ý như một ấn phẩm minh họa, không giống dashboard mẫu.
+Lấy **ảnh mới nhất** làm hướng thị giác: nền trời cyan sáng, headline lớn, mascot đồ chơi xanh bóng bẩy, bong bóng/mây và bông hoa vàng. Truyền tải tinh thần vui, nhẹ, sáng nhưng giảm mật độ so với một landing page dạng dashboard.
 
-- Xây hero bất đối xứng: chữ ÔN PHÒNG lớn, nhãn ngắn, một câu giới thiệu và CTA rõ ở bên trái; minh họa đất sét 3D nguyên bản chiếm phần phải. Chừa khoảng thở để headline luôn dễ đọc.
-- Dùng chủ đề học tập an toàn và dễ nhận biết: bookmark mascot thân thiện, sách mở, địa cầu, lá chắn có biểu tượng lá, flashcard và cỏ; không có vũ khí hoặc hình ảnh chiến đấu.
-- Thêm một vài nhãn sticker nhỏ, lá và nét cong kiểu poster; hạn chế số chi tiết để tránh cảm giác ảnh stock/generative lộn xộn. Dùng shadow như ánh sáng thật, không dùng glassmorphism hay lớp gradient trang trí dày.
-- Giữ ba palette có thể đổi: **Mint dịu mát**, **Hồng hoa**, **Lime nắng nhẹ**. Không làm giảm độ tương phản của văn bản.
-- Dùng illustration nguyên bản, bundle cục bộ; tránh dịch vụ ảnh/font bên ngoài. Không làm mất trạng thái focus, label và thông tin trợ năng để đổi lấy hiệu ứng thị giác.
-- Giữ ba CTA nhanh cho HP I, HP II và lượt ôn tổng hợp bên dưới hero; mỗi hành động phải kích hoạt đúng bộ lọc/lượt ôn hiện có.
+- Tạo hero poster rộng, không viền/khung nặng: ảnh 3D nguyên bản nằm bên phải, khoảng trống bên trái cho ÔN PHÒNG, một câu giới thiệu và một CTA chính.
+- Dùng tương phản rõ: chữ xanh navy và mảng nhấn xanh lá/vàng trên nền cyan; headline có thể biểu cảm nhưng phải đọc tốt bằng tiếng Việt.
+- Chỉ dùng một vùng chọn học phần ở trang chủ. Không nhân đôi lối tắt thành một hàng thẻ quảng bá khác. Để danh sách 18 bài trong disclosure đóng mặc định; ai cần mới mở/tìm.
+- Giữ ba palette có thể đổi: **Mint dịu mát**, **Hồng hoa**, **Lime nắng nhẹ**; bảo đảm trạng thái focus, đúng/sai và độ tương phản.
+- Dùng ảnh nguyên bản, bundle cục bộ; không dùng dịch vụ ảnh/font bên ngoài. Giữ label trợ năng, bàn phím, reduced motion và responsive.
 
-Không sao chép logo, mascot, chữ hoặc tài sản sở hữu của ảnh tham chiếu. Giữ nội dung học thật và CTA thực sự dẫn đến các bộ lọc/lượt ôn tương ứng.
+Không sao chép logo, chữ hoặc mascot đặc trưng của ảnh tham chiếu. CTA phải dẫn tới đúng bộ lọc/lượt ôn hiện có.
 
 ### 5. Ba giao diện trong Settings
 

@@ -452,7 +452,7 @@ function showToast(message) {
 function applyTheme(themeId) {
   const theme = THEME_IDS.includes(themeId) ? themeId : 'mint';
   document.documentElement.dataset.theme = theme;
-  const themeColors = { mint: '#39c98a', rose: '#ef927f', lime: '#efcd48' };
+  const themeColors = { mint: '#2bc9e8', rose: '#f29a88', lime: '#f0c645' };
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
   if (themeColorMeta) themeColorMeta.setAttribute('content', themeColors[theme]);
   document.querySelectorAll('.theme-choice').forEach((button) => {
@@ -499,8 +499,6 @@ function bindControls() {
     else launchQuiz();
   });
   $('heroStart').addEventListener('click', () => $('practice').scrollIntoView({ behavior: 'smooth', block: 'start' }));
-  $('headerStart').addEventListener('click', () => $('practice').scrollIntoView({ behavior: 'smooth', block: 'start' }));
-  $('bannerStart').addEventListener('click', () => $('practice').scrollIntoView({ behavior: 'smooth', block: 'center' }));
   $('changeMode').addEventListener('click', returnToSetup);
   $('nextBtn').addEventListener('click', nextQuestion);
   $('skipBtn').addEventListener('click', () => {

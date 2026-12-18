@@ -4,9 +4,9 @@
 
 ## 1. Current visual direction from the latest supplied image
 
-The latest reference is a spring-outing poster: pale mint field, enormous dark display lettering, energetic emerald/turquoise curves, small printed labels, and a tactile clay character on a richly textured grass island among a few playful objects. The new home hero translates that art direction to study through a locally bundled bookmark mascot, open book, globe, leaf-marked shield, flashcards, and grass. It keeps the composition asymmetric, leaves room for the Vietnamese title, and uses coral and sunshine-yellow stickers as small accents. It does not copy the source poster's typography, Chinese wording, or branded objects.
+The latest reference uses an electric turquoise sky, expressive oversized type, a shiny green toy character, soft clouds and bubbles, and broad yellow flowers. The home hero adapts those broad cues with a locally bundled original study mascot reading a small book, a single clear CTA, and generous empty space around the title. It does not reproduce the source poster's wording, logo, or exact character design.
 
-The three course shortcuts remain below the hero and lead to Học phần I, Học phần II, and mixed practice. The theme setting remains available as Mint dịu mát, Hồng hoa, and Lime nắng nhẹ. The quiz retains explicit correct/incorrect wording, visible keyboard focus, responsive layout, and semantic controls.
+The former duplicated shortcut cards have been removed. Learners now choose mixed practice, Học phần I, or Học phần II in one selector; the 18-lesson browser stays collapsed until requested. The theme setting remains available as Mint dịu mát, Hồng hoa, and Lime nắng nhẹ. The quiz retains explicit correct/incorrect wording, visible keyboard focus, responsive layout, and semantic controls.
 
 ## 2. Repository findings before this update
 

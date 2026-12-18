@@ -29,18 +29,18 @@ The base curriculum map is the higher-education program under **Thông tư 05/20
 
 ## User journey
 
-1. See a spring-poster hero with oversized dark lettering, a custom clay-style study-garden scene, bright mint/coral/sunshine accents, and clear quick-start cards.
-2. Pick both modules, HP I, or HP II; optionally pick one lesson or search the lesson map.
+1. See a bright cyan spring-poster hero with one direct CTA, oversized display type, and an original glossy 3D study mascot.
+2. Pick both modules, HP I, or HP II in one uncluttered selector; optionally open the lesson browser to filter by topic.
 3. Choose 30, 50, 60, or 100 questions. Topic pools draw variants if the requested session exceeds the number of unique anchors.
-4. Answer each question once, see a visual state plus text explanation, or skip.
+4. Answer each question once, see a clear visual state plus text explanation, or skip.
 5. Review the result, replay the current selection, or return to setup.
 6. Open Settings at any time to switch among Mint dịu mát, Hồng hoa, and Lime nắng nhẹ. Theme choice persists locally.
 
 ## Visual direction from the latest supplied image
 
-The current reference is a cheerful spring-outing poster: pale mint paper, a huge condensed ink headline, a small lower-left title block, saturated green curves and leaves, and a tactile clay character standing on a textured grass island among a few friendly objects. Translate that energy into a Vietnamese study poster—not a marketplace UI—with an original bookmark mascot, book, globe, leaf-marked shield, flashcards, and grass. Leave quiet space for the headline, use a handful of coral/yellow label stickers, and keep the composition asymmetric and lively. Avoid glassmorphism, generic floating dashboard cards, excessive gradients, or adding decorative copy that competes with the learning actions.
+The reference has an electric turquoise sky, oversized expressive lettering, a shiny green toy character, soft clouds and bubbles, and large yellow flowers. Adapt those broad cues for a Vietnamese study app: use a simple cyan poster stage, legible navy/white title lettering, one original frog-like bookish mascot on the right, and one yellow action. Keep the left side quiet for text. The rest of the page should feel calm and spacious rather than like a stack of promotional cards: use one course selector, show lessons only when requested, and remove repeated CTAs and decorative labels. Do not copy the source image's words, logo, or exact mascot design.
 
-The landing hero artwork is locally bundled at `assets/hero-study-garden.png`. Under it, retain three direct paths for Học phần I, Học phần II, and mixed practice. The three theme settings are Mint dịu mát, Hồng hoa, and Lime nắng nhẹ. Keep interaction states, quiz answer feedback, focus visibility, reduced motion, and readable contrast intact. The question bank, parser, lesson coverage, and practice flows are unchanged by the visual refresh; the design layer is `styles/spring-study-poster.css`.
+The landing hero artwork is locally bundled at `assets/hero-spring-study.png`. The three theme settings remain Mint dịu mát, Hồng hoa, and Lime nắng nhẹ. Keep interaction states, quiz answer feedback, focus visibility, reduced motion, and readable contrast intact. The question bank, parser, lesson coverage, and practice flows remain unchanged; the responsive design layer is `styles/spring-study-poster.css`.
 
 
 ## State model
