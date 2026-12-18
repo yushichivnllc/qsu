@@ -29,7 +29,7 @@ The base curriculum map is the higher-education program under **Thông tư 05/20
 
 ## User journey
 
-1. See a clean editorial hero and three poster-like cards with original flat 2D illustrations, distinct pastel colors, compact descriptions, and direct calls to action.
+1. See a spring-poster hero with oversized dark lettering, a custom clay-style study-garden scene, bright mint/coral/sunshine accents, and clear quick-start cards.
 2. Pick both modules, HP I, or HP II; optionally pick one lesson or search the lesson map.
 3. Choose 30, 50, 60, or 100 questions. Topic pools draw variants if the requested session exceeds the number of unique anchors.
 4. Answer each question once, see a visual state plus text explanation, or skip.
@@ -38,9 +38,9 @@ The base curriculum map is the higher-education program under **Thông tư 05/20
 
 ## Visual direction from the latest supplied image
 
-The current direction replaces the earlier glossy 3D exploration. Use a calm editorial layout with three content cards: a mint card for Học phần I, a rose card for Học phần II, and a lime card for mixed practice. Each card pairs a flat, story-like 2D illustration in its upper panel with a short label, readable headline and description, course/count detail, and an immediate CTA below. Keep the composition tactile and human through purposeful shapes and a little visual character, not gradients, glass surfaces, inflated lettering, or synthetic 3D objects. The illustrations are inline SVG so the app has no external image dependency.
+The current reference is a cheerful spring-outing poster: pale mint paper, a huge condensed ink headline, a small lower-left title block, saturated green curves and leaves, and a tactile clay character standing on a textured grass island among a few friendly objects. Translate that energy into a Vietnamese study poster—not a marketplace UI—with an original bookmark mascot, book, globe, leaf-marked shield, flashcards, and grass. Leave quiet space for the headline, use a handful of coral/yellow label stickers, and keep the composition asymmetric and lively. Avoid glassmorphism, generic floating dashboard cards, excessive gradients, or adding decorative copy that competes with the learning actions.
 
-The three theme settings are Mint dịu mát, Hồng hoa, and Lime nắng nhẹ. Keep interaction states, quiz answer feedback, focus visibility, reduced motion, and readable contrast intact across all palettes. The main stylesheet is `style.css`; the new responsive editorial layer is `styles/editorial-illustrations.css`. The question bank, parser, lesson coverage, and practice flows are unchanged by this visual layer.
+The landing hero artwork is locally bundled at `assets/hero-study-garden.png`. Under it, retain three direct paths for Học phần I, Học phần II, and mixed practice. The three theme settings are Mint dịu mát, Hồng hoa, and Lime nắng nhẹ. Keep interaction states, quiz answer feedback, focus visibility, reduced motion, and readable contrast intact. The question bank, parser, lesson coverage, and practice flows are unchanged by the visual refresh; the design layer is `styles/spring-study-poster.css`.
 
 
 ## State model

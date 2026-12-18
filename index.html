@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#42b99c">
+  <meta name="theme-color" content="#39c98a">
   <meta name="description" content="Ôn tập Giáo dục quốc phòng và an ninh với 6.000 câu trắc nghiệm có giải thích, theo Học phần 1 và 2.">
   <title>Ôn Phòng — Học chắc, nhớ lâu</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="styles/editorial-illustrations.css">
+  <link rel="stylesheet" href="styles/spring-study-poster.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
@@ -33,19 +33,37 @@
 
   <main id="main">
     <section class="hero-wrap" id="home" aria-labelledby="heroTitle">
-      <div class="hero-heading-row">
+      <div class="hero-poster">
+        <div class="poster-sprigs" aria-hidden="true"><span class="sprig sprig-one"></span><span class="sprig sprig-two"></span><span class="poster-sun">✳</span></div>
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot"></span> GÓC HỌC TẬP QUỐC PHÒNG · AN NINH</p>
-          <h1 id="heroTitle">Ôn từng bài, hiểu từng ý<span>.</span></h1>
-          <p class="hero-lede">Chọn học phần, làm câu hỏi có giải thích và ôn lại những ý còn vướng.</p>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> GÓC ÔN TẬP QUỐC PHÒNG · AN NINH</p>
+          <h1 id="heroTitle"><span>ÔN</span><span>PHÒNG</span></h1>
+          <p class="hero-course-title">Quốc phòng <span aria-hidden="true">·</span> An ninh</p>
+          <p class="hero-lede">Ôn từng ý nhỏ, chọn đúng học phần và xem lời giải ngay sau mỗi câu.</p>
+          <div class="hero-actions">
+            <button class="button button-dark hero-start" id="heroStart" type="button">Bắt đầu ôn <span aria-hidden="true">↗</span></button>
+            <a class="hero-secondary" href="#quickStart">Chọn học phần <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-facts" role="group" aria-label="Tổng quan ngân hàng câu hỏi">
+            <span><b id="heroQuestionCount">6.000</b><small>câu có lời giải</small></span>
+            <span><b>300 × 20</b><small>ý nền × dạng hỏi</small></span>
+            <span><b>18</b><small>bài học</small></span>
+          </div>
         </div>
-        <div class="hero-summary" role="group" aria-label="Tổng quan ngân hàng câu hỏi">
-          <span class="summary-number"><b id="heroQuestionCount">6.000</b><small>câu hỏi có giải thích</small></span>
-          <span class="summary-divider" aria-hidden="true"></span>
-          <span class="summary-meta"><b>02</b><small>học phần</small><i>·</i><b>18</b><small>bài học</small></span>
+        <div class="hero-art" aria-hidden="true">
+          <img src="assets/hero-study-garden.png" alt="" fetchpriority="high" decoding="async">
+          <span class="hero-sticker sticker-main">HỌC CHẮC<br>NHỚ LÂU</span>
+          <span class="hero-sticker sticker-note">MỖI NGÀY<br>MỘT Ý MỚI</span>
         </div>
+        <span class="poster-side-note" aria-hidden="true">QP-AN · HỌC VUI MÀ CHẮC</span>
       </div>
+    </section>
 
+    <section class="quick-start page-section" id="quickStart" aria-labelledby="quickStartTitle">
+      <div class="section-heading quick-start-heading">
+        <div><p class="section-kicker"><span>✳</span> CHỌN CÁCH BẮT ĐẦU</p><h2 id="quickStartTitle">Hôm nay mình ôn phần nào?</h2><p class="section-lede">Chọn một học phần hoặc mở lượt luyện tập tổng hợp, vừa sức với thời gian bạn có.</p></div>
+        <p class="quick-start-note"><b>300 ý nền × 20 dạng hỏi</b><br>6.000 câu, không phải 6.000 sự kiện độc lập.</p>
+      </div>
       <div class="featured-grid" role="group" aria-label="Chọn cách bắt đầu">
         <article class="feature-card feature-mint">
           <div class="feature-art">
@@ -131,12 +149,12 @@
             <p>Trộn hai học phần và chọn số câu phù hợp với thời gian bạn có.</p>
             <div class="feature-footer">
               <div class="feature-course"><span class="course-mark mark-lime">✦</span><span><b>6.000 câu</b><small>30 · 50 · 60 · 100 câu</small></span></div>
-              <button class="feature-action" id="heroStart" type="button">Chọn lượt ôn <span aria-hidden="true">→</span></button>
+              <button class="feature-action" type="button" data-jump-module="all" aria-label="Bắt đầu ôn cả hai học phần">Chọn lượt ôn <span aria-hidden="true">→</span></button>
             </div>
           </div>
         </article>
       </div>
-      <p class="hero-footnote"><span aria-hidden="true">✳</span> 300 ý nền được chuyển thành nhiều dạng hỏi — mỗi câu đều có lời giải để bạn hiểu sâu hơn.</p>
+      <p class="hero-footnote"><span aria-hidden="true">✳</span> Mỗi lượt đều có lời giải để bạn biết vì sao đáp án đúng.</p>
     </section>
 
     <section class="practice-section page-section" id="practice" aria-labelledby="practiceTitle">

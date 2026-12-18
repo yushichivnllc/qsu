@@ -1,4 +1,4 @@
-# Prompt triển khai — Ôn Phòng: editorial illustrations + GDQP-AN
+# Prompt triển khai — Ôn Phòng: spring-poster UX/UI + GDQP-AN
 
 > Sao chép prompt trong khối bên dưới cho một coding agent có quyền đọc/sửa repository. Các phần `[...]` là biến có thể thay.
 
@@ -14,12 +14,12 @@ Bạn là một **AI product designer, UX researcher, front-end engineer và bi�
 
 Tôi đang phát triển web ôn tập Giáo dục quốc phòng và an ninh. Hãy nâng cấp đồng thời:
 
-1. **UX/UI** theo ảnh tham chiếu mới nhất: ba thẻ nội dung dạng poster, illustration vector 2D vui và tự nhiên, nhãn ngắn, tiêu đề/nội dung rõ, CTA trực tiếp, pastel mint–hồng–lime. Tránh giao diện bóng 3D, glass và hiệu ứng gradient nặng.
+1. **UX/UI** theo ảnh tham chiếu mới nhất: poster mùa xuân tông mint, chữ tiêu đề đậm màu mực, bố cục bất đối xứng, nhân vật/đồ vật đất sét 3D thủ công, nền cỏ xanh, nhãn sticker coral-vàng. Giữ sản phẩm sinh động và có cá tính, nhưng không sao chép chữ, logo hoặc vật phẩm thương hiệu của ảnh.
 2. **Ngân hàng câu hỏi** cho:
    - Học phần I: *Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam*.
    - Học phần II: *Công tác quốc phòng và an ninh*.
 3. **Công cụ học**: có giải thích sau từng câu, luyện tập theo học phần/bài/số câu, hỗ trợ câu hỏi đảo chiều và câu hỏi liên hệ tình huống.
-4. **Cài đặt giao diện**: cho phép chuyển giữa ba palette pastel mint, rose và lime; lưu lựa chọn trên thiết bị.
+4. **Cài đặt giao diện**: cho phép chuyển giữa ba palette Mint dịu mát, Hồng hoa, Lime nắng nhẹ; lưu lựa chọn trên thiết bị.
 
 Trước khi viết mã, kiểm tra tên nhánh và `git status`. Không chuyển nhánh, không xóa thay đổi có sẵn của người dùng. Khám phá cấu trúc repo, parser, format Markdown, luồng tải ngân hàng và CSS đang được nạp. Báo cáo ngắn những gì thực sự tồn tại — không dựa vào README cũ nếu mã nói khác.
 
@@ -34,15 +34,16 @@ Trước khi viết mã, kiểm tra tên nhánh và `git status`. Không chuyể
 
 ### 4. Phân tích hình ảnh tham chiếu — tách “tinh thần” khỏi nội dung
 
-Dùng **ảnh mới nhất** làm hướng thị giác chính: ba thẻ nội dung như poster, illustration 2D có nét kể chuyện, bố cục editorial thoáng, màu pastel mint–hồng–lime, nhãn ngắn, chữ dễ đọc và CTA rõ.
+Lấy **ảnh mới nhất** làm hướng thị giác: poster mùa xuân với nền mint sáng, mảng xanh lá uốn lượn, headline đen khổng lồ, điểm nhấn coral/vàng, nhân vật đất sét có biểu cảm và bệ cỏ có texture. Bố cục có chủ ý như một ấn phẩm minh họa, không giống dashboard mẫu.
 
-- Tổ chức phần mở đầu quanh đúng ba thẻ: Học phần I, Học phần II và luyện tập tổng hợp. Mỗi thẻ có vùng minh họa phía trên, kicker ngắn, tiêu đề/mô tả súc tích và footer nêu số câu cùng hành động trực tiếp.
-- Vẽ minh họa vector 2D phẳng, vui và tự nhiên; ưu tiên hình khối có chủ ý, chi tiết kể chuyện và cảm giác được vẽ thủ công thay vì icon stock chung chung.
-- Giữ nền sáng, typography editorial và bề mặt thẻ tiết chế. Tránh 3D bóng, glass, chữ phồng, gradient trang trí nặng và shadow phô trương.
+- Xây hero bất đối xứng: chữ ÔN PHÒNG lớn, nhãn ngắn, một câu giới thiệu và CTA rõ ở bên trái; minh họa đất sét 3D nguyên bản chiếm phần phải. Chừa khoảng thở để headline luôn dễ đọc.
+- Dùng chủ đề học tập an toàn và dễ nhận biết: bookmark mascot thân thiện, sách mở, địa cầu, lá chắn có biểu tượng lá, flashcard và cỏ; không có vũ khí hoặc hình ảnh chiến đấu.
+- Thêm một vài nhãn sticker nhỏ, lá và nét cong kiểu poster; hạn chế số chi tiết để tránh cảm giác ảnh stock/generative lộn xộn. Dùng shadow như ánh sáng thật, không dùng glassmorphism hay lớp gradient trang trí dày.
 - Giữ ba palette có thể đổi: **Mint dịu mát**, **Hồng hoa**, **Lime nắng nhẹ**. Không làm giảm độ tương phản của văn bản.
-- Dùng illustration nguyên bản hoặc SVG inline; tránh phụ thuộc dịch vụ ảnh/font bên ngoài. Không làm mất trạng thái focus, label và thông tin trợ năng để đổi lấy hiệu ứng thị giác.
+- Dùng illustration nguyên bản, bundle cục bộ; tránh dịch vụ ảnh/font bên ngoài. Không làm mất trạng thái focus, label và thông tin trợ năng để đổi lấy hiệu ứng thị giác.
+- Giữ ba CTA nhanh cho HP I, HP II và lượt ôn tổng hợp bên dưới hero; mỗi hành động phải kích hoạt đúng bộ lọc/lượt ôn hiện có.
 
-Không sao chép logo, mascot hay tài sản sở hữu của ảnh tham chiếu. Giữ nội dung học thật và CTA thực sự dẫn đến các bộ lọc/lượt ôn tương ứng.
+Không sao chép logo, mascot, chữ hoặc tài sản sở hữu của ảnh tham chiếu. Giữ nội dung học thật và CTA thực sự dẫn đến các bộ lọc/lượt ôn tương ứng.
 
 ### 5. Ba giao diện trong Settings
 

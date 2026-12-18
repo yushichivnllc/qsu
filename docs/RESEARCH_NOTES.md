@@ -4,9 +4,9 @@
 
 ## 1. Current visual direction from the latest supplied image
 
-The latest reference supersedes the earlier soft-3D direction. It asks for three poster-like content cards, cheerful and natural 2D illustration, pastel mint–rose–lime color, short labels, legible titles and descriptions, and direct calls to action. The implementation uses flat inline SVG scenes in individual colored art panels, restrained editorial typography, and lightly bordered white card bodies. It intentionally avoids glossy 3D objects, inflated lettering, glass effects, and heavy gradients.
+The latest reference is a spring-outing poster: pale mint field, enormous dark display lettering, energetic emerald/turquoise curves, small printed labels, and a tactile clay character on a richly textured grass island among a few playful objects. The new home hero translates that art direction to study through a locally bundled bookmark mascot, open book, globe, leaf-marked shield, flashcards, and grass. It keeps the composition asymmetric, leaves room for the Vietnamese title, and uses coral and sunshine-yellow stickers as small accents. It does not copy the source poster's typography, Chinese wording, or branded objects.
 
-The three cards lead to Học phần I, Học phần II, and mixed practice. Each includes the relevant lesson/question count and a direct action. The theme setting remains available as Mint dịu mát, Hồng hoa, and Lime nắng nhẹ. The quiz retains explicit correct/incorrect wording, visible keyboard focus, responsive layout, and semantic controls.
+The three course shortcuts remain below the hero and lead to Học phần I, Học phần II, and mixed practice. The theme setting remains available as Mint dịu mát, Hồng hoa, and Lime nắng nhẹ. The quiz retains explicit correct/incorrect wording, visible keyboard focus, responsive layout, and semantic controls.
 
 ## 2. Repository findings before this update
 

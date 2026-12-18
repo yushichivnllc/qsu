@@ -1,6 +1,6 @@
 # Ôn Phòng — Học chắc, nhớ lâu
 
-A responsive Vietnamese GDQP-AN quiz app for **Học phần I — Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam** and **Học phần II — Công tác quốc phòng và an ninh**. The landing page uses three editorial, poster-like study cards with original flat 2D illustrations and a soft mint–rose–lime palette.
+A responsive Vietnamese GDQP-AN quiz app for **Học phần I — Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam** and **Học phần II — Công tác quốc phòng và an ninh**. Its landing page pairs a spring-poster hero, oversized ink typography, and an original clay-style study-garden illustration with three direct course and practice shortcuts.
 
 ## Run locally
 
@@ -45,9 +45,9 @@ This is a study aid, not legal advice or an official examination key. Where a qu
 
 ## Design and accessibility
 
-- The current visual direction is editorial and illustration-led: three poster-like cards use flat, original SVG artwork, short labels, clear course summaries, and direct calls to action. It deliberately avoids glossy 3D and glass effects.
+- The latest visual direction follows the supplied spring-outing poster: fresh mint-green field, bold ink wordmark, playful asymmetry, tactile clay-style study objects, a grassy base, and small printed-label details. The course shortcuts below stay compact, readable, and action-oriented.
 - Change between **Mint dịu mát**, **Hồng hoa**, and **Lime nắng nhẹ** with the header's *Giao diện* setting; the choice is saved locally.
-- The two course cards jump directly to Học phần I or II in the practice setup; the third takes learners to the practice controls.
+- The two course cards jump directly to Học phần I or II in the practice setup; the third opens mixed practice.
 - Select a module, lesson, session length, or search the topic map.
 - Answer feedback and explanations are announced accessibly; focus is moved into the quiz, and the layout supports keyboard use, reduced motion, and narrow screens.
-- The app is static vanilla HTML/CSS/JavaScript, has no external font/image dependencies, and stores optional session totals in local storage.
+- The app is static vanilla HTML/CSS/JavaScript, has no external font dependencies, bundles its original hero artwork at [`assets/hero-study-garden.png`](assets/hero-study-garden.png), and stores optional session totals in local storage.

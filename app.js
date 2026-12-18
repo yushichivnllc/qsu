@@ -452,7 +452,7 @@ function showToast(message) {
 function applyTheme(themeId) {
   const theme = THEME_IDS.includes(themeId) ? themeId : 'mint';
   document.documentElement.dataset.theme = theme;
-  const themeColors = { mint: '#42b99c', rose: '#ef9cad', lime: '#dbca64' };
+  const themeColors = { mint: '#39c98a', rose: '#ef927f', lime: '#efcd48' };
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
   if (themeColorMeta) themeColorMeta.setAttribute('content', themeColors[theme]);
   document.querySelectorAll('.theme-choice').forEach((button) => {
