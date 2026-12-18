@@ -4,11 +4,11 @@
 
 ## 1. Ảnh tham chiếu và hướng thị giác
 
-Ảnh tham chiếu mới nhất dùng nền xanh lá tươi/dịu với glow, typography trắng lớn, khối clay mềm, tre–hoa–thỏ–cá. Chỉ các đặc điểm trừu tượng được chuyển sang sản phẩm: bảng màu xanh lá–kem–vàng–hồng, shadow mềm và minh họa 3D clay local.
+Ảnh tham chiếu mới nhất dùng nền xanh điện chuyển navy, keycap 3D, coin vàng, hình khối cyan, sóng xanh và nhân vật năng động. Chỉ các đặc điểm trừu tượng được chuyển sang sản phẩm: bảng màu xanh điện–navy–cyan–vàng, typography đậm italic, khối 3D và minh họa local.
 
-Không sao chép logo, chữ hoặc nhận diện thương hiệu của ảnh tham chiếu. Bộ ảnh local `assets/poster-hero-clay.jpg`, `assets/poster-network-clay.jpg`, `assets/poster-network-wide.jpg` và `assets/poster-gdqp-wide.jpg` được tạo riêng cho dự án, không phải asset lấy từ ảnh. Không tải font/ảnh ngoài lúc runtime. Sản phẩm dùng **một theme Spring Clay thống nhất**:
+Không sao chép logo, chữ hoặc nhận diện thương hiệu của ảnh tham chiếu. Bộ ảnh local `assets/poster-hero-electric.jpg`, `assets/poster-network-electric.jpg`, `assets/poster-network-wide-electric.jpg` và `assets/poster-gdqp-wide-electric.jpg` được tạo riêng cho dự án, không phải asset lấy từ ảnh. Không tải font/ảnh ngoài lúc runtime. Sản phẩm dùng **một theme Electric Blue thống nhất**:
 
-- Nền xanh lá tươi/dịu, chữ trắng lớn, card kem bo tròn, accent vàng/hồng và shadow mềm.
+- Nền xanh điện chuyển navy, chữ trắng lớn italic, card/keycap 3D, accent cyan/vàng.
 - Ảnh rộng cho card/module, ảnh vuông cho hero; CTA và quiz giữ bố cục quen thuộc, hero chuyển một cột ở tablet khi cần.
 - Cùng một theme được dùng cho subject gate, hero, setup, topics, quiz, kết quả và footer; không có bộ chọn theme hoặc layout preference.
 
@@ -125,4 +125,4 @@ node --test tests/app.test.js
 python3 -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
-Kết quả cục bộ: validator 6.000 câu GDQP/300 ý nền/17 chủ đề và 3.000 câu mạng/100 ý nền/10 chủ đề khớp bản tái tạo; **8/8 test Node, 10/10 test Python**, hai generator `--check` và ba smoke jsdom đạt. Chromium đã kiểm tra theme Spring Clay tại 320/360/390/768/1024/1280/1366/1440px: không tràn ngang, ảnh JPG tải đủ, đúng/sai và kết quả hiển thị; bàn phím và reduced motion đạt. Axe-core WCAG A/AA không báo vi phạm ở các trạng thái subject gate, setup, quiz, phản hồi và kết quả đã audit tại 390/1440px. Các viewport gate 1280×720, 1366×768 và 768×720 giữ CTA cùng ghi chú trong màn hình đầu. Vẫn cần rà soát của giảng viên độc lập cho toàn bộ 239 ý nền `review`.
+Kết quả cục bộ: validator 6.000 câu GDQP/300 ý nền/17 chủ đề và 3.000 câu mạng/100 ý nền/10 chủ đề khớp bản tái tạo; **8/8 test Node, 10/10 test Python** và hai generator `--check` đạt. Chromium đã kiểm tra theme Electric Blue tại 320/390/640/768/1280/1440px: không tràn ngang, ảnh JPG tải đủ, đúng/sai và kết quả hiển thị; luồng quiz 30 câu bằng bàn phím hoàn tất, reduced motion đạt. Reflow 640px tương đương viewport CSS của desktop 1280px ở zoom 200% không tràn ngang và đạt axe. Axe-core WCAG A/AA không báo vi phạm ở các trạng thái subject gate, setup, quiz, phản hồi và kết quả đã audit tại 390/1440px, cùng gate/setup/quiz tại 640px. Vẫn cần rà soát của giảng viên độc lập cho toàn bộ 239 ý nền `review`.
