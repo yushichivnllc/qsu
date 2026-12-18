@@ -1,82 +1,88 @@
 <!doctype html>
-<html lang="vi" data-theme="mint">
+<html lang="vi" data-layout="sky">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#14b8e6">
-  <meta name="description" content="Ôn tập Giáo dục quốc phòng và an ninh với 6.000 câu trắc nghiệm có giải thích, theo Học phần 1 và 2.">
-  <title>Ôn Phòng — Học chắc, nhớ lâu</title>
-  <link rel="stylesheet" href="styles/sky-study-poster.css">
+  <meta name="theme-color" content="#e9f8f5">
+  <meta name="description" content="Ôn tập Giáo dục quốc phòng và an ninh với 6.000 biến thể có giải thích và nguồn, theo khung dự thảo 2026 cho Học phần I và II.">
+  <title>Ôn Phòng — Học vui, nhớ dai</title>
+  <link rel="preload" as="image" href="assets/poster-hero.jpg">
+  <link rel="stylesheet" href="styles/sky-study-poster.css?v=poster-3">
 </head>
 <body>
   <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Ôn Phòng, về đầu trang">
-      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 24" focusable="false"><path d="M16 6.2C12.3 3.8 7 3.5 3.5 4.5v14.4C8 18 12.5 18.7 16 21c3.5-2.3 8-3 12.5-2.1V4.5C25 3.5 19.7 3.8 16 6.2Z"/><path d="M16 6.2V21"/></svg></span>
-      <span class="brand-name">ÔN PHÒNG<small>HỌC CHẮC · NHỚ LÂU</small></span>
+      <span class="brand-mark" aria-hidden="true">✿</span>
+      <span class="brand-name">ÔN PHÒNG<small>HỌC VUI · NHỚ DAI</small></span>
     </a>
     <nav class="main-nav" id="mainNav" aria-label="Điều hướng chính">
-      <a href="#practice">Luyện tập</a>
+      <a href="#practice">Học phần</a>
       <a href="#topics">Chủ đề</a>
-      <a href="#about">Cách học</a>
+      <a href="#source-note">Nguồn</a>
     </nav>
     <div class="header-actions">
-      <button class="theme-trigger" id="themeButton" type="button" aria-haspopup="dialog" aria-controls="themeDialog">
-        <span aria-hidden="true">◉</span> Giao diện
+      <button class="theme-trigger" id="layoutButton" type="button" aria-haspopup="dialog" aria-controls="layoutDialog">
+        <span aria-hidden="true">✦</span> Giao diện <b id="currentLayoutLabel">Poster</b>
       </button>
     </div>
     <button class="menu-toggle" id="menuToggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="mainNav">☰</button>
   </header>
 
   <main id="main">
-    <section class="hero-wrap" id="home" aria-labelledby="heroTitle">
-      <div class="hero-poster">
-        <div class="hero-art" aria-hidden="true">
-          <img src="assets/hero-sky-study.jpg" alt="" fetchpriority="high" decoding="async">
-        </div>
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot"></span> ÔN TẬP · GDQP-AN</p>
-          <h1 id="heroTitle"><span>ÔN</span><span>PHÒNG</span></h1>
-          <p class="hero-lede">Chọn bài, luyện câu hỏi và hiểu lời giải — theo nhịp học của bạn.</p>
-          <div class="hero-actions">
-            <button class="button button-dark hero-start" id="heroStart" type="button">Vào phòng ôn <span aria-hidden="true">↗</span></button>
-          </div>
-          <p class="hero-proof"><span class="proof-dot" aria-hidden="true"></span><b id="heroQuestionCount">6.000</b> câu có lời giải <span class="proof-divider" aria-hidden="true">·</span> 18 bài học</p>
-        </div>
+    <span class="anchor-target" id="home" aria-hidden="true"></span>
+    <section class="poster-hero page-section" aria-labelledby="heroTitle">
+      <div class="poster-copy">
+        <p class="poster-kicker"><span class="poster-vol">VOL. 01</span><span>GDQP-AN · 2026</span></p>
+        <h1 id="heroTitle">HỌC VUI.<br><span>NHỚ DAI.</span></h1>
+        <p class="poster-sub">Một trang mỗi ngày.<br>Một nguồn rõ ràng.</p>
+        <a class="hero-search" href="#practice">
+          <span class="hero-search-label">BẮT ĐẦU</span>
+          <span class="hero-search-text">Chọn một lượt ôn</span>
+          <span class="hero-search-icon" aria-hidden="true">↗</span>
+        </a>
+        <p class="poster-proof"><b id="questionCountIntro">6.000</b> biến thể <span>·</span> 17 chủ đề</p>
       </div>
+      <div class="poster-art" aria-hidden="true"><img src="assets/poster-hero.jpg" alt="" fetchpriority="high" decoding="async"></div>
     </section>
+
+    <p class="draft-notice page-section" id="source-note" role="note"><span class="notice-icon" aria-hidden="true">i</span><span><strong>Lưu ý nguồn:</strong> nội dung theo <b>dự thảo</b> chương trình GDQP-AN của Bộ GDĐT (11/2026), chưa phải văn bản đang có hiệu lực. Hãy đối chiếu thông tư ban hành và đề cương của trường trước kỳ thi.</span></p>
 
     <section class="practice-section page-section" id="practice" aria-labelledby="practiceTitle">
       <div class="section-heading practice-heading">
-        <div>
-          <p class="section-kicker"><span>01</span> BẮT ĐẦU TẠI ĐÂY</p>
-          <h2 id="practiceTitle">Chọn cách ôn</h2>
-          <p class="section-lede">Chọn học phần, số câu — phần còn lại để Ôn Phòng lo.</p>
+        <div class="practice-intro">
+          <p class="section-kicker"><span>01</span> CHỌN HỌC PHẦN</p>
+          <h2 id="practiceTitle">Trang bạn muốn ôn.</h2>
+          <p class="section-lede">Chọn một học phần, rồi chọn nhịp học của bạn.</p>
         </div>
-        <div class="loading-badge" id="bankStatus" role="status" aria-live="polite"><span class="status-light"></span><span>Đang tải ngân hàng câu hỏi…</span></div>
+        <div class="loading-badge" id="bankStatus" role="status" aria-live="polite"><span class="status-light" aria-hidden="true"></span><span>Đang tải ngân hàng câu hỏi…</span></div>
       </div>
 
       <div class="module-grid" role="group" aria-label="Chọn học phần">
         <button class="module-card module-card-all is-active" type="button" data-module="all" aria-pressed="true">
-          <span class="module-topline"><span class="module-number">I+II</span><span class="module-tag">LINH HOẠT</span></span>
-          <strong>Cả hai học phần</strong><small>Ôn xen kẽ kiến thức và tình huống</small>
-          <span class="module-card-foot"><b id="countAll">6.000 câu</b><span aria-hidden="true">↗</span></span>
+          <span class="module-art" aria-hidden="true"><img src="assets/poster-hp-both.jpg" alt="" loading="lazy" decoding="async"></span>
+          <span class="module-topline"><span class="module-number">I+II</span><span class="module-tag">DỰ THẢO 2026</span></span>
+          <span class="module-copy"><small class="module-kicker">HỌC PHẦN I + II</small><strong>Cả hai học phần</strong><small>Ôn tổng hợp · 300 ý nền</small></span>
+          <span class="module-card-foot"><span class="module-brand">ÔN PHÒNG<small>GDQP-AN</small></span><span class="module-action"><b id="countAll">6.000 câu</b><span class="module-go">Chọn</span></span></span>
         </button>
         <button class="module-card module-card-one" type="button" data-module="hp1" aria-pressed="false">
-          <span class="module-topline"><span class="module-number">01</span><span class="module-tag">11 BÀI</span></span>
-          <strong>Đường lối quốc phòng và an ninh</strong><small>Đường lối của Đảng · Học phần I</small>
-          <span class="module-card-foot"><b id="countHp1">3.600 câu</b><span aria-hidden="true">↗</span></span>
+          <span class="module-art" aria-hidden="true"><img src="assets/poster-hp1.jpg" alt="" loading="lazy" decoding="async"></span>
+          <span class="module-topline"><span class="module-number">I</span><span class="module-tag">DỰ THẢO 2026</span></span>
+          <span class="module-copy"><small class="module-kicker">HỌC PHẦN I</small><strong>Đường lối QP &amp; AN</strong><small>10 chủ đề · 48 giờ*</small></span>
+          <span class="module-card-foot"><span class="module-brand">ÔN PHÒNG<small>GDQP-AN</small></span><span class="module-action"><b id="countHp1">3.600 câu</b><span class="module-go">Chọn</span></span></span>
         </button>
         <button class="module-card module-card-two" type="button" data-module="hp2" aria-pressed="false">
-          <span class="module-topline"><span class="module-number">02</span><span class="module-tag">7 BÀI</span></span>
-          <strong>Công tác quốc phòng và an ninh</strong><small>Pháp luật, an toàn và ứng dụng · Học phần II</small>
-          <span class="module-card-foot"><b id="countHp2">2.400 câu</b><span aria-hidden="true">↗</span></span>
+          <span class="module-art" aria-hidden="true"><img src="assets/poster-hp2.jpg" alt="" loading="lazy" decoding="async"></span>
+          <span class="module-topline"><span class="module-number">II</span><span class="module-tag">DỰ THẢO 2026</span></span>
+          <span class="module-copy"><small class="module-kicker">HỌC PHẦN II</small><strong>Công tác QP &amp; AN</strong><small>7 chủ đề · 33 giờ*</small></span>
+          <span class="module-card-foot"><span class="module-brand">ÔN PHÒNG<small>GDQP-AN</small></span><span class="module-action"><b id="countHp2">2.400 câu</b><span class="module-go">Chọn</span></span></span>
         </button>
       </div>
+      <p class="draft-footnote">* Thời lượng và tên chủ đề theo dự thảo, không phải khẳng định về chương trình đang áp dụng.</p>
 
       <div class="practice-controls">
         <div class="control-block">
-          <div class="control-label"><span class="control-icon" aria-hidden="true">◷</span><span><b>Độ dài lượt ôn</b><small>Chọn số câu phù hợp với thời gian của bạn</small></span></div>
+          <div class="control-label"><span class="control-icon" aria-hidden="true">◷</span><span><b>Độ dài lượt ôn</b><small>Chọn nhịp học phù hợp với bạn</small></span></div>
           <div class="mode-options" role="group" aria-label="Số câu trong lượt ôn">
             <button class="mode-option" type="button" data-count="30" aria-pressed="false"><b>30</b><small>gọn</small></button>
             <button class="mode-option is-active" type="button" data-count="50" aria-pressed="true"><b>50</b><small>vừa đủ</small></button>
@@ -87,7 +93,7 @@
         <div class="setup-actions">
           <p class="selection-summary" id="selectionSummary">Đang chọn: cả hai học phần · 50 câu</p>
           <button class="button button-dark start-button" id="startExam" type="button" disabled aria-busy="true">Đang tải câu hỏi… <span aria-hidden="true">→</span></button>
-          <p class="setup-note" id="setupNote">Câu hỏi được xáo trộn · Mỗi câu có đáp án và giải thích</p>
+          <p class="setup-note" id="setupNote">Mỗi câu có đáp án, giải thích và nguồn</p>
         </div>
       </div>
       <p class="setup-error" id="setupError" role="alert" hidden></p>
@@ -95,49 +101,33 @@
 
     <section class="topics-section page-section" id="topics" aria-labelledby="topicsTitle">
       <div class="topic-intro">
-        <div class="topic-intro-copy">
-          <p class="section-kicker"><span>02</span> ÔN ĐÚNG PHẦN ĐANG CẦN</p>
-          <h2 id="topicsTitle">Chọn một bài học</h2>
-          <p class="section-lede">Thu hẹp lượt ôn vào một chủ đề cụ thể, hoặc cứ luyện theo cả học phần.</p>
-        </div>
+        <div class="topic-intro-copy"><p class="section-kicker"><span>02</span> CHỦ ĐỀ</p><h2 class="sr-only" id="topicsTitle">Chọn một chủ đề</h2></div>
         <details class="topic-picker">
           <summary>
-            <span class="topic-summary-copy"><strong>Mở danh sách bài</strong><small>18 bài · có thể tìm kiếm</small></span>
-            <span class="topic-summary-icon" aria-hidden="true">+</span>
+            <span class="topic-summary-copy"><strong>Danh sách 17 chủ đề</strong><small>Tìm hoặc chọn nội dung bạn cần</small></span>
+            <span class="topic-summary-icon" aria-hidden="true">⌕</span>
           </summary>
           <div class="topic-picker-content">
             <div class="topic-filter-row">
-              <div class="topic-toolbar"><span id="topicResultCount">18 bài học</span><button id="clearTopic" type="button" class="text-button" hidden>Xóa chọn bài học ×</button></div>
-              <label class="search-field"><span class="sr-only">Tìm bài học</span><span aria-hidden="true">⌕</span><input id="topicSearch" type="search" placeholder="Tìm theo tên bài…" autocomplete="off"></label>
+              <div class="topic-toolbar"><span id="topicResultCount">17 chủ đề</span><button id="clearTopic" type="button" class="text-button" hidden>Xóa chọn chủ đề ×</button></div>
+              <label class="search-field"><span class="sr-only">Tìm chủ đề</span><span aria-hidden="true">⌕</span><input id="topicSearch" type="search" placeholder="Tìm theo tên chủ đề…" autocomplete="off"></label>
             </div>
             <div class="topic-grid" id="topicGrid" aria-live="polite"></div>
-            <p class="curriculum-note"><span aria-hidden="true">i</span> Khung nội dung theo Thông tư 05/2020/TT-BGDĐT; đề cương từng trường có thể khác nhau.</p>
+            <p class="curriculum-note"><span aria-hidden="true">i</span> Map 10+7 theo dự thảo MOET 11/2026; không dùng làm quy định đang hiệu lực. <a href="docs/RESEARCH_NOTES.md">Xem ghi chú nguồn</a>.</p>
           </div>
         </details>
       </div>
     </section>
 
-    <section class="how-section page-section" id="about" aria-labelledby="howTitle">
-      <div class="how-intro">
-        <p class="section-kicker"><span>03</span> CÁCH HỌC</p>
-        <h2 id="howTitle">Học từng chút.<br><span>Nhớ lâu hơn.</span></h2>
-      </div>
-      <ol class="how-steps">
-        <li><span class="how-index">01</span><span><b>Chọn phần</b><small>Theo học phần hoặc bài học</small></span></li>
-        <li><span class="how-index">02</span><span><b>Thử sức</b><small>Chọn số câu vừa sức</small></span></li>
-        <li><span class="how-index">03</span><span><b>Hiểu lời giải</b><small>Biết vì sao đúng</small></span></li>
-      </ol>
-    </section>
-
     <section class="quiz-section" id="quiz" aria-labelledby="quizTitle" hidden>
       <div class="quiz-heading">
         <button class="back-to-setup" id="changeMode" type="button"><span aria-hidden="true">←</span> Cài đặt lượt ôn</button>
-        <div class="quiz-heading-copy"><p class="section-kicker">GÓC LUYỆN TẬP</p><h2 id="quizTitle">Cùng bắt đầu nhé!</h2><p id="quizSubtitle">Đọc câu hỏi, chọn đáp án, rồi xem phần giải thích.</p></div>
+        <div class="quiz-heading-copy"><p class="section-kicker">PHÒNG ÔN</p><h2 id="quizTitle">Cùng bắt đầu nhé!</h2><p id="quizSubtitle">Đọc câu hỏi, chọn đáp án, rồi xem phần giải thích và nguồn.</p></div>
         <div class="progress-widget" aria-label="Tiến độ lượt ôn"><div class="progress-ring" id="progressRing"><span id="progressPct">0%</span></div><small>TIẾN ĐỘ</small></div>
       </div>
       <div class="quiz-layout" id="quizLayout">
         <article class="quiz-panel">
-          <div class="quiz-meta"><div class="quiz-tags"><span class="quiz-tag" id="quizModule">HỌC PHẦN 1</span><span class="quiz-tag tag-muted" id="quizTopic">BÀI 1</span></div><div class="question-counter" id="questionNumber">CÂU 01 / 50</div></div>
+          <div class="quiz-meta"><div class="quiz-tags"><span class="quiz-tag" id="quizModule">HỌC PHẦN I</span><span class="quiz-tag tag-muted" id="quizTopic">CHỦ ĐỀ 01</span></div><div class="question-counter" id="questionNumber">CÂU 01 / 50</div></div>
           <div class="quiz-progress-track" aria-hidden="true"><span id="trackFill"></span></div>
           <div class="question-type-row"><span class="question-type" id="questionType">GHI NHỚ</span><span class="source-note" id="sourceNote"></span></div>
           <h3 id="questionText" tabindex="-1">Đang chuẩn bị câu hỏi…</h3>
@@ -145,9 +135,9 @@
           <div class="explanation" id="explanation" role="status" aria-live="polite" hidden></div>
           <div class="quiz-footer"><button class="text-button skip-button" id="skipBtn" type="button">Bỏ qua câu này <span aria-hidden="true">↷</span></button><button class="button button-dark next-button" id="nextBtn" type="button" disabled>Chọn một đáp án <span aria-hidden="true">→</span></button></div>
         </article>
-        <aside class="quiz-side-note"><span class="side-note-mark" aria-hidden="true">i</span><b>Đừng vội đoán.</b><p>Thử nhớ lại ý chính trước, rồi đọc giải thích để hiểu mối liên hệ.</p><div class="side-note-counter"><span id="sideQuestionCount">50 câu trong lượt</span></div></aside>
+        <aside class="quiz-side-note"><span class="side-note-mark" aria-hidden="true">✦</span><b>Đừng vội đoán.</b><p>Thử nhớ lại ý chính trước, rồi đọc giải thích và đối chiếu nguồn.</p><div class="side-note-counter"><span id="sideQuestionCount">50 câu trong lượt</span></div></aside>
       </div>
-      <article class="result-panel" id="resultPanel" hidden aria-live="polite">
+      <article class="result-panel" id="resultPanel" hidden aria-live="polite" tabindex="-1">
         <div class="result-mark" aria-hidden="true">✓</div>
         <p class="section-kicker">LƯỢT ÔN ĐÃ HOÀN TẤT</p><h3 id="resultTitle">Làm tốt lắm!</h3><p id="resultCopy"></p>
         <div class="result-stats"><div><b id="resultPercent">0%</b><small>ĐIỂM ĐÚNG</small></div><div><b id="resultCorrect">0/0</b><small>TRẢ LỜI ĐÚNG</small></div><div><b id="resultSkipped">0</b><small>ĐÃ BỎ QUA</small></div></div>
@@ -156,25 +146,25 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 24" focusable="false"><path d="M16 6.2C12.3 3.8 7 3.5 3.5 4.5v14.4C8 18 12.5 18.7 16 21c3.5-2.3 8-3 12.5-2.1V4.5C25 3.5 19.7 3.8 16 6.2Z"/><path d="M16 6.2V21"/></svg></span><span class="brand-name">ÔN PHÒNG<small>HỌC CHẮC · NHỚ LÂU</small></span></a>
-    <p>Học liệu ôn tập — hãy đối chiếu với đề cương và tài liệu do giảng viên cung cấp.</p>
+  <footer class="site-footer page-section">
+    <a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">✿</span><span class="brand-name">ÔN PHÒNG<small>HỌC VUI · NHỚ DAI</small></span></a>
+    <p>Chọn phần → trả lời → đọc giải thích và nguồn.<br>Học liệu ôn tập, hãy đối chiếu với đề cương của trường.</p>
     <a href="#home" class="to-top">Lên đầu trang ↑</a>
   </footer>
 
-  <dialog class="theme-dialog" id="themeDialog" aria-labelledby="themeTitle">
+  <dialog class="theme-dialog layout-dialog" id="layoutDialog" aria-labelledby="layoutTitle">
     <form method="dialog" class="theme-dialog-inner">
-      <div class="theme-dialog-heading"><div><p class="section-kicker">BẢNG MÀU</p><h2 id="themeTitle">Chọn màu cho góc học</h2><p>Chọn màu cho không gian học của bạn.</p></div><button class="dialog-close" id="closeThemes" type="submit" aria-label="Đóng cài đặt giao diện">×</button></div>
-      <div class="theme-choices" role="group" aria-label="Các giao diện">
-        <button class="theme-choice" type="button" data-theme-choice="mint" aria-pressed="true"><span class="theme-swatch swatch-mint" aria-hidden="true"></span><span><b>Bầu trời</b><small>Xanh trời · sáng rõ</small></span><span class="theme-check" aria-hidden="true">✓</span></button>
-        <button class="theme-choice" type="button" data-theme-choice="rose" aria-pressed="false"><span class="theme-swatch swatch-rose" aria-hidden="true"></span><span><b>Lá non</b><small>Xanh non · tươi dịu</small></span><span class="theme-check" aria-hidden="true">✓</span></button>
-        <button class="theme-choice" type="button" data-theme-choice="lime" aria-pressed="false"><span class="theme-swatch swatch-lime" aria-hidden="true"></span><span><b>Nắng mật</b><small>Vàng ấm · rõ điểm nhấn</small></span><span class="theme-check" aria-hidden="true">✓</span></button>
+      <div class="theme-dialog-heading"><div><p class="section-kicker">BA BỐ CỤC</p><h2 id="layoutTitle">Chọn không gian học</h2><p>Đổi bố cục và phong cách hiển thị, không chỉ đổi màu.</p></div><button class="dialog-close" id="closeLayouts" type="button" aria-label="Đóng cài đặt bố cục">×</button></div>
+      <div class="theme-choices" role="group" aria-label="Các bố cục giao diện">
+        <button class="theme-choice layout-choice" type="button" data-layout-choice="sky" aria-pressed="true"><span class="layout-swatch layout-swatch-sky" aria-hidden="true"><i></i><i></i><i></i></span><span class="layout-choice-copy"><b>Poster</b><small>Nền lưới cyan · tiêu đề lớn · minh họa sách 3D</small></span><span class="theme-check" aria-hidden="true">✓</span></button>
+        <button class="theme-choice layout-choice" type="button" data-layout-choice="editorial" aria-pressed="false"><span class="layout-swatch layout-swatch-editorial" aria-hidden="true"><i></i><i></i><i></i></span><span class="layout-choice-copy"><b>Bài học</b><small>Trang tạp chí hồng–xanh · module ngang · đáp án hai cột</small></span><span class="theme-check" aria-hidden="true">✓</span></button>
+        <button class="theme-choice layout-choice" type="button" data-layout-choice="focus" aria-pressed="false"><span class="layout-swatch layout-swatch-focus" aria-hidden="true"><i></i><i></i><i></i></span><span class="layout-choice-copy"><b>Tập trung</b><small>Trang worksheet xanh nhạt · gọn · một cột đáp án</small></span><span class="theme-check" aria-hidden="true">✓</span></button>
       </div>
-      <p class="theme-footnote">Giao diện được lưu trên thiết bị này.</p>
+      <p class="theme-footnote">Lựa chọn được lưu trên thiết bị này. Cả ba bố cục giữ bàn phím, focus và reduced motion.</p>
     </form>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js" defer></script>
+  <script src="app.js?v=poster-3" defer></script>
 </body>
 </html>

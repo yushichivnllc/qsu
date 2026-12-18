@@ -1,0 +1,72 @@
+# Content audit — rà soát theo tư duy ngược
+
+Mục tiêu của audit không phải chỉ kiểm tra Markdown parse được. Một câu có thể đúng cấu trúc nhưng vẫn sai đáp án, có hai đáp án hoặc dùng nguồn đã lỗi thời. Audit này ghi rõ những gì đã sửa và những gì còn cần người có chuyên môn xác nhận.
+
+## 1. Các lỗi đã tìm và cách khắc phục
+
+| Rủi ro | Bằng chứng tìm thấy | Khắc phục trong repo | Kiểm tra còn lại |
+|---|---|---|---|
+| Map cũ không khớp lựa chọn dự thảo | HP I cũ có 11 bài; HP II cũ có môi trường/giao thông | Đổi map sang 10+7 theo Điều 8 dự thảo; loại `hp1-11` khỏi `TOPICS` | Kiểm tra thông tư ban hành trước khi dùng chính thức |
+| Ý nền siêu dữ liệu/lệch chủ đề | Một số câu hỏi lại tên chủ đề hoặc đưa ý an ninh quốc gia vào chủ đề nền QP-AN | Thay bằng đối tượng/phương pháp/nguyên tắc và điều khoản liên quan; giữ nhãn `review` khi chưa đủ nguồn | Giảng viên rà soát các ý mới thay thế |
+| Cộng giờ thi hai lần | Bản ghi cũ viết 38 + 10 + 3 và 25 + 8 + 3 | Đối chiếu PDF Điều 8: 38 lý thuyết đã gồm 3 giờ thi + 10 thảo luận = 48; 25 lý thuyết đã gồm 3 giờ thi + 8 thảo luận = 33 | Không cộng thêm 3 giờ lần nữa |
+| Dự thảo bị hiểu nhầm thành luật hiệu lực | Header/README cũ chỉ nói chung chung | Thêm cảnh báo ở landing, đầu `ques.md`, reference và `source_status=draft` | Không bỏ nhãn khi tái sử dụng prompt |
+| Nguồn mạng cũ | `hp2-06` cũ dẫn Luật An ninh mạng 2018 | Thay bằng các định nghĩa/điều khoản Luật 116 đã đọc; hướng dẫn thực hành tách thành `practice` | Đối chiếu OCR và bản hợp nhất trước khi trích nguyên văn |
+| Chủ đề mới thiếu nội dung | HP II bài 3–4 mới chưa có ý nền phù hợp | Thêm 18 ý nền phòng thủ dân sự và 16 ý nền tiềm lực địa phương, có điều/khoản nguồn | Giảng viên xác nhận cách giải thích học thuật |
+| Câu liên hệ có nhiều nguyên tắc plausibly đúng | Scenario chung và options chỉ là nhãn | Đổi options liên hệ sang cặp `nhãn — nội dung`; sửa các scenario trùng nguyên văn | Rà soát ngữ nghĩa từng tình huống, đặc biệt các ý `review` |
+| Đảo chiều không một–một | Nhãn cũ có thể trùng hoặc mô tả quá rộng | Nhãn trong từng chủ đề được validator yêu cầu duy nhất; reverse options lấy từ cùng chủ đề | Kiểm tra thủ công các định nghĩa chuyên ngành |
+| Biến thể chỉ đổi lời dẫn | Template cũ lặp | Giữ mô hình 300×20 nhưng công khai rõ; thêm kiểm tra trùng stem, đủ bốn option, đủ 20 biến thể/ý nền | Đây vẫn là biến thể luyện tập, không phải 6.000 sự kiện độc lập |
+| Ba theme chỉ đổi palette | Settings cũ `mint/rose/lime` | Ba layout `sky/editorial/focus` với hệ card pastel, minh họa riêng và structural CSS | Đã kiểm tra trực quan 320/360/768/1440px, bàn phím và reduced motion; còn zoom 200% và đối chiếu tương phản trên ảnh hero |
+
+## 2. Reverse audit cho từng dạng câu
+
+### Ghi nhớ / Nhận diện
+
+- **Câu hỏi ngược:** nếu bỏ đáp án đúng, có phương án nào khác cũng trả lời đúng cùng stem không?
+- **Biện pháp:** stem gắn với một `label` cụ thể; options là các mô tả của ý nền trong cùng chủ đề; validator không cho phép option trùng.
+- **Giới hạn:** một số option là sự thật ở một ngữ cảnh khác. Chúng chỉ được coi là sai khi stem yêu cầu mô tả đúng `label` được nêu. Đây là điểm cần giảng viên rà soát, không được quảng cáo là đã chứng minh không mơ hồ.
+
+### Đảo chiều
+
+- **Câu hỏi ngược:** mô tả có ánh xạ duy nhất tới một khái niệm không?
+- **Biện pháp:** nhãn trong cùng chủ đề là duy nhất; đáp án là nhãn, không phải một câu mô tả có thể khớp nhiều tên.
+- **Giới hạn:** các khái niệm gần nghĩa trong giáo trình vẫn cần người chuyên môn đối chiếu.
+
+### Liên hệ
+
+- **Câu hỏi ngược:** tình huống có đủ dữ kiện để chọn một nguyên tắc mà không phải đoán ý người ra đề không?
+- **Biện pháp:** options là cặp đầy đủ `label — answer`, giúp loại các cặp khác nhãn; scenario được viết theo hướng an toàn, hợp pháp, tôn trọng quyền riêng tư.
+- **Giới hạn:** một số scenario vẫn có thể liên quan nhiều hơn một nguyên tắc. Các câu này cần rà soát thủ công trước khi dùng làm đề thi chính thức; validator chỉ bảo đảm định dạng.
+
+### Ghép nối
+
+- **Câu hỏi ngược:** có cặp nào khác cũng đúng với đề mục không?
+- **Biện pháp:** đúng một cặp mang đúng `label` và `answer`; các cặp khác mang nhãn khác.
+- **Giới hạn:** không thay thế việc kiểm tra nghĩa của từng cặp.
+
+## 3. Kiểm tra tự động và giới hạn của nó
+
+`scripts/build_question_bank.py --check` kiểm tra:
+
+- đúng 6.000 block và ID liên tục;
+- đúng 300 nhóm ý nền × 20;
+- đúng 17 chủ đề theo map 10+7 và phân bổ HP I 3.600/HP II 2.400;
+- đúng 1.200 câu mỗi dạng;
+- bốn lựa chọn theo đúng thứ tự A–D, không trùng, đáp án hợp lệ;
+- giải thích, reference và `source_status` không rỗng;
+- stem không trùng nguyên văn;
+- câu liên hệ có bốn cặp `label — answer`;
+- file hiện có khớp bản tái tạo từ `facts.tsv`.
+
+**Validator không thể chứng minh:** đáp án học thuật đúng, nguồn có còn hiệu lực, một tình huống chỉ có một cách hiểu, hoặc một câu không có hai đáp án hợp lý. Những hạn chế này được ghi rõ trong UI/README thay vì che đi.
+
+Kiểm thử bổ sung bằng jsdom đã xác nhận: tải 6.000 câu và 17 thẻ chủ đề, đổi/lưu ba bố cục, trả lời và xem giải thích, bỏ qua đến kết quả, cũng như phục hồi sau lỗi tải 503 và bấm thử lại. Đây là kiểm thử DOM giả lập, chưa thay thế kiểm tra trực quan trên trình duyệt thật.
+
+## 4. Công việc còn cần trước khi dùng làm đề thi chính thức
+
+1. Giảng viên/người biên soạn GDQP-AN rà soát toàn bộ **239 ý nền `review`**, ưu tiên các câu về đường lối, lịch sử, biển đảo, dân tộc/tôn giáo và danh dự nhân phẩm.
+2. Đối chiếu bản hợp nhất hiện hành của Hiến pháp, các luật được nhắc trong reference cũ; không suy ra hiệu lực từ snippet tìm kiếm.
+3. Đọc lại PDF Luật 116 bằng bản in/scan rõ hơn trước khi trích nguyên văn các đoạn OCR chưa rõ.
+4. Kiểm tra thông tư MOET cuối cùng và đề cương của từng cơ sở đào tạo; cập nhật map nếu văn bản ban hành khác dự thảo.
+5. Kiểm thử trực quan ba layout ở 360px, desktop, zoom 200%, bàn phím và `prefers-reduced-motion`; bổ sung kiểm thử trình duyệt tự động nếu môi trường có Playwright.
+
+Cho đến khi hoàn tất các bước trên, sản phẩm nên được dùng như **học liệu ôn tập có nguồn và có giới hạn**, không phải đáp án chính thức của kỳ thi.
