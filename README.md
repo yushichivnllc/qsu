@@ -1,6 +1,6 @@
 # Ôn Phòng — Học chắc, nhớ lâu
 
-A responsive Vietnamese GDQP-AN quiz app for **Học phần I — Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam** and **Học phần II — Công tác quốc phòng và an ninh**. The home page now uses a bright cyan spring-poster hero with an original glossy 3D study mascot, a single clear call to action, and an airy study setup.
+A responsive Vietnamese GDQP-AN quiz app for **Học phần I — Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam** and **Học phần II — Công tác quốc phòng và an ninh**. The home page now uses a lime-green retro study-lab poster, oversized typography, and an original 3D computer-headed reading mascot, with a single clear call to action.
 
 ## Run locally
 
@@ -45,8 +45,8 @@ This is a study aid, not legal advice or an official examination key. Where a qu
 
 ## Design and accessibility
 
-- The current art direction uses a clear cyan spring sky, oversized dark/white typography, a locally bundled glossy toy-style study mascot, and restrained yellow/green accents. The page avoids repeated cards and moves the 18-lesson browser into a collapsed disclosure.
-- Change between **Mint dịu mát**, **Hồng hoa**, and **Lime nắng nhẹ** with the header's *Giao diện* setting; the choice is saved locally.
+- The current art direction takes cues from retro youth-tech posters: leaf-green field, forest-ink typography, warm ivory and yellow accents, and a locally bundled 3D study-lab scene. It avoids repeated promo cards and keeps the 18-lesson browser collapsed until requested.
+- Change between **Lá rừng**, **Đất nung**, and **Mật ong** with the header's *Giao diện* setting; the choice is saved locally.
 - Choose mixed practice, Học phần I, or Học phần II in one selector; then choose a lesson or session length.
 - Answer feedback and explanations are announced accessibly; focus is moved into the quiz, and the layout supports keyboard use, reduced motion, and narrow screens.
-- The app is static vanilla HTML/CSS/JavaScript, has no external font dependencies, bundles its original hero artwork at [`assets/hero-spring-study.png`](assets/hero-spring-study.png), and stores optional session totals in local storage.
+- The app is static vanilla HTML/CSS/JavaScript, has no external font dependencies, bundles its original hero artwork at [`assets/hero-retro-study-lab.jpg`](assets/hero-retro-study-lab.jpg), and stores optional session totals in local storage.

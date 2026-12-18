@@ -1,4 +1,4 @@
-# Prompt triển khai — Ôn Phòng: spring-poster UX/UI + GDQP-AN
+# Prompt triển khai — Ôn Phòng: retro study-lab UX/UI + GDQP-AN
 
 > Sao chép prompt trong khối bên dưới cho một coding agent có quyền đọc/sửa repository. Các phần `[...]` là biến có thể thay.
 
@@ -14,12 +14,12 @@ Bạn là một **AI product designer, UX researcher, front-end engineer và bi�
 
 Tôi đang phát triển web ôn tập Giáo dục quốc phòng và an ninh. Hãy nâng cấp đồng thời:
 
-1. **UX/UI** theo ảnh tham chiếu mới nhất: poster mùa xuân nền cyan sáng, chữ lớn biểu cảm, mascot đồ chơi 3D bóng bẩy, mây/bong bóng nhẹ và hoa vàng. Bố cục thoáng, một CTA chính, không lặp thẻ/chữ; giữ sản phẩm sinh động nhưng không sao chép chữ, logo hoặc mascot của ảnh.
+1. **UX/UI** theo ảnh tham chiếu mới nhất: poster youth-tech xanh lá, chữ khối lớn màu kem, thiết bị retro, mascot CRT 3D và điểm nhấn đèn vàng. Bố cục gọn, ít lớp, một CTA rõ; giữ nét học tập, không sao chép chữ, logo hoặc nhân vật cụ thể.
 2. **Ngân hàng câu hỏi** cho:
    - Học phần I: *Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam*.
    - Học phần II: *Công tác quốc phòng và an ninh*.
 3. **Công cụ học**: có giải thích sau từng câu, luyện tập theo học phần/bài/số câu, hỗ trợ câu hỏi đảo chiều và câu hỏi liên hệ tình huống.
-4. **Cài đặt giao diện**: cho phép chuyển giữa ba palette Mint dịu mát, Hồng hoa, Lime nắng nhẹ; lưu lựa chọn trên thiết bị.
+4. **Cài đặt giao diện**: cho phép chuyển giữa ba palette Lá rừng, Đất nung, Mật ong; lưu lựa chọn trên thiết bị.
 
 Trước khi viết mã, kiểm tra tên nhánh và `git status`. Không chuyển nhánh, không xóa thay đổi có sẵn của người dùng. Khám phá cấu trúc repo, parser, format Markdown, luồng tải ngân hàng và CSS đang được nạp. Báo cáo ngắn những gì thực sự tồn tại — không dựa vào README cũ nếu mã nói khác.
 
@@ -34,23 +34,23 @@ Trước khi viết mã, kiểm tra tên nhánh và `git status`. Không chuyể
 
 ### 4. Phân tích hình ảnh tham chiếu — tách “tinh thần” khỏi nội dung
 
-Lấy **ảnh mới nhất** làm hướng thị giác: nền trời cyan sáng, headline lớn, mascot đồ chơi xanh bóng bẩy, bong bóng/mây và bông hoa vàng. Truyền tải tinh thần vui, nhẹ, sáng nhưng giảm mật độ so với một landing page dạng dashboard.
+Lấy **ảnh mới nhất** làm hướng thị giác: poster xanh lá tươi, chữ tiêu đề khổng lồ, thiết bị CRT retro, tai nghe, bàn học và đèn vàng. Dịch chuyển năng lượng đó sang một phòng ôn tập công nghệ — gọn, có chủ đích và không giống bộ component dashboard mẫu.
 
-- Tạo hero poster rộng, không viền/khung nặng: ảnh 3D nguyên bản nằm bên phải, khoảng trống bên trái cho ÔN PHÒNG, một câu giới thiệu và một CTA chính.
-- Dùng tương phản rõ: chữ xanh navy và mảng nhấn xanh lá/vàng trên nền cyan; headline có thể biểu cảm nhưng phải đọc tốt bằng tiếng Việt.
-- Chỉ dùng một vùng chọn học phần ở trang chủ. Không nhân đôi lối tắt thành một hàng thẻ quảng bá khác. Để danh sách 18 bài trong disclosure đóng mặc định; ai cần mới mở/tìm.
-- Giữ ba palette có thể đổi: **Mint dịu mát**, **Hồng hoa**, **Lime nắng nhẹ**; bảo đảm trạng thái focus, đúng/sai và độ tương phản.
+- Dùng hero dạng poster rộng với mảng xanh lá phẳng và minh họa 3D nguyên bản ở cột phải: một học sinh CRT đang đọc workbook, ít vật dụng, ánh sáng rõ. Bên trái là chữ ÔN PHÒNG cỡ lớn, một câu mô tả và một CTA chính.
+- Ưu tiên xanh lá/forest, kem ngà và vàng ấm; chữ lớn phải có tương phản cao. Tránh gradient/glass, bóng đổ giả, sticker rải rác và nhãn trang trí không giúp sử dụng.
+- Chỉ có một bộ chọn học phần; không nhân đôi lối tắt thành thẻ quảng bá. Để danh sách 18 bài trong disclosure đóng mặc định; ai cần mới mở/tìm.
+- Giữ ba palette có thể đổi: **Lá rừng**, **Đất nung**, **Mật ong**; bảo đảm focus, trạng thái đúng/sai và độ tương phản.
 - Dùng ảnh nguyên bản, bundle cục bộ; không dùng dịch vụ ảnh/font bên ngoài. Giữ label trợ năng, bàn phím, reduced motion và responsive.
 
-Không sao chép logo, chữ hoặc mascot đặc trưng của ảnh tham chiếu. CTA phải dẫn tới đúng bộ lọc/lượt ôn hiện có.
+Không sao chép logo, chữ, nhân vật hay outfit đặc trưng của ảnh tham chiếu. CTA phải dẫn tới đúng bộ lọc/lượt ôn hiện có.
 
 ### 5. Ba giao diện trong Settings
 
 Tạo một điều khiển rõ nhãn, dùng được bằng bàn phím và trình đọc màn hình:
 
-1. `Mint dịu mát` — xanh mint tươi, dịu mắt.
-2. `Hồng hoa` — hồng phấn/rose nhẹ nhàng.
-3. `Lime nắng nhẹ` — vàng chanh pha xanh, tươi vui.
+1. `Lá rừng` — xanh lá sâu và xanh non cho poster chính.
+2. `Đất nung` — hồng đất ấm, dịu mắt.
+3. `Mật ong` — vàng hổ phách, dùng làm điểm nhấn.
 
 Yêu cầu:
 

@@ -4,9 +4,9 @@
 
 ## 1. Current visual direction from the latest supplied image
 
-The latest reference uses an electric turquoise sky, expressive oversized type, a shiny green toy character, soft clouds and bubbles, and broad yellow flowers. The home hero adapts those broad cues with a locally bundled original study mascot reading a small book, a single clear CTA, and generous empty space around the title. It does not reproduce the source poster's wording, logo, or exact character design.
+The latest reference is a vivid lime-green retro-tech poster with oversized cream lettering, a CRT-headed youth at a desk, headphones, and a warm yellow lamp. The home hero adapts that visual language to study with a locally bundled original computer-headed student reading a workbook, forest-ink typography, a single CTA, and a compact set of meaningful props. It does not reproduce the source poster's wording, logos, or exact character/outfit.
 
-The former duplicated shortcut cards have been removed. Learners now choose mixed practice, Học phần I, or Học phần II in one selector; the 18-lesson browser stays collapsed until requested. The theme setting remains available as Mint dịu mát, Hồng hoa, and Lime nắng nhẹ. The quiz retains explicit correct/incorrect wording, visible keyboard focus, responsive layout, and semantic controls.
+The duplicated shortcut cards have been removed. Learners choose mixed practice, Học phần I, or Học phần II in one selector; the 18-lesson browser stays collapsed until requested. The theme setting remains available as Lá rừng, Đất nung, and Mật ong. The quiz retains explicit correct/incorrect wording, visible keyboard focus, responsive layout, and semantic controls.
 
 ## 2. Repository findings before this update
 
