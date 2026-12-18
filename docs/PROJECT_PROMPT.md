@@ -48,21 +48,21 @@ Map chính xác phải lấy từ PDF dự thảo, Điều 8:
   - `practice`: hướng dẫn thực hành chung, không phải trích luật.
 - Tạo bảng `mệnh đề | nguồn | trạng thái | độ chắc chắn | hành động` trước khi sinh hàng loạt câu.
 
-### 4. Phân tích ảnh và thiết kế ba layout độc lập
+### 4. Phân tích ảnh và thiết kế một theme thống nhất
 
-Đọc `[REF_IMAGE]` trước khi thiết kế. Ảnh tham chiếu dùng trong dự án này có nền cyan với lưới giấy, tiêu đề rất lớn màu xanh đậm, minh họa sách–giấy 3D, hoa vàng, bướm hồng và thanh hành động giống ô tìm kiếm. Chỉ chuyển tinh thần thị giác: nền lưới, typography đậm, minh họa dimensional và khoảng trắng thoáng. Không sao chép logo TikTok/Douyin, chữ tiếng Trung, nhân vật hoặc nhận diện thương hiệu chính xác.
+Đọc `[REF_IMAGE]` trước khi thiết kế. Ảnh tham chiếu dùng trong dự án này có nền cyan với lưới giấy, tiêu đề rất lớn màu xanh đậm, minh họa sách–giấy 3D, hoa vàng, bướm hồng và thanh hành động giống ô tìm kiếm. Chỉ chuyển tinh thần thị giác: nền lưới, typography đậm, minh họa dimensional, điểm nhấn vàng–hồng và khoảng trắng thoáng. Không sao chép logo TikTok/Douyin, chữ tiếng Trung, nhân vật hoặc nhận diện thương hiệu chính xác.
 
-Tạo settings **Giao diện** với ba preset thật sự khác về cấu trúc, không chỉ đổi màu:
+Gộp mọi theme thành **một theme Poster duy nhất**, không tạo settings **Giao diện** và không lưu lựa chọn layout:
 
-1. `sky` / **Poster**: nền lưới cyan, tiêu đề lớn, minh họa sách 3D, CTA dạng thanh tìm kiếm, card thoáng và quiz có thanh bên.
-2. `editorial` / **Bài học**: trang tạp chí hồng–cyan, module ngang trên desktop, bố cục quiz hai cột/thanh bên; mobile dùng card gọn thay vì tràn.
-3. `focus` / **Tập trung**: worksheet xanh nhạt gọn hơn, chữ lớn, ưu tiên câu hỏi, một cột câu trả lời, không hero art hoặc thanh bên.
+- Nền cyan có lưới và ánh sáng chéo mềm; typography xanh đậm rất lớn kèm một dòng viết tay phụ.
+- Minh họa sách–giấy 3D nguyên bản, hoa vàng và bướm hồng; CTA dạng thanh tìm kiếm dẫn thẳng tới phần luyện tập.
+- Card học phần, quiz và kết quả dùng chung ngôn ngữ thị giác, không chuyển sang theme khác.
 
 Yêu cầu kỹ thuật:
 
-- Đổi `data-layout` trên `html`, cập nhật `aria-pressed`, lưu `localStorage` trong `try/catch`; lỗi storage không chặn app.
+- Giữ `data-theme="poster"` cố định trên `html`; không đọc/ghi `onphong.layout` và không tạo dialog chọn theme.
 - Chỉ nạp một stylesheet chính; không tải đồng loạt các CSS thực nghiệm gây xung đột cascade.
-- Giữ focus bàn phím, nhãn đúng/sai bằng chữ, responsive 320/360px, reduced motion và tương phản ở cả ba layout.
+- Giữ focus bàn phím, nhãn đúng/sai bằng chữ, responsive 320/360px, reduced motion và tương phản trong theme thống nhất.
 - Dùng ảnh/font local nếu có; không phụ thuộc dịch vụ ngoài khi không cần.
 
 ### 5. UX và luồng tương tác
@@ -89,7 +89,7 @@ Trước khi sinh, kiểm tra ngược:
 | Đảo chiều có ánh xạ một–một không? | Nhãn trong chủ đề phải duy nhất; kiểm tra từng cặp. |
 | Có câu chỉ đổi từ ngữ? | Công khai mô hình biến thể; tăng độ phủ ý nền có nguồn thay vì giả vờ 6.000 sự kiện độc lập. |
 | Luật/chương trình đã đổi? | Kiểm tra bản hợp nhất và mốc hiệu lực; đánh dấu `review` nếu chưa đủ nguồn. |
-| Ba layout đẹp nhưng khó đọc? | Kiểm tra contrast, focus, zoom 200%, 360px và reduced motion. |
+| Theme thống nhất nhưng khó đọc trên từng màn hình? | Kiểm tra contrast, focus, zoom 200%, 360px, quiz và reduced motion. |
 | Fetch/storage làm app chết? | Có error/retry/fallback; storage không chặn kết quả. |
 
 Markdown schema tối thiểu:
@@ -119,7 +119,7 @@ Validator phải kiểm tra tổng câu, ID, map 10+7, 300×20, bốn option kh�
 - App tải/parse đúng 6.000 item; mỗi item có giải thích, nguồn và trạng thái nguồn.
 - Hai học phần và đủ 17 chủ đề có thể lọc; HP I 3.600/HP II 2.400; map khớp `facts.tsv`.
 - Lượt ôn không lặp question ID; xử lý pool nhỏ hơn số câu đã chọn.
-- Ba layout chuyển đổi và khôi phục sau reload; khác nhau về cấu trúc, không chỉ màu.
+- Một theme Poster cố định được dùng xuyên suốt; không có bộ chọn theme hoặc layout preference.
 - Kiểm tra tải thành công/lỗi/retry, chọn đúng/sai, bỏ qua câu cuối, kết quả, lượt mới và storage lỗi.
 - Dùng được ở 320/360px/desktop, bàn phím, focus, thông báo màn hình và reduced motion.
 - Chạy `node --check app.js`, `node --test tests/app.test.js`, Python unittest discovery và `python3 scripts/build_question_bank.py --check`.
@@ -130,7 +130,7 @@ Validator phải kiểm tra tổng câu, ID, map 10+7, 300×20, bốn option kh�
 1. Sửa trực tiếp repo trên nhánh hiện tại.
 2. `src/facts.tsv` và `src/ques.md` có schema ổn định, giải thích/nguồn/status.
 3. Generator/validator tái lập được và tests.
-4. Ba layout + settings lưu được.
+4. Một theme Poster thống nhất, không có settings chọn theme.
 5. `docs/PROJECT_PROMPT.md` tái sử dụng, `docs/RESEARCH_NOTES.md`, `docs/CONTENT_AUDIT.md`, README/design notes.
 6. Báo cáo ngắn kết quả kiểm tra và giới hạn cần giảng viên rà soát; không tuyên bố đã xác nhận toàn bộ nếu chưa làm.
 

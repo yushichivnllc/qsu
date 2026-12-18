@@ -35,20 +35,18 @@ This is a draft, not an effective replacement for TT05/2020 or a school's assign
 
 ## User journey
 
-1. See an airy cyan graph-paper poster with an oversized headline, original 3D study art and a search-style CTA; the draft-source warning sits directly below it.
+1. See one unified Poster canvas: a cyan graph-paper background, soft diagonal light, oversized deep-teal type, a handwritten accent, original dimensional study art and a search-style CTA; the draft-source warning sits directly below it.
 2. Pick both modules, HP I, or HP II; optionally open the 17-topic browser and search/filter it.
 3. Choose 30, 50, 60, or 100 questions. Topic pools draw variants if the requested round exceeds the number of anchors.
 4. Answer each question once, see a text-labelled correct/incorrect state plus explanation and source, or skip.
 5. Review the result, replay the current selection, or return to setup.
-6. Open **Giao diện** and switch among `sky`, `editorial`, and `focus`; the choice persists locally.
+6. Use the same Poster theme throughout setup, quiz and result; there is no theme switch or saved layout preference.
 
-## Three layout systems
+## One unified theme
 
-- **`sky` / Poster:** cyan graph paper, oversized dark type, original dimensional book/paper art, a search-style CTA, spacious module cards and a quiz sidebar. Only broad visual cues are adapted; the reference logo, Chinese wording and exact characters are not copied.
-- **`editorial` / Bài học:** pink–cyan magazine rows with horizontal module cards on desktop, two-column answers and a quiz sidebar; compact cards remain usable on mobile.
-- **`focus` / Tập trung:** compact blue worksheet, larger question text, single-column answers, no hero art or quiz sidebar, and compact cards on mobile.
+- **Poster:** cyan graph paper, oversized dark type, a soft diagonal light wash, original dimensional book/paper art, yellow and pink accents, a search-style CTA, spacious module cards and a quiz sidebar. Only broad visual cues are adapted; the reference logo, Chinese wording and exact characters are not copied.
 
-These are independent structural rules in `styles/sky-study-poster.css`, not three color palettes. Only that stylesheet is loaded. All layouts retain semantic controls, visible focus, text labels for answer states, responsive rules, and reduced-motion support.
+The single structural stylesheet is `styles/sky-study-poster.css`. It retains semantic controls, visible focus, text labels for answer states, responsive rules, and reduced-motion support.
 
 ## State model
 
@@ -62,7 +60,7 @@ Important invariants:
 - Session size is bounded by distinct Markdown question items in the chosen pool; no duplicate question IDs occur in one session.
 - Progress uses a non-zero denominator and reaches 100% on completion.
 - Focus moves to the question at launch and subsequent questions; reduced-motion settings are honored.
-- Layout choice is applied to `document.documentElement.dataset.layout` and saved with `try/catch`.
+- The document uses the fixed `data-theme="poster"` theme. No layout preference is read or written; only optional study statistics use local storage.
 
 ## Reverse failure analysis
 
@@ -73,16 +71,16 @@ Important invariants:
 | Stale curriculum is treated as current | Keep dated source notes and `draft` status; verify the final publication before changing the map. |
 | A multiple-choice item has two plausible keys | Apply the reverse audit in `docs/CONTENT_AUDIT.md`; narrow the stem, use explicit pairs, improve distractors, or remove the item. |
 | Individual topic has fewer anchors than round size | Sample one per anchor first; fill with unique alternative forms only afterwards. |
-| Three layouts create inconsistent contrast | Centralize layout variables; keep text/focus/status colors and labels independent of decorative color. |
+| One theme becomes inconsistent across screens | Share the same tokens and component rules across setup, quiz and result; keep text/focus/status colors independent of decorative color. |
 | Local storage is malformed or unavailable | Catch parse and write errors; keep counters optional. |
-| Mobile/keyboard access is lost | Semantic buttons, `aria-pressed`, dialog, visible focus, reduced motion and 360px rules. |
+| Mobile/keyboard access is lost | Semantic buttons, `aria-pressed`, visible focus, reduced motion and 360px rules; use the menu/topic picker for navigation. |
 
 ## Acceptance checklist
 
 - Exactly 6,000 valid Markdown items, 3,600 HP I and 2,400 HP II; all 17 topics represented.
 - Exactly 300 source anchors, 20 items per anchor, five balanced question types.
 - Every question has four unique options, one letter key, an explanation, a source and a source status.
-- App setup, topic search/filter, layout switch, answer/skip/result/retry flows work.
-- No horizontal overflow at 320, 360, 768 or 1440px; contrast and keyboard focus remain clear in all three layouts.
+- App setup, topic search/filter, answer/skip/result/retry flows work without a theme picker.
+- No horizontal overflow at 320, 360, 768 or 1440px; contrast and keyboard focus remain clear in the unified theme.
 - `node --check app.js`, `node --test tests/app.test.js`, Python unittest discovery, and `python3 scripts/build_question_bank.py --check` pass.
 - Remaining academic/legal review is disclosed rather than hidden.

@@ -49,7 +49,11 @@ test('malformed Markdown is rejected instead of silently producing a partial qui
   assert.throws(() => app.validateBank(parsed.slice(0, 10)), /6.000/);
 });
 
-test('layout choices are three distinct structural presets', () => {
-  assert.deepEqual(app.LAYOUTS.map((layout) => layout.id), ['sky', 'editorial', 'focus']);
-  assert.equal(new Set(app.LAYOUTS.map((layout) => layout.description)).size, 3);
+test('the app ships one fixed poster theme without a theme switcher', () => {
+  assert.equal(app.THEME_ID, 'poster');
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  assert.match(html, /data-theme="poster"/);
+  assert.doesNotMatch(html, /data-layout-choice|layoutDialog|layoutButton|onphong\.layout/);
+  assert.doesNotMatch(html, /neo-|aurora-/);
+  assert.equal((html.match(/<link rel="stylesheet"/g) || []).length, 1);
 });
