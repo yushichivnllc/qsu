@@ -1,4 +1,4 @@
-# Prompt triển khai — Ôn Phòng: retro study-lab UX/UI + GDQP-AN
+# Prompt triển khai — Ôn Phòng: sky-poster UX/UI + GDQP-AN
 
 > Sao chép prompt trong khối bên dưới cho một coding agent có quyền đọc/sửa repository. Các phần `[...]` là biến có thể thay.
 
@@ -14,12 +14,12 @@ Bạn là một **AI product designer, UX researcher, front-end engineer và bi�
 
 Tôi đang phát triển web ôn tập Giáo dục quốc phòng và an ninh. Hãy nâng cấp đồng thời:
 
-1. **UX/UI** theo ảnh tham chiếu mới nhất: poster youth-tech xanh lá, chữ khối lớn màu kem, thiết bị retro, mascot CRT 3D và điểm nhấn đèn vàng. Bố cục gọn, ít lớp, một CTA rõ; giữ nét học tập, không sao chép chữ, logo hoặc nhân vật cụ thể.
+1. **UX/UI** theo ảnh tham chiếu mới nhất: bầu trời cyan sáng, mây mảnh, chữ trắng lớn, dải cỏ xanh và cảm giác chuyển động bay bổng. Chuyển tinh thần đó sang chủ đề học tập bằng minh họa nguyên bản; bố cục thoáng, một CTA rõ, không sao chép nhận diện/nhân vật của ảnh.
 2. **Ngân hàng câu hỏi** cho:
    - Học phần I: *Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam*.
    - Học phần II: *Công tác quốc phòng và an ninh*.
 3. **Công cụ học**: có giải thích sau từng câu, luyện tập theo học phần/bài/số câu, hỗ trợ câu hỏi đảo chiều và câu hỏi liên hệ tình huống.
-4. **Cài đặt giao diện**: cho phép chuyển giữa ba palette Lá rừng, Đất nung, Mật ong; lưu lựa chọn trên thiết bị.
+4. **Cài đặt giao diện**: cho phép chuyển giữa ba palette Bầu trời, Lá non, Nắng mật; lưu lựa chọn trên thiết bị.
 
 Trước khi viết mã, kiểm tra tên nhánh và `git status`. Không chuyển nhánh, không xóa thay đổi có sẵn của người dùng. Khám phá cấu trúc repo, parser, format Markdown, luồng tải ngân hàng và CSS đang được nạp. Báo cáo ngắn những gì thực sự tồn tại — không dựa vào README cũ nếu mã nói khác.
 
@@ -34,12 +34,12 @@ Trước khi viết mã, kiểm tra tên nhánh và `git status`. Không chuyể
 
 ### 4. Phân tích hình ảnh tham chiếu — tách “tinh thần” khỏi nội dung
 
-Lấy **ảnh mới nhất** làm hướng thị giác: poster xanh lá tươi, chữ tiêu đề khổng lồ, thiết bị CRT retro, tai nghe, bàn học và đèn vàng. Dịch chuyển năng lượng đó sang một phòng ôn tập công nghệ — gọn, có chủ đích và không giống bộ component dashboard mẫu.
+Lấy **ảnh mới nhất** làm cảm hứng về ánh sáng và không gian: nền trời cyan, mây mỏng, chữ trắng lớn, luồng giấy bay và mảng cỏ xanh ở chân ảnh. Truyền tải sự tươi sáng, tự do và giàu năng lượng mà không biến trang học thành quảng cáo.
 
-- Dùng hero dạng poster rộng với mảng xanh lá phẳng và minh họa 3D nguyên bản ở cột phải: một học sinh CRT đang đọc workbook, ít vật dụng, ánh sáng rõ. Bên trái là chữ ÔN PHÒNG cỡ lớn, một câu mô tả và một CTA chính.
-- Ưu tiên xanh lá/forest, kem ngà và vàng ấm; chữ lớn phải có tương phản cao. Tránh gradient/glass, bóng đổ giả, sticker rải rác và nhãn trang trí không giúp sử dụng.
-- Chỉ có một bộ chọn học phần; không nhân đôi lối tắt thành thẻ quảng bá. Để danh sách 18 bài trong disclosure đóng mặc định; ai cần mới mở/tìm.
-- Giữ ba palette có thể đổi: **Lá rừng**, **Đất nung**, **Mật ong**; bảo đảm focus, trạng thái đúng/sai và độ tương phản.
+- Dùng hero poster rộng: chữ ÔN PHÒNG rõ ở bên trái; minh họa nguyên bản bên phải về sinh viên đang đọc sách, những trang giấy trống được gió cuốn lên; một CTA dẫn vào đúng luồng ôn.
+- Dùng xanh trời, navy, trắng và vàng làm điểm nhấn; bảo đảm tương phản. Không dùng hạt giống/nhân vật/logo của ảnh tham chiếu, không chèn chữ giả vào minh họa, tránh kính mờ, đổ bóng dày, nhãn trang trí và CTA lặp.
+- Giữ một bộ chọn học phần, không nhân đôi lối tắt thành thẻ quảng bá. Để danh sách 18 bài trong disclosure đóng mặc định; ai cần mới mở/tìm.
+- Giữ ba palette có thể đổi: **Bầu trời**, **Lá non**, **Nắng mật**; bảo đảm focus, trạng thái đúng/sai và độ tương phản.
 - Dùng ảnh nguyên bản, bundle cục bộ; không dùng dịch vụ ảnh/font bên ngoài. Giữ label trợ năng, bàn phím, reduced motion và responsive.
 
 Không sao chép logo, chữ, nhân vật hay outfit đặc trưng của ảnh tham chiếu. CTA phải dẫn tới đúng bộ lọc/lượt ôn hiện có.
@@ -48,9 +48,9 @@ Không sao chép logo, chữ, nhân vật hay outfit đặc trưng của ảnh t
 
 Tạo một điều khiển rõ nhãn, dùng được bằng bàn phím và trình đọc màn hình:
 
-1. `Lá rừng` — xanh lá sâu và xanh non cho poster chính.
-2. `Đất nung` — hồng đất ấm, dịu mắt.
-3. `Mật ong` — vàng hổ phách, dùng làm điểm nhấn.
+1. `Bầu trời` — cyan sáng, xanh biển sâu.
+2. `Lá non` — xanh lá tươi, dịu mắt.
+3. `Nắng mật` — vàng ấm, dùng làm điểm nhấn.
 
 Yêu cầu:
 

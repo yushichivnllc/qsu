@@ -4,9 +4,9 @@
 
 ## 1. Current visual direction from the latest supplied image
 
-The latest reference is a vivid lime-green retro-tech poster with oversized cream lettering, a CRT-headed youth at a desk, headphones, and a warm yellow lamp. The home hero adapts that visual language to study with a locally bundled original computer-headed student reading a workbook, forest-ink typography, a single CTA, and a compact set of meaningful props. It does not reproduce the source poster's wording, logos, or exact character/outfit.
+The latest reference is a luminous cyan anniversary-style poster with cloud-soft sky, monumental white type, a bright green horizon, and an upward sense of motion. The home hero adapts only those broad cues with an original student standing on a grassy ridge, reading a workbook as blank pages rise in the breeze. It avoids the reference's brand, logo, wording, seed motif, and character.
 
-The duplicated shortcut cards have been removed. Learners choose mixed practice, Học phần I, or Học phần II in one selector; the 18-lesson browser stays collapsed until requested. The theme setting remains available as Lá rừng, Đất nung, and Mật ong. The quiz retains explicit correct/incorrect wording, visible keyboard focus, responsive layout, and semantic controls.
+Learners choose mixed practice, Học phần I, or Học phần II in one selector; the 18-lesson browser stays collapsed until requested. The theme setting offers Bầu trời, Lá non, and Nắng mật. The quiz retains explicit correct/incorrect wording, visible keyboard focus, responsive layout, and semantic controls.
 
 ## 2. Repository findings before this update
 

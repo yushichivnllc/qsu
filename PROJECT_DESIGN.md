@@ -29,18 +29,18 @@ The base curriculum map is the higher-education program under **Thông tư 05/20
 
 ## User journey
 
-1. See a lime-green retro study-lab poster with oversized type, a 3D computer-headed reading mascot, and one direct CTA.
+1. See a luminous cyan-sky poster with oversized white type, an original student-and-rising-pages scene, and one direct CTA.
 2. Pick both modules, HP I, or HP II in one uncluttered selector; optionally open the lesson browser to filter by topic.
 3. Choose 30, 50, 60, or 100 questions. Topic pools draw variants if the requested session exceeds the number of unique anchors.
 4. Answer each question once, see a clear visual state plus text explanation, or skip.
 5. Review the result, replay the current selection, or return to setup.
-6. Open Settings at any time to switch among Lá rừng, Đất nung, and Mật ong. Theme choice persists locally.
+6. Open Settings at any time to switch among Bầu trời, Lá non, and Nắng mật. Theme choice persists locally.
 
 ## Visual direction from the latest supplied image
 
-The reference is a vivid leaf-green youth-tech poster: huge cream lettering, retro computer hardware, a desk lamp, and a character using a handheld device at a desk. Adapt that composition for study, not gaming or commerce: an original CRT-headed student reading a workbook in a compact study lab, forest-green type, warm ivory surfaces, and a single amber CTA. Keep the title area calm, the image contained in one strong poster, and the rest of the page sparse. Avoid generic gradients, faux-glass panels, repeated promotional cards, decorative UI labels, and multiple calls to action. Do not copy source text, logos, or the exact character/outfit.
+The latest reference is an airy anniversary-style sky poster: luminous cyan, soft cloud streaks, monumental white lettering, green growth along the lower edge, and a feeling of lift. Adapt only that broad mood for study with an original grounded student reading a workbook as blank pages rise in the breeze. Use a clear blue sky, cool navy for body copy, a small warm-yellow action, and a restrained grass horizon. Keep the rest of the page light and legible; avoid copied logos/text, the reference's seed/character, generic glass panels, repeated promo cards, and decorative labels.
 
-The landing hero artwork is locally bundled at `assets/hero-retro-study-lab.jpg`. The three theme settings remain Lá rừng, Đất nung, and Mật ong. Keep interaction states, quiz answer feedback, focus visibility, reduced motion, and readable contrast intact. The question bank, parser, lesson coverage, and practice flows remain unchanged; the responsive design layer is `styles/retro-study-lab.css`.
+The landing hero artwork is locally bundled at `assets/hero-sky-study.jpg`. The three theme settings remain Bầu trời, Lá non, and Nắng mật. Keep interaction states, quiz answer feedback, focus visibility, reduced motion, and readable contrast intact. The question bank, parser, lesson coverage, and practice flows remain unchanged; the responsive design layer is `styles/sky-study-poster.css`.
 
 
 ## State model
