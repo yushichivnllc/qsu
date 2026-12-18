@@ -24,20 +24,20 @@
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-html[data-theme="purple"] {
-  --accent: #b946f5;
-  --accent-deep: #7d20b6;
-  --accent-soft: #f2dcff;
+html[data-theme="mint"] {
+  --accent: #42b99c;
+  --accent-deep: #167c69;
+  --accent-soft: #e5f7f1;
 }
-html[data-theme="yellow"] {
-  --accent: #fff43b;
-  --accent-deep: #d9bf00;
-  --accent-soft: #fffbd0;
+html[data-theme="rose"] {
+  --accent: #ef9cad;
+  --accent-deep: #a54664;
+  --accent-soft: #fff0f3;
 }
-html[data-theme="orange"] {
-  --accent: #ff5a08;
-  --accent-deep: #d74200;
-  --accent-soft: #ffe1d1;
+html[data-theme="lime"] {
+  --accent: #dbca64;
+  --accent-deep: #736522;
+  --accent-soft: #faf6dc;
 }
 
 * { box-sizing: border-box; }
@@ -343,9 +343,9 @@ main { overflow: clip; }
 .theme-choice:hover { transform: translateY(-1px); border-color: var(--ink); }
 .theme-choice[aria-pressed="true"] { border: 2px solid var(--ink); background: var(--accent-soft); box-shadow: 2px 2px 0 var(--ink); }
 .theme-swatch { display: grid; place-items: center; width: 50px; height: 43px; border: 1.5px solid var(--ink); border-radius: 9px; box-shadow: 2px 2px 0 var(--ink); font-size: 20px; }
-.swatch-purple { background: #b946f5; }
-.swatch-yellow { background: #fff43b; }
-.swatch-orange { background: #ff5a08; }
+.swatch-mint { background: #c9f0e4; }
+.swatch-rose { background: #f8dce7; }
+.swatch-lime { background: #edf2be; }
 .theme-choice b, .theme-choice small { display: block; }
 .theme-choice b { font-size: 12px; font-weight: 950; }
 .theme-choice small { margin-top: 3px; color: var(--muted); font-size: 9px; }
@@ -477,19 +477,6 @@ main { overflow: clip; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
-
-/* Keep the selected poster palette unmistakable without compromising contrast. */
-html[data-theme="yellow"] .hero-poster {
-  background-image: repeating-linear-gradient(-13deg, transparent 0 45px, rgba(23,18,27,.035) 45px 47px);
-}
-html[data-theme="yellow"] .hero-sticker { transform: rotate(3deg); }
-html[data-theme="yellow"] .hero-copy h1 { transform: skewY(-1deg); }
-html[data-theme="orange"] .hero-poster {
-  background-image: radial-gradient(circle at 79% 27%, rgba(255,255,255,.18) 0 2px, transparent 2.5px);
-  background-size: 22px 22px;
-}
-html[data-theme="orange"] .hero-sticker { right: 4%; bottom: 10%; transform: rotate(5deg); }
-html[data-theme="orange"] .module-card.is-active { background: #ffe0d0; }
 
 body.is-quiz .hero-wrap,
 body.is-quiz .practice-section,

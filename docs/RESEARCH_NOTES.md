@@ -2,11 +2,11 @@
 
 **Research snapshot:** 18 December 2026 (UTC). This file records what the repository and source references support; it is not a legal opinion or a substitute for a university syllabus.
 
-## 1. What the latest supplied image communicates
+## 1. Current visual direction from the latest supplied image
 
-The latest reference is a premium 3D toy-marketplace landing page: cool white/lilac atmosphere, subtle fogged gradients, floating collectible objects, a playful greeting bubble, miniature white product cards at slight angles, and a huge glossy inflated purple wordmark with soft depth. The overall composition is airy and centered; the objects feel like rounded vinyl/clay toys with studio lighting and soft shadows, rather than flat icon stickers.
+The latest reference supersedes the earlier soft-3D direction. It asks for three poster-like content cards, cheerful and natural 2D illustration, pastel mint–rose–lime color, short labels, legible titles and descriptions, and direct calls to action. The implementation uses flat inline SVG scenes in individual colored art panels, restrained editorial typography, and lightly bordered white card bodies. It intentionally avoids glossy 3D objects, inflated lettering, glass effects, and heavy gradients.
 
-The site translates those signals into a learning interface without copying the reference brand or its NFT subject matter: a centered 3D-style “ÔN TẬP” wordmark, a locally bundled original study-object illustration, two clickable floating module cards, a light translucent nav, and soft pastel card surfaces. The earlier three palette setting remains but now uses lavender, butter-yellow, and peach. The quiz remains calm and readable, with explicit correct/incorrect wording, visible keyboard focus, and semantic controls.
+The three cards lead to Học phần I, Học phần II, and mixed practice. Each includes the relevant lesson/question count and a direct action. The theme setting remains available as Mint dịu mát, Hồng hoa, and Lime nắng nhẹ. The quiz retains explicit correct/incorrect wording, visible keyboard focus, responsive layout, and semantic controls.
 
 ## 2. Repository findings before this update
 

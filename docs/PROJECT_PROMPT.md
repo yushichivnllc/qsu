@@ -1,4 +1,4 @@
-# Prompt triển khai — Ôn Phòng: UX/UI soft 3D marketplace + GDQP-AN
+# Prompt triển khai — Ôn Phòng: editorial illustrations + GDQP-AN
 
 > Sao chép prompt trong khối bên dưới cho một coding agent có quyền đọc/sửa repository. Các phần `[...]` là biến có thể thay.
 
@@ -14,12 +14,12 @@ Bạn là một **AI product designer, UX researcher, front-end engineer và bi�
 
 Tôi đang phát triển web ôn tập Giáo dục quốc phòng và an ninh. Hãy nâng cấp đồng thời:
 
-1. **UX/UI** theo tinh thần ảnh tham chiếu mới nhất: marketplace đồ chơi 3D pastel, floating cards và chữ nổi bóng.
+1. **UX/UI** theo ảnh tham chiếu mới nhất: ba thẻ nội dung dạng poster, illustration vector 2D vui và tự nhiên, nhãn ngắn, tiêu đề/nội dung rõ, CTA trực tiếp, pastel mint–hồng–lime. Tránh giao diện bóng 3D, glass và hiệu ứng gradient nặng.
 2. **Ngân hàng câu hỏi** cho:
    - Học phần I: *Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam*.
    - Học phần II: *Công tác quốc phòng và an ninh*.
 3. **Công cụ học**: có giải thích sau từng câu, luyện tập theo học phần/bài/số câu, hỗ trợ câu hỏi đảo chiều và câu hỏi liên hệ tình huống.
-4. **Cài đặt giao diện**: cho phép chuyển giữa ba palette pastel (lavender, vàng bơ, đào); lưu lựa chọn trên thiết bị.
+4. **Cài đặt giao diện**: cho phép chuyển giữa ba palette pastel mint, rose và lime; lưu lựa chọn trên thiết bị.
 
 Trước khi viết mã, kiểm tra tên nhánh và `git status`. Không chuyển nhánh, không xóa thay đổi có sẵn của người dùng. Khám phá cấu trúc repo, parser, format Markdown, luồng tải ngân hàng và CSS đang được nạp. Báo cáo ngắn những gì thực sự tồn tại — không dựa vào README cũ nếu mã nói khác.
 
@@ -34,23 +34,23 @@ Trước khi viết mã, kiểm tra tên nhánh và `git status`. Không chuyể
 
 ### 4. Phân tích hình ảnh tham chiếu — tách “tinh thần” khỏi nội dung
 
-Dùng **ảnh mới nhất** làm hướng thị giác chính: một sàn marketplace 3D đồ chơi, nền trắng/lilac sương nhẹ, nav mảnh như kính mờ, vật thể sưu tầm nổi quanh trung tâm, thẻ sản phẩm trắng nghiêng, bong bóng chào, chữ lớn dạng nhựa bóng phồng và bóng đổ ambient mềm.
+Dùng **ảnh mới nhất** làm hướng thị giác chính: ba thẻ nội dung như poster, illustration 2D có nét kể chuyện, bố cục editorial thoáng, màu pastel mint–hồng–lime, nhãn ngắn, chữ dễ đọc và CTA rõ.
 
-- Xây bố cục hero trung tâm, thoáng; headline là từ khóa 3D nổi bật, CTA dạng viên thuốc tối, subtitle đen rõ.
-- Tạo card “học phần” như thẻ sản phẩm đang lơ lửng, có góc nghiêng nhẹ và có thể nhấp để nhảy đến lựa chọn tương ứng.
-- Dùng vật liệu mềm (vinyl/clay/plush), gradients tinh tế, highlight bóng sáng, bóng đổ khuếch tán, nền lavender-trắng.
-- Giữ ba palette có thể đổi: **Tím mơ màng**, **Vàng bơ**, **Đào pastel**. Không làm giảm độ tương phản của văn bản.
-- Dùng illustration nguyên bản, có thể bundle trong repo; tránh phụ thuộc dịch vụ hình ảnh/font bên ngoài. Không làm mất trạng thái focus, label và thông tin trợ năng để đổi lấy hiệu ứng thị giác.
+- Tổ chức phần mở đầu quanh đúng ba thẻ: Học phần I, Học phần II và luyện tập tổng hợp. Mỗi thẻ có vùng minh họa phía trên, kicker ngắn, tiêu đề/mô tả súc tích và footer nêu số câu cùng hành động trực tiếp.
+- Vẽ minh họa vector 2D phẳng, vui và tự nhiên; ưu tiên hình khối có chủ ý, chi tiết kể chuyện và cảm giác được vẽ thủ công thay vì icon stock chung chung.
+- Giữ nền sáng, typography editorial và bề mặt thẻ tiết chế. Tránh 3D bóng, glass, chữ phồng, gradient trang trí nặng và shadow phô trương.
+- Giữ ba palette có thể đổi: **Mint dịu mát**, **Hồng hoa**, **Lime nắng nhẹ**. Không làm giảm độ tương phản của văn bản.
+- Dùng illustration nguyên bản hoặc SVG inline; tránh phụ thuộc dịch vụ ảnh/font bên ngoài. Không làm mất trạng thái focus, label và thông tin trợ năng để đổi lấy hiệu ứng thị giác.
 
-Không sao chép logo, mascot, brand hay các vật phẩm đặc trưng của ảnh tham chiếu. Chuyển tinh thần đồ chơi sưu tầm sang sách, lá chắn kiến thức, địa cầu, thẻ flashcard và hành vi ôn tập.
+Không sao chép logo, mascot hay tài sản sở hữu của ảnh tham chiếu. Giữ nội dung học thật và CTA thực sự dẫn đến các bộ lọc/lượt ôn tương ứng.
 
 ### 5. Ba giao diện trong Settings
 
 Tạo một điều khiển rõ nhãn, dùng được bằng bàn phím và trình đọc màn hình:
 
-1. `Tím mơ màng` — lavender dịu, bề mặt 3D bóng mềm.
-2. `Vàng bơ` — vàng kem ấm, điểm nhấn dịu mắt.
-3. `Đào pastel` — màu đào/peach, bóng đổ và highlight mềm.
+1. `Mint dịu mát` — xanh mint tươi, dịu mắt.
+2. `Hồng hoa` — hồng phấn/rose nhẹ nhàng.
+3. `Lime nắng nhẹ` — vàng chanh pha xanh, tươi vui.
 
 Yêu cầu:
 

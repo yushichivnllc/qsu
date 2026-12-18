@@ -36,7 +36,7 @@ const TOPICS = [
   { id: 'hp2-07', module: 'hp2', lesson: 7, icon: '☼', title: 'An ninh phi truyền thống và các mối đe dọa ở Việt Nam', short: 'An ninh phi truyền thống' }
 ];
 
-const THEME_IDS = ['purple', 'yellow', 'orange'];
+const THEME_IDS = ['mint', 'rose', 'lime'];
 const TYPE_ROTATION = ['Ghi nhớ', 'Nhận diện', 'Đảo chiều', 'Liên hệ', 'Ghép nối'];
 const EXPECTED_QUESTION_COUNT = 6000;
 
@@ -450,9 +450,9 @@ function showToast(message) {
 }
 
 function applyTheme(themeId) {
-  const theme = THEME_IDS.includes(themeId) ? themeId : 'purple';
+  const theme = THEME_IDS.includes(themeId) ? themeId : 'mint';
   document.documentElement.dataset.theme = theme;
-  const themeColors = { purple: '#a48cf5', yellow: '#ffdf91', orange: '#ffad91' };
+  const themeColors = { mint: '#42b99c', rose: '#ef9cad', lime: '#dbca64' };
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
   if (themeColorMeta) themeColorMeta.setAttribute('content', themeColors[theme]);
   document.querySelectorAll('.theme-choice').forEach((button) => {

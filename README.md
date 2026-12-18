@@ -1,6 +1,6 @@
 # Ôn Phòng — Học chắc, nhớ lâu
 
-A responsive Vietnamese GDQP-AN quiz app for **Học phần I — Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam** and **Học phần II — Công tác quốc phòng và an ninh**. The interface offers three comic-poster palettes inspired by the supplied reference image.
+A responsive Vietnamese GDQP-AN quiz app for **Học phần I — Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam** and **Học phần II — Công tác quốc phòng và an ninh**. The landing page uses three editorial, poster-like study cards with original flat 2D illustrations and a soft mint–rose–lime palette.
 
 ## Run locally
 
@@ -45,9 +45,9 @@ This is a study aid, not legal advice or an official examination key. Where a qu
 
 ## Design and accessibility
 
-- The current visual direction follows a soft 3D toy-marketplace reference: a calm lilac-white canvas, floating study cards, glossy rounded forms, gentle shadows, and an original generated study-object illustration.
-- Change between **Tím mơ màng**, **Vàng bơ**, and **Đào pastel** with the header's *Giao diện* setting; the choice is saved locally.
-- The two floating home-screen cards also jump directly to Học phần I or II in the practice setup.
+- The current visual direction is editorial and illustration-led: three poster-like cards use flat, original SVG artwork, short labels, clear course summaries, and direct calls to action. It deliberately avoids glossy 3D and glass effects.
+- Change between **Mint dịu mát**, **Hồng hoa**, and **Lime nắng nhẹ** with the header's *Giao diện* setting; the choice is saved locally.
+- The two course cards jump directly to Học phần I or II in the practice setup; the third takes learners to the practice controls.
 - Select a module, lesson, session length, or search the topic map.
 - Answer feedback and explanations are announced accessibly; focus is moved into the quiz, and the layout supports keyboard use, reduced motion, and narrow screens.
 - The app is static vanilla HTML/CSS/JavaScript, has no external font/image dependencies, and stores optional session totals in local storage.
