@@ -15,6 +15,7 @@ Mục tiêu của audit không phải chỉ kiểm tra Markdown parse được. 
 | Câu liên hệ có nhiều nguyên tắc plausibly đúng | Scenario chung và options chỉ là nhãn | Đổi options liên hệ sang cặp `nhãn — nội dung`; sửa các scenario trùng nguyên văn | Rà soát ngữ nghĩa từng tình huống, đặc biệt các ý `review` |
 | Đảo chiều không một–một | Nhãn cũ có thể trùng hoặc mô tả quá rộng | Nhãn trong từng chủ đề được validator yêu cầu duy nhất; reverse options lấy từ cùng chủ đề | Kiểm tra thủ công các định nghĩa chuyên ngành |
 | Biến thể chỉ đổi lời dẫn | Template cũ lặp | Giữ mô hình 300×20 nhưng công khai rõ; thêm kiểm tra trùng stem, đủ bốn option, đủ 20 biến thể/ý nền | Đây vẫn là biến thể luyện tập, không phải 6.000 sự kiện độc lập |
+| OS trùng stem do dùng lại scenario/nhãn | Validator phát hiện các stem trùng giữa *Aging*/*Starvation* và hai nhãn *Contiguous allocation* | Tách scenario của *Aging*, đổi nhãn file allocation thành *Contiguous file allocation*, sinh lại và kiểm tra đủ 6.000 stem riêng | Giảng viên OS rà soát ngữ nghĩa 200 ý nền và tính không mơ hồ của các biến thể |
 | Nhiều theme làm giao diện phân mảnh | Settings cũ có nhiều palette/layout | Gộp thành một theme Navy Diner thống nhất với nền trắng, lưới/checkerboard navy, typography navy đậm, viền in cứng, minh họa nét mực local và structural CSS | Đã kiểm tra trực quan 320/390/640/768/1280/1440px, reflow 640px tương đương zoom 200% trên desktop 1280px, bàn phím, reduced motion và axe-core; còn đối chiếu nội dung học thuật |
 
 ## 2. Reverse audit cho từng dạng câu
@@ -57,9 +58,11 @@ Mục tiêu của audit không phải chỉ kiểm tra Markdown parse được. 
 - câu liên hệ có bốn cặp `label — answer`;
 - file hiện có khớp bản tái tạo từ `facts.tsv`.
 
+`scripts/build_network_question_bank.py --check` và `scripts/build_os_question_bank.py --check` lần lượt kiểm tra 3.000 câu mạng (100×30) và 6.000 câu OS (200×30), gồm map chủ đề/module, đủ bốn lựa chọn, đáp án khớp ý nền, giải thích/nguồn, stem riêng, phân bổ dạng và độ khó. OS phải đúng **400 Dễ + 2.000 Trung bình + 3.600 Khó**, mỗi chủ đề 600 câu và mỗi module 3.000 câu.
+
 **Validator không thể chứng minh:** đáp án học thuật đúng, nguồn có còn hiệu lực, một tình huống chỉ có một cách hiểu, hoặc một câu không có hai đáp án hợp lý. Những hạn chế này được ghi rõ trong UI/README thay vì che đi.
 
-Kiểm thử tự động hiện tại gồm **8/8 Node**, **10/10 Python** và hai generator `--check`. Chromium đã kiểm tra theme Navy Diner tại 320/390/640/768/1280/1440px, ảnh JPG, geometry card, quiz và reduced motion; luồng quiz 30 câu bằng bàn phím hoàn tất và reflow 640px không tràn ngang. Đây là kiểm thử tự động, không thay thế rà soát học thuật hay kiểm tra trực quan thủ công.
+Kiểm thử tự động hiện tại gồm **10/10 Node**, **16/16 Python** và ba generator `--check`. Chromium đã kiểm tra cổng ba môn tại 320/390/640/768/1280/1440px, setup/quiz OS tại 390/1440px và 640px, ảnh JPG/SVG, chuyển môn, keyboard OS 30 câu và reduced motion; không tràn ngang, không lỗi runtime/request, axe-core báo 0 vi phạm ở các trạng thái đã audit. Đây là kiểm thử tự động, không thay thế rà soát học thuật hay kiểm tra trực quan thủ công.
 
 ## 4. Công việc còn cần trước khi dùng làm đề thi chính thức
 
@@ -68,5 +71,6 @@ Kiểm thử tự động hiện tại gồm **8/8 Node**, **10/10 Python** và 
 3. Đọc lại PDF Luật 116 bằng bản in/scan rõ hơn trước khi trích nguyên văn các đoạn OCR chưa rõ.
 4. Kiểm tra thông tư MOET cuối cùng và đề cương của từng cơ sở đào tạo; cập nhật map nếu văn bản ban hành khác dự thảo.
 5. Kiểm thử trực quan thủ công theme Navy Diner ở 360px, desktop, quiz, zoom 200% trên trình duyệt thật, bàn phím và `prefers-reduced-motion`. Kiểm thử Chromium tự động đã bao phủ các viewport và reflow 640px nêu trên; vẫn nên xác nhận thêm zoom thật và rà soát trực quan thủ công.
+6. Giảng viên/người biên soạn Nguyên lý hệ điều hành rà soát toàn bộ **200 ý nền OS**, ưu tiên các định nghĩa near-synonym, tình huống lập lịch/thay thế trang và các phát biểu về kiến trúc kernel; không suy ra rằng validator đã chứng minh tính học thuật.
 
 Cho đến khi hoàn tất các bước trên, sản phẩm nên được dùng như **học liệu ôn tập có nguồn và có giới hạn**, không phải đáp án chính thức của kỳ thi.

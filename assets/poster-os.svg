@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Minh họa Nguyên lý hệ điều hành</title>
+  <desc id="desc">Sơ đồ nét vẽ tay về kernel, tiến trình và bộ nhớ trong phong cách Navy Diner.</desc>
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#073b8f" stroke-opacity=".16" stroke-width="2"/>
+    </pattern>
+    <pattern id="checks" width="48" height="24" patternUnits="userSpaceOnUse">
+      <rect width="24" height="24" fill="#073b8f"/><rect x="24" width="24" height="24" fill="#fff"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="#fff"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect x="0" y="0" width="1200" height="24" fill="url(#checks)"/>
+  <rect x="0" y="651" width="1200" height="24" fill="url(#checks)"/>
+  <rect x="28" y="48" width="1144" height="579" fill="none" stroke="#073b8f" stroke-width="6"/>
+  <path d="M110 170H290M910 170h180M110 505h180M910 505h180" stroke="#073b8f" stroke-width="6" stroke-linecap="square"/>
+  <path d="m270 150 20 20-20 20M930 150l-20 20 20 20M270 485l20 20-20 20M930 485l-20 20 20 20" fill="none" stroke="#073b8f" stroke-width="6"/>
+  <rect x="350" y="112" width="500" height="450" fill="#e8eef8" stroke="#073b8f" stroke-width="8"/>
+  <rect x="382" y="144" width="436" height="386" fill="#fff" stroke="#073b8f" stroke-width="4"/>
+  <path d="M382 190h436M382 484h436" stroke="#073b8f" stroke-width="4"/>
+  <circle cx="410" cy="167" r="7" fill="#073b8f"/><circle cx="438" cy="167" r="7" fill="#073b8f"/><circle cx="466" cy="167" r="7" fill="#073b8f"/>
+  <rect x="500" y="238" width="200" height="150" fill="#073b8f" stroke="#073b8f" stroke-width="6"/>
+  <rect x="522" y="260" width="156" height="106" fill="#fff" stroke="#fff" stroke-width="3"/>
+  <text x="600" y="327" text-anchor="middle" font-family="Arial, sans-serif" font-size="60" font-weight="900" fill="#073b8f">OS</text>
+  <text x="600" y="365" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="4" fill="#073b8f">KERNEL</text>
+  <path d="M530 238v-28h140v28M530 388v28h140v-28M500 270h-28v90h28M700 270h28v90h-28" fill="none" stroke="#073b8f" stroke-width="5"/>
+  <circle cx="300" cy="280" r="58" fill="#fff" stroke="#073b8f" stroke-width="6"/>
+  <circle cx="900" cy="280" r="58" fill="#fff" stroke="#073b8f" stroke-width="6"/>
+  <circle cx="300" cy="420" r="58" fill="#fff" stroke="#073b8f" stroke-width="6"/>
+  <circle cx="900" cy="420" r="58" fill="#fff" stroke="#073b8f" stroke-width="6"/>
+  <text x="300" y="290" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="900" fill="#073b8f">P1</text>
+  <text x="900" y="290" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="900" fill="#073b8f">P2</text>
+  <text x="300" y="430" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="900" fill="#073b8f">P3</text>
+  <text x="900" y="430" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="900" fill="#073b8f">P4</text>
+  <path d="M358 280h142M700 280h142M358 420h142M700 420h142" stroke="#073b8f" stroke-width="5" stroke-dasharray="12 10"/>
+  <path d="m488 265 14 15-14 15M712 265l-14 15 14 15M488 405l14 15-14 15M712 405l-14 15 14 15" fill="none" stroke="#073b8f" stroke-width="5"/>
+  <path d="M450 520h300l-24 34H474Z" fill="#fff" stroke="#073b8f" stroke-width="5"/>
+  <path d="M600 520v34M474 554h252" stroke="#073b8f" stroke-width="4"/>
+</svg>

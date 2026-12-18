@@ -6,7 +6,7 @@
 
 Ảnh tham chiếu mới nhất dùng nền trắng với lưới navy, checkerboard navy–trắng, typography navy đậm và minh họa nét mực retro. Chỉ các đặc điểm trừu tượng được chuyển sang sản phẩm: bảng màu navy–trắng, lưới giấy, viền in cứng và minh họa tay vẽ local.
 
-Không sao chép logo, chữ hoặc nhận diện thương hiệu của ảnh tham chiếu. Bộ ảnh local `assets/poster-hero-diner.jpg`, `assets/poster-network-diner.jpg`, `assets/poster-network-wide-diner.jpg` và `assets/poster-gdqp-wide-diner.jpg` được tạo riêng cho dự án, không phải asset lấy từ ảnh. Không tải font/ảnh ngoài lúc runtime. Sản phẩm dùng **một theme Navy Diner thống nhất**:
+Không sao chép logo, chữ hoặc nhận diện thương hiệu của ảnh tham chiếu. Bộ ảnh local `assets/poster-hero-diner.jpg`, `assets/poster-network-diner.jpg`, `assets/poster-network-wide-diner.jpg`, `assets/poster-gdqp-wide-diner.jpg` và `assets/poster-os.svg` được tạo riêng cho dự án, không phải asset lấy từ ảnh. Không tải font/ảnh ngoài lúc runtime. Sản phẩm dùng **một theme Navy Diner thống nhất**:
 
 - Nền trắng với lưới navy và checkerboard, chữ navy lớn, card/viền in cứng.
 - Ảnh rộng cho card/module, ảnh riêng cho hero; CTA và quiz giữ bố cục quen thuộc, hero chuyển một cột ở tablet khi cần.
@@ -115,14 +115,19 @@ Sau rà soát, `facts.tsv` có **239 `review`, 41 `law`, 13 `draft`, 7 `practice
 
 Chi tiết còn lại và giới hạn được ghi tại [`CONTENT_AUDIT.md`](CONTENT_AUDIT.md).
 
-## 7. Kiểm tra đã chạy
+## 7. Nguồn Nguyên lý hệ điều hành
+
+Ngân hàng OS dẫn các tài liệu tham khảo sau trong từng câu: *Operating System Concepts* của Silberschatz, Galvin và Gagne; *Modern Operating Systems* của Tanenbaum và Bos; POSIX.1-2017; tài liệu Linux, Windows Internals, Apple XNU và KVM; NIST SP 800-53 Rev. 5 và OWASP Top 10 cho phần bảo mật. Đây là nguồn biên soạn học liệu ôn tập, không phải trích dẫn pháp luật và không thay thế rà soát của giảng viên chuyên ngành.
+
+## 8. Kiểm tra đã chạy
 
 ```sh
 python3 scripts/build_question_bank.py --check
 python3 scripts/build_network_question_bank.py --check
+python3 scripts/build_os_question_bank.py --check
 node --check app.js
 node --test tests/app.test.js
 python3 -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
-Kết quả cục bộ: validator 6.000 câu GDQP/300 ý nền/17 chủ đề và 3.000 câu mạng/100 ý nền/10 chủ đề khớp bản tái tạo; **8/8 test Node, 10/10 test Python** và hai generator `--check` đạt. Chromium đã kiểm tra theme Navy Diner tại 320/390/640/768/1280/1440px: không tràn ngang, ảnh JPG tải đủ, đúng/sai và kết quả hiển thị; luồng quiz 30 câu bằng bàn phím hoàn tất, reduced motion đạt. Reflow 640px tương đương viewport CSS của desktop 1280px ở zoom 200% không tràn ngang và đạt axe. Axe-core WCAG A/AA không báo vi phạm ở các trạng thái subject gate, setup, quiz, phản hồi và kết quả đã audit tại 390/1440px, cùng gate/setup/quiz tại 640px. Vẫn cần rà soát của giảng viên độc lập cho toàn bộ 239 ý nền `review`.
+Kết quả cục bộ: validator 6.000 câu GDQP/300 ý nền/17 chủ đề, 3.000 câu mạng/100 ý nền/10 chủ đề và 6.000 câu OS/200 ý nền/10 chủ đề khớp bản tái tạo; **10/10 test Node, 16/16 test Python** và ba generator `--check` đạt. Chromium đã kiểm tra cổng ba môn tại 320/390/640/768/1280/1440px, setup OS tại 390/1440px và quiz/feedback OS tại 390px: không tràn ngang, ảnh JPG/SVG tải đủ, đúng/sai và kết quả hiển thị; chuyển môn OS → mạng → GDQP và reduced motion đạt, không có lỗi runtime/request. Luồng OS 30 câu hoàn toàn bằng bàn phím đã hoàn tất. Reflow 640px tương đương viewport CSS của desktop 1280px ở zoom 200% không tràn ngang và đạt axe. Axe-core WCAG A/AA báo 0 vi phạm ở gate/setup/quiz tại 390/1440px và gate/setup/quiz tại 640px. Ở 1280×720, 1366×768 và 768×720, CTA và ghi chú cổng chọn môn nằm trong màn hình đầu. Vẫn cần rà soát của giảng viên độc lập cho toàn bộ 239 ý nền GDQP `review` và 200 ý nền OS.
