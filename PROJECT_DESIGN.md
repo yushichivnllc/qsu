@@ -29,18 +29,18 @@ The base curriculum map is the higher-education program under **Thông tư 05/20
 
 ## User journey
 
-1. See a clean editorial hero and three poster-like cards with original flat 2D illustrations, distinct pastel colors, compact descriptions, and direct calls to action.
-2. Pick both modules, HP I, or HP II; optionally pick one lesson or search the lesson map.
+1. See a luminous cyan-sky poster with oversized white type, an original student-and-rising-pages scene, and one direct CTA.
+2. Pick both modules, HP I, or HP II in one uncluttered selector; optionally open the lesson browser to filter by topic.
 3. Choose 30, 50, 60, or 100 questions. Topic pools draw variants if the requested session exceeds the number of unique anchors.
-4. Answer each question once, see a visual state plus text explanation, or skip.
+4. Answer each question once, see a clear visual state plus text explanation, or skip.
 5. Review the result, replay the current selection, or return to setup.
-6. Open Settings at any time to switch among Mint dịu mát, Hồng hoa, and Lime nắng nhẹ. Theme choice persists locally.
+6. Open Settings at any time to switch among Bầu trời, Lá non, and Nắng mật. Theme choice persists locally.
 
 ## Visual direction from the latest supplied image
 
-The current direction replaces the earlier glossy 3D exploration. Use a calm editorial layout with three content cards: a mint card for Học phần I, a rose card for Học phần II, and a lime card for mixed practice. Each card pairs a flat, story-like 2D illustration in its upper panel with a short label, readable headline and description, course/count detail, and an immediate CTA below. Keep the composition tactile and human through purposeful shapes and a little visual character, not gradients, glass surfaces, inflated lettering, or synthetic 3D objects. The illustrations are inline SVG so the app has no external image dependency.
+The latest reference is an airy anniversary-style sky poster: luminous cyan, soft cloud streaks, monumental white lettering, green growth along the lower edge, and a feeling of lift. Adapt only that broad mood for study with an original grounded student reading a workbook as blank pages rise in the breeze. Use a clear blue sky, cool navy for body copy, a small warm-yellow action, and a restrained grass horizon. Keep the rest of the page light and legible; avoid copied logos/text, the reference's seed/character, generic glass panels, repeated promo cards, and decorative labels.
 
-The three theme settings are Mint dịu mát, Hồng hoa, and Lime nắng nhẹ. Keep interaction states, quiz answer feedback, focus visibility, reduced motion, and readable contrast intact across all palettes. The main stylesheet is `style.css`; the new responsive editorial layer is `styles/editorial-illustrations.css`. The question bank, parser, lesson coverage, and practice flows are unchanged by this visual layer.
+The landing hero artwork is locally bundled at `assets/hero-sky-study.jpg`. The three theme settings remain Bầu trời, Lá non, and Nắng mật. Keep interaction states, quiz answer feedback, focus visibility, reduced motion, and readable contrast intact. The question bank, parser, lesson coverage, and practice flows remain unchanged; the responsive design layer is `styles/sky-study-poster.css`.
 
 
 ## State model

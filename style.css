@@ -2,20 +2,20 @@
 
 :root {
   color-scheme: light;
-  --paper: #fffdf8;
-  --surface: #ffffff;
-  --surface-soft: #f7f3f8;
-  --ink: #17121b;
-  --muted: #675e6b;
-  --line: #17121b;
-  --accent: #b946f5;
-  --accent-deep: #8120bd;
-  --accent-soft: #f2dcff;
-  --accent-ink: #17121b;
-  --positive: #207c4d;
-  --positive-soft: #e4f8ec;
-  --negative: #a63336;
-  --negative-soft: #fff0ed;
+  --paper: #f5f8ed;
+  --surface: #fffdf4;
+  --surface-soft: #e5f4d5;
+  --ink: #17352c;
+  --muted: #4d665b;
+  --line: #315640;
+  --accent: #39c98a;
+  --accent-deep: #0b6848;
+  --accent-soft: #e5f4d5;
+  --accent-ink: #17352c;
+  --positive: #247a4c;
+  --positive-soft: #e5f6e6;
+  --negative: #a73f38;
+  --negative-soft: #fff0e8;
   --shadow: 0 6px 0 var(--ink);
   --radius-lg: 26px;
   --radius-md: 18px;
@@ -25,19 +25,19 @@
 }
 
 html[data-theme="mint"] {
-  --accent: #42b99c;
-  --accent-deep: #167c69;
-  --accent-soft: #e5f7f1;
+  --accent: #39c98a;
+  --accent-deep: #0b6848;
+  --accent-soft: #e5f4d5;
 }
 html[data-theme="rose"] {
-  --accent: #ef9cad;
-  --accent-deep: #a54664;
-  --accent-soft: #fff0f3;
+  --accent: #ef927f;
+  --accent-deep: #8e382d;
+  --accent-soft: #fbe3da;
 }
 html[data-theme="lime"] {
-  --accent: #dbca64;
-  --accent-deep: #736522;
-  --accent-soft: #faf6dc;
+  --accent: #efcd48;
+  --accent-deep: #624f12;
+  --accent-soft: #fff2bd;
 }
 
 * { box-sizing: border-box; }
@@ -343,9 +343,9 @@ main { overflow: clip; }
 .theme-choice:hover { transform: translateY(-1px); border-color: var(--ink); }
 .theme-choice[aria-pressed="true"] { border: 2px solid var(--ink); background: var(--accent-soft); box-shadow: 2px 2px 0 var(--ink); }
 .theme-swatch { display: grid; place-items: center; width: 50px; height: 43px; border: 1.5px solid var(--ink); border-radius: 9px; box-shadow: 2px 2px 0 var(--ink); font-size: 20px; }
-.swatch-mint { background: #c9f0e4; }
-.swatch-rose { background: #f8dce7; }
-.swatch-lime { background: #edf2be; }
+.swatch-mint { background: #a7eccb; }
+.swatch-rose { background: #ffc5b7; }
+.swatch-lime { background: #f2dc72; }
 .theme-choice b, .theme-choice small { display: block; }
 .theme-choice b { font-size: 12px; font-weight: 950; }
 .theme-choice small { margin-top: 3px; color: var(--muted); font-size: 9px; }

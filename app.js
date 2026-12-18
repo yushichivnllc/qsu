@@ -16,24 +16,24 @@ const MODULES = {
 };
 
 const TOPICS = [
-  { id: 'hp1-01', module: 'hp1', lesson: 1, icon: '⌕', title: 'Đối tượng, nhiệm vụ, phương pháp nghiên cứu môn học', short: 'Đối tượng & phương pháp' },
-  { id: 'hp1-02', module: 'hp1', lesson: 2, icon: '✦', title: 'Quan điểm Mác – Lênin, tư tưởng Hồ Chí Minh về chiến tranh, quân đội và bảo vệ Tổ quốc', short: 'Quan điểm Mác – Lênin & Hồ Chí Minh' },
-  { id: 'hp1-03', module: 'hp1', lesson: 3, icon: '✳', title: 'Xây dựng nền quốc phòng toàn dân, an ninh nhân dân bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa', short: 'Quốc phòng toàn dân & an ninh nhân dân' },
-  { id: 'hp1-04', module: 'hp1', lesson: 4, icon: '⚑', title: 'Chiến tranh nhân dân bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa', short: 'Chiến tranh nhân dân' },
-  { id: 'hp1-05', module: 'hp1', lesson: 5, icon: '⌂', title: 'Xây dựng lực lượng vũ trang nhân dân', short: 'Lực lượng vũ trang nhân dân' },
-  { id: 'hp1-06', module: 'hp1', lesson: 6, icon: '↗', title: 'Kết hợp phát triển kinh tế, xã hội với tăng cường quốc phòng, an ninh và đối ngoại', short: 'Kinh tế – xã hội, quốc phòng & đối ngoại' },
-  { id: 'hp1-07', module: 'hp1', lesson: 7, icon: '✧', title: 'Những vấn đề cơ bản về lịch sử nghệ thuật quân sự Việt Nam', short: 'Lịch sử nghệ thuật quân sự' },
-  { id: 'hp1-08', module: 'hp1', lesson: 8, icon: '⌁', title: 'Xây dựng và bảo vệ chủ quyền biển, đảo, biên giới quốc gia trong tình hình mới', short: 'Biển, đảo & biên giới' },
-  { id: 'hp1-09', module: 'hp1', lesson: 9, icon: '◈', title: 'Xây dựng lực lượng dân quân tự vệ, dự bị động viên và động viên quốc phòng', short: 'Dân quân tự vệ & dự bị động viên' },
-  { id: 'hp1-10', module: 'hp1', lesson: 10, icon: '◎', title: 'Xây dựng phong trào toàn dân bảo vệ an ninh Tổ quốc', short: 'Phong trào toàn dân bảo vệ ANTQ' },
-  { id: 'hp1-11', module: 'hp1', lesson: 11, icon: '◉', title: 'Những vấn đề cơ bản về bảo vệ an ninh quốc gia và bảo đảm trật tự, an toàn xã hội', short: 'An ninh quốc gia & trật tự xã hội' },
-  { id: 'hp2-01', module: 'hp2', lesson: 1, icon: '↯', title: 'Phòng, chống “diễn biến hòa bình”, bạo loạn lật đổ', short: 'Phòng, chống diễn biến hòa bình' },
-  { id: 'hp2-02', module: 'hp2', lesson: 2, icon: '✿', title: 'Dân tộc, tôn giáo và đấu tranh phòng, chống việc lợi dụng vấn đề dân tộc, tôn giáo', short: 'Dân tộc & tôn giáo' },
-  { id: 'hp2-03', module: 'hp2', lesson: 3, icon: '♻', title: 'Phòng, chống vi phạm pháp luật về bảo vệ môi trường', short: 'Bảo vệ môi trường' },
-  { id: 'hp2-04', module: 'hp2', lesson: 4, icon: '↗', title: 'Phòng, chống vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông', short: 'Trật tự, an toàn giao thông' },
-  { id: 'hp2-05', module: 'hp2', lesson: 5, icon: '♡', title: 'Phòng, chống một số loại tội phạm xâm hại danh dự, nhân phẩm của người khác', short: 'Danh dự & nhân phẩm' },
-  { id: 'hp2-06', module: 'hp2', lesson: 6, icon: '⌘', title: 'An toàn thông tin và phòng, chống vi phạm pháp luật trên không gian mạng', short: 'An toàn thông tin & không gian mạng' },
-  { id: 'hp2-07', module: 'hp2', lesson: 7, icon: '☼', title: 'An ninh phi truyền thống và các mối đe dọa ở Việt Nam', short: 'An ninh phi truyền thống' }
+  { id: 'hp1-01', module: 'hp1', lesson: 1, title: 'Đối tượng, nhiệm vụ, phương pháp nghiên cứu môn học', short: 'Đối tượng & phương pháp' },
+  { id: 'hp1-02', module: 'hp1', lesson: 2, title: 'Quan điểm Mác – Lênin, tư tưởng Hồ Chí Minh về chiến tranh, quân đội và bảo vệ Tổ quốc', short: 'Quan điểm Mác – Lênin & Hồ Chí Minh' },
+  { id: 'hp1-03', module: 'hp1', lesson: 3, title: 'Xây dựng nền quốc phòng toàn dân, an ninh nhân dân bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa', short: 'Quốc phòng toàn dân & an ninh nhân dân' },
+  { id: 'hp1-04', module: 'hp1', lesson: 4, title: 'Chiến tranh nhân dân bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa', short: 'Chiến tranh nhân dân' },
+  { id: 'hp1-05', module: 'hp1', lesson: 5, title: 'Xây dựng lực lượng vũ trang nhân dân', short: 'Lực lượng vũ trang nhân dân' },
+  { id: 'hp1-06', module: 'hp1', lesson: 6, title: 'Kết hợp phát triển kinh tế, xã hội với tăng cường quốc phòng, an ninh và đối ngoại', short: 'Kinh tế – xã hội, quốc phòng & đối ngoại' },
+  { id: 'hp1-07', module: 'hp1', lesson: 7, title: 'Những vấn đề cơ bản về lịch sử nghệ thuật quân sự Việt Nam', short: 'Lịch sử nghệ thuật quân sự' },
+  { id: 'hp1-08', module: 'hp1', lesson: 8, title: 'Xây dựng và bảo vệ chủ quyền biển, đảo, biên giới quốc gia trong tình hình mới', short: 'Biển, đảo & biên giới' },
+  { id: 'hp1-09', module: 'hp1', lesson: 9, title: 'Xây dựng lực lượng dân quân tự vệ, dự bị động viên và động viên quốc phòng', short: 'Dân quân tự vệ & dự bị động viên' },
+  { id: 'hp1-10', module: 'hp1', lesson: 10, title: 'Xây dựng phong trào toàn dân bảo vệ an ninh Tổ quốc', short: 'Phong trào toàn dân bảo vệ ANTQ' },
+  { id: 'hp1-11', module: 'hp1', lesson: 11, title: 'Những vấn đề cơ bản về bảo vệ an ninh quốc gia và bảo đảm trật tự, an toàn xã hội', short: 'An ninh quốc gia & trật tự xã hội' },
+  { id: 'hp2-01', module: 'hp2', lesson: 1, title: 'Phòng, chống “diễn biến hòa bình”, bạo loạn lật đổ', short: 'Phòng, chống diễn biến hòa bình' },
+  { id: 'hp2-02', module: 'hp2', lesson: 2, title: 'Dân tộc, tôn giáo và đấu tranh phòng, chống việc lợi dụng vấn đề dân tộc, tôn giáo', short: 'Dân tộc & tôn giáo' },
+  { id: 'hp2-03', module: 'hp2', lesson: 3, title: 'Phòng, chống vi phạm pháp luật về bảo vệ môi trường', short: 'Bảo vệ môi trường' },
+  { id: 'hp2-04', module: 'hp2', lesson: 4, title: 'Phòng, chống vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông', short: 'Trật tự, an toàn giao thông' },
+  { id: 'hp2-05', module: 'hp2', lesson: 5, title: 'Phòng, chống một số loại tội phạm xâm hại danh dự, nhân phẩm của người khác', short: 'Danh dự & nhân phẩm' },
+  { id: 'hp2-06', module: 'hp2', lesson: 6, title: 'An toàn thông tin và phòng, chống vi phạm pháp luật trên không gian mạng', short: 'An toàn thông tin & không gian mạng' },
+  { id: 'hp2-07', module: 'hp2', lesson: 7, title: 'An ninh phi truyền thống và các mối đe dọa ở Việt Nam', short: 'An ninh phi truyền thống' }
 ];
 
 const THEME_IDS = ['mint', 'rose', 'lime'];
@@ -172,14 +172,10 @@ function createTopicCards() {
 
     const top = document.createElement('span');
     top.className = 'topic-card-top';
-    const icon = document.createElement('span');
-    icon.className = 'topic-icon';
-    icon.setAttribute('aria-hidden', 'true');
-    icon.textContent = topic.icon;
     const lesson = document.createElement('span');
     lesson.className = 'topic-lesson';
-    lesson.textContent = `${topic.module.toUpperCase()} · BÀI ${String(topic.lesson).padStart(2, '0')}`;
-    top.append(icon, lesson);
+    lesson.textContent = `${moduleFor(topic.module).short.toUpperCase()} · BÀI ${String(topic.lesson).padStart(2, '0')}`;
+    top.append(lesson);
 
     const title = document.createElement('strong');
     title.textContent = topic.title;
@@ -452,7 +448,7 @@ function showToast(message) {
 function applyTheme(themeId) {
   const theme = THEME_IDS.includes(themeId) ? themeId : 'mint';
   document.documentElement.dataset.theme = theme;
-  const themeColors = { mint: '#42b99c', rose: '#ef9cad', lime: '#dbca64' };
+  const themeColors = { mint: '#14b8e6', rose: '#62b94f', lime: '#f2c646' };
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
   if (themeColorMeta) themeColorMeta.setAttribute('content', themeColors[theme]);
   document.querySelectorAll('.theme-choice').forEach((button) => {
@@ -499,8 +495,6 @@ function bindControls() {
     else launchQuiz();
   });
   $('heroStart').addEventListener('click', () => $('practice').scrollIntoView({ behavior: 'smooth', block: 'start' }));
-  $('headerStart').addEventListener('click', () => $('practice').scrollIntoView({ behavior: 'smooth', block: 'start' }));
-  $('bannerStart').addEventListener('click', () => $('practice').scrollIntoView({ behavior: 'smooth', block: 'center' }));
   $('changeMode').addEventListener('click', returnToSetup);
   $('nextBtn').addEventListener('click', nextQuestion);
   $('skipBtn').addEventListener('click', () => {

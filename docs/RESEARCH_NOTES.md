@@ -4,9 +4,9 @@
 
 ## 1. Current visual direction from the latest supplied image
 
-The latest reference supersedes the earlier soft-3D direction. It asks for three poster-like content cards, cheerful and natural 2D illustration, pastel mint–rose–lime color, short labels, legible titles and descriptions, and direct calls to action. The implementation uses flat inline SVG scenes in individual colored art panels, restrained editorial typography, and lightly bordered white card bodies. It intentionally avoids glossy 3D objects, inflated lettering, glass effects, and heavy gradients.
+The latest reference is a luminous cyan anniversary-style poster with cloud-soft sky, monumental white type, a bright green horizon, and an upward sense of motion. The home hero adapts only those broad cues with an original student standing on a grassy ridge, reading a workbook as blank pages rise in the breeze. It avoids the reference's brand, logo, wording, seed motif, and character.
 
-The three cards lead to Học phần I, Học phần II, and mixed practice. Each includes the relevant lesson/question count and a direct action. The theme setting remains available as Mint dịu mát, Hồng hoa, and Lime nắng nhẹ. The quiz retains explicit correct/incorrect wording, visible keyboard focus, responsive layout, and semantic controls.
+Learners choose mixed practice, Học phần I, or Học phần II in one selector; the 18-lesson browser stays collapsed until requested. The theme setting offers Bầu trời, Lá non, and Nắng mật. The quiz retains explicit correct/incorrect wording, visible keyboard focus, responsive layout, and semantic controls.
 
 ## 2. Repository findings before this update
 

@@ -1,4 +1,4 @@
-# Prompt triển khai — Ôn Phòng: editorial illustrations + GDQP-AN
+# Prompt triển khai — Ôn Phòng: sky-poster UX/UI + GDQP-AN
 
 > Sao chép prompt trong khối bên dưới cho một coding agent có quyền đọc/sửa repository. Các phần `[...]` là biến có thể thay.
 
@@ -14,12 +14,12 @@ Bạn là một **AI product designer, UX researcher, front-end engineer và bi�
 
 Tôi đang phát triển web ôn tập Giáo dục quốc phòng và an ninh. Hãy nâng cấp đồng thời:
 
-1. **UX/UI** theo ảnh tham chiếu mới nhất: ba thẻ nội dung dạng poster, illustration vector 2D vui và tự nhiên, nhãn ngắn, tiêu đề/nội dung rõ, CTA trực tiếp, pastel mint–hồng–lime. Tránh giao diện bóng 3D, glass và hiệu ứng gradient nặng.
+1. **UX/UI** theo ảnh tham chiếu mới nhất: bầu trời cyan sáng, mây mảnh, chữ trắng lớn, dải cỏ xanh và cảm giác chuyển động bay bổng. Chuyển tinh thần đó sang chủ đề học tập bằng minh họa nguyên bản; bố cục thoáng, một CTA rõ, không sao chép nhận diện/nhân vật của ảnh.
 2. **Ngân hàng câu hỏi** cho:
    - Học phần I: *Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam*.
    - Học phần II: *Công tác quốc phòng và an ninh*.
 3. **Công cụ học**: có giải thích sau từng câu, luyện tập theo học phần/bài/số câu, hỗ trợ câu hỏi đảo chiều và câu hỏi liên hệ tình huống.
-4. **Cài đặt giao diện**: cho phép chuyển giữa ba palette pastel mint, rose và lime; lưu lựa chọn trên thiết bị.
+4. **Cài đặt giao diện**: cho phép chuyển giữa ba palette Bầu trời, Lá non, Nắng mật; lưu lựa chọn trên thiết bị.
 
 Trước khi viết mã, kiểm tra tên nhánh và `git status`. Không chuyển nhánh, không xóa thay đổi có sẵn của người dùng. Khám phá cấu trúc repo, parser, format Markdown, luồng tải ngân hàng và CSS đang được nạp. Báo cáo ngắn những gì thực sự tồn tại — không dựa vào README cũ nếu mã nói khác.
 
@@ -34,23 +34,23 @@ Trước khi viết mã, kiểm tra tên nhánh và `git status`. Không chuyể
 
 ### 4. Phân tích hình ảnh tham chiếu — tách “tinh thần” khỏi nội dung
 
-Dùng **ảnh mới nhất** làm hướng thị giác chính: ba thẻ nội dung như poster, illustration 2D có nét kể chuyện, bố cục editorial thoáng, màu pastel mint–hồng–lime, nhãn ngắn, chữ dễ đọc và CTA rõ.
+Lấy **ảnh mới nhất** làm cảm hứng về ánh sáng và không gian: nền trời cyan, mây mỏng, chữ trắng lớn, luồng giấy bay và mảng cỏ xanh ở chân ảnh. Truyền tải sự tươi sáng, tự do và giàu năng lượng mà không biến trang học thành quảng cáo.
 
-- Tổ chức phần mở đầu quanh đúng ba thẻ: Học phần I, Học phần II và luyện tập tổng hợp. Mỗi thẻ có vùng minh họa phía trên, kicker ngắn, tiêu đề/mô tả súc tích và footer nêu số câu cùng hành động trực tiếp.
-- Vẽ minh họa vector 2D phẳng, vui và tự nhiên; ưu tiên hình khối có chủ ý, chi tiết kể chuyện và cảm giác được vẽ thủ công thay vì icon stock chung chung.
-- Giữ nền sáng, typography editorial và bề mặt thẻ tiết chế. Tránh 3D bóng, glass, chữ phồng, gradient trang trí nặng và shadow phô trương.
-- Giữ ba palette có thể đổi: **Mint dịu mát**, **Hồng hoa**, **Lime nắng nhẹ**. Không làm giảm độ tương phản của văn bản.
-- Dùng illustration nguyên bản hoặc SVG inline; tránh phụ thuộc dịch vụ ảnh/font bên ngoài. Không làm mất trạng thái focus, label và thông tin trợ năng để đổi lấy hiệu ứng thị giác.
+- Dùng hero poster rộng: chữ ÔN PHÒNG rõ ở bên trái; minh họa nguyên bản bên phải về sinh viên đang đọc sách, những trang giấy trống được gió cuốn lên; một CTA dẫn vào đúng luồng ôn.
+- Dùng xanh trời, navy, trắng và vàng làm điểm nhấn; bảo đảm tương phản. Không dùng hạt giống/nhân vật/logo của ảnh tham chiếu, không chèn chữ giả vào minh họa, tránh kính mờ, đổ bóng dày, nhãn trang trí và CTA lặp.
+- Giữ một bộ chọn học phần, không nhân đôi lối tắt thành thẻ quảng bá. Để danh sách 18 bài trong disclosure đóng mặc định; ai cần mới mở/tìm.
+- Giữ ba palette có thể đổi: **Bầu trời**, **Lá non**, **Nắng mật**; bảo đảm focus, trạng thái đúng/sai và độ tương phản.
+- Dùng ảnh nguyên bản, bundle cục bộ; không dùng dịch vụ ảnh/font bên ngoài. Giữ label trợ năng, bàn phím, reduced motion và responsive.
 
-Không sao chép logo, mascot hay tài sản sở hữu của ảnh tham chiếu. Giữ nội dung học thật và CTA thực sự dẫn đến các bộ lọc/lượt ôn tương ứng.
+Không sao chép logo, chữ, nhân vật hay outfit đặc trưng của ảnh tham chiếu. CTA phải dẫn tới đúng bộ lọc/lượt ôn hiện có.
 
 ### 5. Ba giao diện trong Settings
 
 Tạo một điều khiển rõ nhãn, dùng được bằng bàn phím và trình đọc màn hình:
 
-1. `Mint dịu mát` — xanh mint tươi, dịu mắt.
-2. `Hồng hoa` — hồng phấn/rose nhẹ nhàng.
-3. `Lime nắng nhẹ` — vàng chanh pha xanh, tươi vui.
+1. `Bầu trời` — cyan sáng, xanh biển sâu.
+2. `Lá non` — xanh lá tươi, dịu mắt.
+3. `Nắng mật` — vàng ấm, dùng làm điểm nhấn.
 
 Yêu cầu:
 
