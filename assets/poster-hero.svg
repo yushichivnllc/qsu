@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" role="img" aria-label="Hộp học tập xanh dương với quà, ngôi sao và mây">
+  <defs>
+    <pattern id="blueHeroGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" fill="none" stroke="#ffffff" stroke-opacity=".17"/>
+    </pattern>
+    <linearGradient id="heroBoxFront" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e83ee"/><stop offset="1" stop-color="#0754b0"/>
+    </linearGradient>
+    <linearGradient id="heroBoxSide" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a995ff"/><stop offset="1" stop-color="#6750d7"/>
+    </linearGradient>
+    <g id="heroStar" stroke="#101c4d" stroke-width="4" stroke-linejoin="round">
+      <path d="M0-34 10-10 35 0 10 10 0 35-10 10-35 0-10-10Z" fill="#ffd84d"/>
+      <path d="M0-20 5-5 20 0 5 5 0 20-5 5-20 0-5-5Z" fill="#fff4b0" stroke="none"/>
+    </g>
+    <g id="heroCloud" fill="#ffffff" stroke="#101c4d" stroke-width="5" stroke-linejoin="round">
+      <path d="M12 72C-2 72-8 52 6 44 8 24 34 18 47 32 58 8 94 14 96 38 122 32 138 62 120 72Z"/>
+    </g>
+  </defs>
+  <rect width="600" height="600" fill="#0868d7"/>
+  <rect width="600" height="600" fill="url(#blueHeroGrid)"/>
+  <use href="#heroCloud" transform="translate(18 72) scale(.72)"/>
+  <use href="#heroCloud" transform="translate(422 74) scale(.66)"/>
+  <use href="#heroStar" transform="translate(510 44) scale(.72)"/>
+  <use href="#heroStar" transform="translate(82 202) scale(.55)"/>
+
+  <!-- Gifts and study cards behind the central box. -->
+  <g stroke="#101c4d" stroke-width="5" stroke-linejoin="round">
+    <path d="M74 230 164 204 218 232 128 260Z" fill="#f5a8df"/>
+    <path d="M74 230 128 260 128 354 74 318Z" fill="#d76bc4"/>
+    <path d="M128 260 218 232 218 324 128 354Z" fill="#f5a8df"/>
+    <path d="m145 238 28-12 20 8-28 12Z" fill="#ffd84d"/>
+    <path d="M154 239v38M154 257l-20-10M154 257l22-12" fill="none" stroke="#101c4d" stroke-width="4"/>
+    <path d="M430 142 500 112 544 136 474 168Z" fill="#ffd84d"/>
+    <path d="M430 142 474 168 474 278 430 246Z" fill="#e8a92e"/>
+    <path d="M474 168 544 136 544 244 474 278Z" fill="#fff0a6"/>
+    <path d="M450 169v54M450 183l34-14M450 199l34-14" fill="none" stroke="#101c4d" stroke-width="4" stroke-linecap="round"/>
+    <path d="M486 48 540 66v46c0 34-24 52-54 64-30-12-54-30-54-64V66Z" fill="#c9b8ff"/>
+    <path d="M486 48v110M438 104h48v42h-48zM486 104h48v42h-48z" fill="#ffffff"/>
+    <path d="m462 136 16 16 32-36" fill="none" stroke="#0868d7" stroke-width="8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Open isometric study box. -->
+  <g stroke="#101c4d" stroke-width="6" stroke-linejoin="round">
+    <path d="M126 298 282 184 510 264 352 374Z" fill="#c9b8ff"/>
+    <path d="M126 298 352 374 352 534 126 442Z" fill="url(#heroBoxFront)"/>
+    <path d="M352 374 510 264 510 420 352 534Z" fill="url(#heroBoxSide)"/>
+    <path d="M158 296 282 222 470 278 350 348Z" fill="#074f9e"/>
+    <path d="M282 184 318 82 536 150 510 264Z" fill="#8f7cff"/>
+    <path d="M318 82 360 58 558 126 536 150Z" fill="#e6dfff"/>
+    <path d="M158 296 282 222 470 278" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+    <path d="M126 298 352 374 510 264" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g stroke="#101c4d" stroke-width="4" stroke-linejoin="round">
+    <path d="M202 274 268 224 334 244 268 296Z" fill="#ffffff"/>
+    <path d="M218 278 268 244 314 258 264 292Z" fill="#ffd84d"/>
+    <path d="M370 246 424 208 468 224 414 264Z" fill="#f5a8df"/>
+    <path d="M386 252 424 226 450 236 412 262Z" fill="#ffffff"/>
+  </g>
+  <path d="M244 390 350 424 350 474 244 438Z" fill="#ffd84d" stroke="#101c4d" stroke-width="5" stroke-linejoin="round"/>
+  <path d="m270 405 38 12 28-10" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  <use href="#heroStar" transform="translate(350 394) scale(.72)"/>
+
+  <!-- Original friendly study mascot. -->
+  <g stroke="#101c4d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M88 362 74 292 116 326Q142 314 168 326L210 292 196 362Q218 410 180 446 142 474 104 446 66 410 88 362Z" fill="#8f7cff"/>
+    <path d="m82 316 8 38 24-22Z M198 316l-8 38-24-22Z" fill="#f5a8df"/>
+    <ellipse cx="120" cy="382" rx="10" ry="14" fill="#101c4d" stroke="none"/>
+    <ellipse cx="164" cy="382" rx="10" ry="14" fill="#101c4d" stroke="none"/>
+    <circle cx="124" cy="376" r="4" fill="#ffffff" stroke="none"/><circle cx="168" cy="376" r="4" fill="#ffffff" stroke="none"/>
+    <path d="M134 410h20l-10 10Z" fill="#ffd84d"/>
+    <path d="M144 420v10m0 0c-10 12-24 10-32 0m32 0c10 12 24 10 32 0" fill="none"/>
+    <path d="M104 446q40 22 80 0l-8 42q-32 18-64 0Z" fill="#c9b8ff"/>
+    <path d="M104 468 62 506M184 468l42 38" fill="none" stroke="#8f7cff" stroke-width="18"/>
+    <path d="M104 468 62 506M184 468l42 38" fill="none" stroke="#101c4d" stroke-width="5"/>
+  </g>
+
+  <!-- Cloud base and foreground sparkles. -->
+  <use href="#heroCloud" transform="translate(-20 478) scale(1.05)"/>
+  <use href="#heroCloud" transform="translate(118 500) scale(1.12)"/>
+  <use href="#heroCloud" transform="translate(278 488) scale(1.08)"/>
+  <use href="#heroCloud" transform="translate(438 478) scale(1.08)"/>
+  <path d="M-20 548c40-42 90-34 118 0 30-48 104-48 136 0 40-30 92-22 112 16 42-22 96-10 112 28 46-14 92 0 118 38v30H-20Z" fill="#ffffff" stroke="#101c4d" stroke-width="6" stroke-linejoin="round"/>
+  <use href="#heroStar" transform="translate(512 314) scale(.8)"/>
+  <use href="#heroStar" transform="translate(48 450) scale(.68)"/>
+  <circle cx="530" cy="364" r="14" fill="#ffd84d" stroke="#101c4d" stroke-width="4"/>
+  <circle cx="72" cy="274" r="12" fill="#f5a8df" stroke="#101c4d" stroke-width="4"/>
+</svg>

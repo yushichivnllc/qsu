@@ -13,11 +13,12 @@ Bạn là một **AI prompt engineer, UX/UI designer, front-end engineer và bi�
 Mục tiêu:
 
 1. Nghiên cứu sâu style design của `[REF_IMAGE]` và cấu trúc repo GitHub.
-2. Nâng cấp UX/UI và bộ câu hỏi cho:
+2. Nâng cấp UX/UI và duy trì bộ câu hỏi cho:
    - Học phần I: *Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam*.
    - Học phần II: *Công tác quốc phòng và an ninh*.
+   - Mạng máy tính tổng: 10 chủ đề từ nền tảng mạng đến dịch vụ, bảo mật và khắc phục sự cố.
 3. Triển khai trực tiếp trên repo và bàn giao thêm một prompt tái sử dụng.
-4. Mục tiêu khoảng **6.000 câu Markdown**, mỗi câu có giải thích và nguồn; công khai nếu đây là biến thể của một tập ý nền chứ không phải 6.000 sự kiện độc lập.
+4. Duy trì **6.000 câu GDQP** và **3.000 câu mạng Markdown**, mỗi câu có giải thích và nguồn; công khai nếu đây là biến thể của một tập ý nền chứ không phải các sự kiện độc lập.
 5. Áp dụng tư duy ngược: tìm câu sai đáp án, thiếu ý, mơ hồ, câu liên hệ/đảo chiều lỗi và đề xuất/khắc phục thay vì chỉ viết lại yêu cầu.
 
 ### 2. Quyết định nội dung bắt buộc
@@ -50,17 +51,17 @@ Map chính xác phải lấy từ PDF dự thảo, Điều 8:
 
 ### 4. Phân tích ảnh và thiết kế một theme thống nhất
 
-Đọc `[REF_IMAGE]` trước khi thiết kế. Ảnh tham chiếu dùng trong dự án này có nền cyan với lưới giấy, tiêu đề rất lớn màu xanh đậm, minh họa sách–giấy 3D, hoa vàng, bướm hồng và thanh hành động giống ô tìm kiếm. Chỉ chuyển tinh thần thị giác: nền lưới, typography đậm, minh họa dimensional, điểm nhấn vàng–hồng và khoảng trắng thoáng. Không sao chép logo TikTok/Douyin, chữ tiếng Trung, nhân vật hoặc nhận diện thương hiệu chính xác.
+Đọc `[REF_IMAGE]` trước khi thiết kế. Ảnh tham chiếu dùng trong dự án này có nền xanh dương với lưới đậm, typography trắng nổi khối với sắc tím–hồng, banner vàng, mây, ngôi sao và minh họa hộp quà/nhân vật vui mắt. Chỉ chuyển tinh thần thị giác: nền lưới, typography đậm nhiều lớp, bảng màu xanh dương–vàng–tím, shadow cứng và minh họa vector. Không sao chép logo, chữ hoặc nhận diện thương hiệu chính xác.
 
-Gộp mọi theme thành **một theme Poster duy nhất**, không tạo settings **Giao diện** và không lưu lựa chọn layout:
+Gộp mọi theme thành **một theme Blue Box duy nhất**, không tạo settings **Giao diện** và không lưu lựa chọn layout:
 
-- Nền cyan có lưới và ánh sáng chéo mềm; typography xanh đậm rất lớn kèm một dòng viết tay phụ.
-- Minh họa sách–giấy 3D nguyên bản, hoa vàng và bướm hồng; CTA dạng thanh tìm kiếm dẫn thẳng tới phần luyện tập.
-- Card học phần, quiz và kết quả dùng chung ngôn ngữ thị giác, không chuyển sang theme khác.
+- Nền xanh dương có lưới, chữ trắng nổi khối tím–hồng, banner vàng và các chi tiết mây–sao.
+- Minh họa hộp quà, mạng, khiên, sách và nhân vật nguyên bản; CTA dẫn thẳng tới phần luyện tập.
+- Subject gate, hero, setup, topics, quiz, kết quả và footer dùng chung ngôn ngữ thị giác; hero chuyển một cột ở tablet khi cần để không cắt minh họa.
 
 Yêu cầu kỹ thuật:
 
-- Giữ `data-theme="poster"` cố định trên `html`; không đọc/ghi `onphong.layout` và không tạo dialog chọn theme.
+- Giữ mã định danh `data-theme="poster"` cố định trên `html` cho theme Blue Box; không đọc/ghi `onphong.layout` và không tạo dialog chọn theme.
 - Chỉ nạp một stylesheet chính; không tải đồng loạt các CSS thực nghiệm gây xung đột cascade.
 - Giữ focus bàn phím, nhãn đúng/sai bằng chữ, responsive 320/360px, reduced motion và tương phản trong theme thống nhất.
 - Dùng ảnh/font local nếu có; không phụ thuộc dịch vụ ngoài khi không cần.
@@ -69,7 +70,7 @@ Yêu cầu kỹ thuật:
 
 Giữ hoặc xây dựng:
 
-- CTA vào đúng phần luyện tập; chọn cả hai học phần/HP I/HP II; tìm và lọc 17 chủ đề; chọn 30/50/60/100 câu.
+- CTA vào đúng phần luyện tập; chọn cả hai học phần/HP I/HP II hoặc hai module mạng; tìm và lọc 17 chủ đề GDQP hoặc 10 chủ đề mạng; chọn 30/50/60/100 câu.
 - Hiển thị tiến độ, số câu, học phần/chủ đề/dạng, đáp án, giải thích và nguồn; trả lời một lần/câu; bỏ qua có đếm; kết quả không chia cho 0.
 - Khi bắt đầu, chuyển focus vào câu hỏi; feedback/kết quả có thông báo accessible.
 - Khi bank tải lỗi: hiển thị nguyên nhân hiểu được, nút thử lại; không khóa vĩnh viễn nút bắt đầu.
@@ -78,7 +79,9 @@ Giữ hoặc xây dựng:
 
 ### 6. Sinh và audit bộ câu hỏi
 
-Có thể dùng mô hình **300 ý nền × 20 dạng = 6.000 biến thể**, nhưng phải công khai rõ trong README, UI và đầu `ques.md`. Mỗi ý nền có bốn dạng thuộc mỗi gia đình: Ghi nhớ, Nhận diện, Đảo chiều, Liên hệ, Ghép nối.
+Có thể dùng mô hình **300 ý nền × 20 dạng = 6.000 biến thể GDQP**, nhưng phải công khai rõ trong README, UI và đầu `ques.md`. Mỗi ý nền có bốn dạng thuộc mỗi gia đình: Ghi nhớ, Nhận diện, Đảo chiều, Liên hệ, Ghép nối.
+
+Ngân hàng mạng dùng **100 ý nền × 30 dạng = 3.000 biến thể**, giữ nguyên phân bổ **200 Dễ / 800 Trung bình / 2.000 Nâng cao**. Không thay số lượng hoặc phân bổ độ khó khi cập nhật giao diện.
 
 Trước khi sinh, kiểm tra ngược:
 
@@ -116,13 +119,13 @@ Validator phải kiểm tra tổng câu, ID, map 10+7, 300×20, bốn option kh�
 
 ### 7. Acceptance criteria
 
-- App tải/parse đúng 6.000 item; mỗi item có giải thích, nguồn và trạng thái nguồn.
-- Hai học phần và đủ 17 chủ đề có thể lọc; HP I 3.600/HP II 2.400; map khớp `facts.tsv`.
+- App tải/parse đúng 6.000 item GDQP và 3.000 item mạng; mỗi item có giải thích, nguồn và trạng thái nguồn.
+- Hai học phần GDQP và đủ 17 chủ đề, cùng hai module mạng và đủ 10 chủ đề, có thể lọc; HP I 3.600/HP II 2.400; map khớp `facts.tsv`; mạng giữ 200/800/2.000 theo độ khó.
 - Lượt ôn không lặp question ID; xử lý pool nhỏ hơn số câu đã chọn.
-- Một theme Poster cố định được dùng xuyên suốt; không có bộ chọn theme hoặc layout preference.
+- Một theme Blue Box cố định được dùng xuyên suốt; không có bộ chọn theme hoặc layout preference.
 - Kiểm tra tải thành công/lỗi/retry, chọn đúng/sai, bỏ qua câu cuối, kết quả, lượt mới và storage lỗi.
 - Dùng được ở 320/360px/desktop, bàn phím, focus, thông báo màn hình và reduced motion.
-- Chạy `node --check app.js`, `node --test tests/app.test.js`, Python unittest discovery và `python3 scripts/build_question_bank.py --check`.
+- Chạy `node --check app.js`, `node --test tests/app.test.js`, Python unittest discovery, `python3 scripts/build_question_bank.py --check` và `python3 scripts/build_network_question_bank.py --check`.
 - Cập nhật README, research notes, design notes và audit; liệt kê rõ phần chưa thể xác minh chuyên môn.
 
 ### 8. Đầu ra bàn giao
@@ -130,7 +133,7 @@ Validator phải kiểm tra tổng câu, ID, map 10+7, 300×20, bốn option kh�
 1. Sửa trực tiếp repo trên nhánh hiện tại.
 2. `src/facts.tsv` và `src/ques.md` có schema ổn định, giải thích/nguồn/status.
 3. Generator/validator tái lập được và tests.
-4. Một theme Poster thống nhất, không có settings chọn theme.
+4. Một theme Blue Box thống nhất, không có settings chọn theme.
 5. `docs/PROJECT_PROMPT.md` tái sử dụng, `docs/RESEARCH_NOTES.md`, `docs/CONTENT_AUDIT.md`, README/design notes.
 6. Báo cáo ngắn kết quả kiểm tra và giới hạn cần giảng viên rà soát; không tuyên bố đã xác nhận toàn bộ nếu chưa làm.
 

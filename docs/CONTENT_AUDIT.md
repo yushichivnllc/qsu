@@ -15,7 +15,7 @@ Mục tiêu của audit không phải chỉ kiểm tra Markdown parse được. 
 | Câu liên hệ có nhiều nguyên tắc plausibly đúng | Scenario chung và options chỉ là nhãn | Đổi options liên hệ sang cặp `nhãn — nội dung`; sửa các scenario trùng nguyên văn | Rà soát ngữ nghĩa từng tình huống, đặc biệt các ý `review` |
 | Đảo chiều không một–một | Nhãn cũ có thể trùng hoặc mô tả quá rộng | Nhãn trong từng chủ đề được validator yêu cầu duy nhất; reverse options lấy từ cùng chủ đề | Kiểm tra thủ công các định nghĩa chuyên ngành |
 | Biến thể chỉ đổi lời dẫn | Template cũ lặp | Giữ mô hình 300×20 nhưng công khai rõ; thêm kiểm tra trùng stem, đủ bốn option, đủ 20 biến thể/ý nền | Đây vẫn là biến thể luyện tập, không phải 6.000 sự kiện độc lập |
-| Nhiều theme làm giao diện phân mảnh | Settings cũ có nhiều palette/layout | Gộp thành một theme Poster thống nhất với nền cyan lưới, typography xanh đậm, minh họa local và structural CSS | Đã kiểm tra trực quan 320/360/390/768/1440px, bàn phím và reduced motion; còn zoom 200% và đối chiếu tương phản trên ảnh hero |
+| Nhiều theme làm giao diện phân mảnh | Settings cũ có nhiều palette/layout | Gộp thành một theme Blue Box thống nhất với nền xanh dương lưới, typography trắng nổi khối tím–hồng, banner vàng, minh họa local và structural CSS | Đã kiểm tra trực quan 320/360/390/768/1024/1440px, bàn phím, reduced motion và axe-core; còn zoom 200% và đối chiếu nội dung học thuật |
 
 ## 2. Reverse audit cho từng dạng câu
 

@@ -4,13 +4,13 @@
 
 ## 1. Ảnh tham chiếu và hướng thị giác
 
-Ảnh tham chiếu mới nhất có nền cyan với lưới giấy, tiêu đề lớn màu xanh đậm, minh họa sách–giấy 3D, hoa vàng, bướm hồng và thanh hành động giống ô tìm kiếm. Chỉ các đặc điểm trừu tượng được chuyển sang sản phẩm: nền lưới, typography đậm, minh họa dimensional, điểm nhấn vàng–hồng và khoảng trắng thoáng.
+Ảnh tham chiếu mới nhất dùng nền xanh dương với lưới đậm, typography trắng nổi khối với sắc tím–hồng, banner vàng, mây, ngôi sao và minh họa hộp quà/nhân vật vui mắt. Chỉ các đặc điểm trừu tượng được chuyển sang sản phẩm: nền lưới, typography đậm nhiều lớp, bảng màu xanh dương–vàng–tím, shadow cứng và minh họa vector.
 
-Không sao chép logo, chữ, nhân vật hoặc nhận diện thương hiệu của ảnh tham chiếu. `assets/poster-hero.jpg`, `assets/poster-hp-both.jpg`, `assets/poster-hp1.jpg` và `assets/poster-hp2.jpg` là minh họa poster local nguyên bản. Không tải font/ảnh ngoài. Sản phẩm dùng **một theme Poster thống nhất**:
+Không sao chép logo, chữ hoặc nhận diện thương hiệu của ảnh tham chiếu. Nhân vật, mây, ngôi sao, hộp quà và các biểu tượng trong `assets/poster-hero.svg`, `assets/poster-network.svg` và `assets/poster-gdqp.svg` là minh họa local nguyên bản, không phải asset lấy từ ảnh. Không tải font/ảnh ngoài. Sản phẩm dùng **một theme Blue Box thống nhất**:
 
-- Nền lưới cyan có ánh sáng chéo mềm, tiêu đề lớn, dòng viết tay phụ và minh họa sách 3D.
-- CTA dạng thanh tìm kiếm, card học phần thoáng và quiz có thanh bên.
-- Cùng một theme được dùng cho setup, quiz và kết quả; không có bộ chọn theme hoặc layout preference.
+- Nền xanh dương có lưới, chữ trắng nổi khối tím–hồng, banner vàng và các chi tiết mây–sao.
+- CTA dạng khối, card học phần gọn và quiz có thanh bên; hero chuyển một cột ở tablet khi cần để không cắt minh họa.
+- Cùng một theme được dùng cho subject gate, hero, setup, topics, quiz, kết quả và footer; không có bộ chọn theme hoặc layout preference.
 
 `index.html` chỉ nạp `styles/sky-study-poster.css`. Các CSS thực nghiệm ở root không được nạp đồng thời.
 
@@ -119,9 +119,10 @@ Chi tiết còn lại và giới hạn được ghi tại [`CONTENT_AUDIT.md`](C
 
 ```sh
 python3 scripts/build_question_bank.py --check
+python3 scripts/build_network_question_bank.py --check
 node --check app.js
 node --test tests/app.test.js
 python3 -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
-Kết quả cục bộ: validator 6.000 câu/300 ý nền/17 chủ đề khớp bản tái tạo; 5 test Python và 5 test Node đạt. Smoke test jsdom đã kiểm tra tải bank, 17 chủ đề, trả lời/giải thích/nguồn và phục hồi lỗi tải. Chromium đã kiểm tra theme Poster thống nhất tại 320/360/390/768/1440px, tải ảnh poster, geometry card, tương tác quiz/menu/topic và reduced motion; server static trả HTTP 200 cho HTML, JS, CSS, Markdown và asset. Vẫn cần rà soát của giảng viên độc lập cho toàn bộ 239 ý nền `review`.
+Kết quả cục bộ: validator 6.000 câu GDQP/300 ý nền/17 chủ đề và 3.000 câu mạng/100 ý nền/10 chủ đề khớp bản tái tạo; **8/8 test Node, 10/10 test Python**, hai generator `--check` và ba smoke jsdom đạt. Chromium đã kiểm tra theme Blue Box tại 320/360/390/768/1024/1440px: không tràn ngang hoặc tràn nội bộ chân card, SVG tải đủ, đúng/sai và kết quả 100% hiển thị; bàn phím và reduced motion đạt. Axe-core WCAG A/AA không báo vi phạm ở subject gate, setup, topics, phản hồi sai và kết quả tại 390/1440px. Các viewport gate 1280×720, 1366×768 và 768×720 giữ CTA cùng ghi chú trong màn hình đầu. Vẫn cần rà soát của giảng viên độc lập cho toàn bộ 239 ý nền `review`.

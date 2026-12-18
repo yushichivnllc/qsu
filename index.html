@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e2f4f1">
-  <meta name="description" content="Ôn tập Giáo dục quốc phòng và an ninh với 6.000 biến thể có giải thích và nguồn, theo khung dự thảo 2026 cho Học phần I và II.">
+  <meta name="theme-color" content="#0868d7">
+  <meta name="description" content="Ôn tập Giáo dục quốc phòng và an ninh cùng Mạng máy tính tổng với câu hỏi có giải thích và nguồn, theo lựa chọn môn của bạn.">
   <title>Ôn Phòng — Học vui, nhớ dai</title>
-  <link rel="preload" as="image" href="assets/poster-hero.jpg">
-  <link rel="stylesheet" href="styles/sky-study-poster.css?v=single-poster-2">
+  <link rel="preload" as="image" href="assets/poster-hero.svg?v=blue-box-4">
+  <link rel="stylesheet" href="styles/sky-study-poster.css?v=blue-box-4">
 </head>
-<body>
+<body class="subject-pending">
   <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Ôn Phòng, về đầu trang">
-      <span class="brand-mark" aria-hidden="true">✿</span>
+      <span class="brand-mark" aria-hidden="true">✦</span>
       <span class="brand-name">ÔN PHÒNG<small>HỌC VUI · NHỚ DAI</small></span>
     </a>
     <nav class="main-nav" id="mainNav" aria-label="Điều hướng chính">
@@ -29,55 +29,140 @@
 
   <main id="main">
     <span class="anchor-target" id="home" aria-hidden="true"></span>
-    <section class="poster-hero page-section" aria-labelledby="heroTitle">
-      <div class="poster-copy">
-        <p class="poster-kicker"><span class="poster-vol">VOL. 01</span><span>GDQP-AN · 2026</span></p>
-        <h1 id="heroTitle">HỌC VUI.<br><span>NHỚ DAI.</span></h1>
-        <p class="poster-hand" aria-hidden="true">mỗi ngày một chút</p>
-        <p class="poster-sub">Một trang mỗi ngày.<br>Một nguồn rõ ràng.</p>
-        <a class="hero-search" href="#practice">
-          <span class="hero-search-label">BẮT ĐẦU</span>
-          <span class="hero-search-text">Chọn một lượt ôn</span>
-          <span class="hero-search-icon" aria-hidden="true">↗</span>
-        </a>
-        <p class="poster-proof"><b id="questionCountIntro">6.000</b> biến thể <span>·</span> 17 chủ đề</p>
+
+    <section class="subject-gate page-section" id="subjectGate" aria-labelledby="subjectGateTitle">
+      <div class="gate-doodles" aria-hidden="true">
+        <svg class="gate-doodle gate-bolt gate-bolt-left" viewBox="0 0 100 140" focusable="false">
+          <path d="M58 4 18 76h30l-8 60 52-82H60Z" fill="currentColor" stroke="#101c4d" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
+        <svg class="gate-doodle gate-spark" viewBox="0 0 100 100" focusable="false">
+          <path d="M50 4 61 36 96 50 61 64 50 96 39 64 4 50 39 36Z" fill="currentColor" stroke="#101c4d" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
+        <svg class="gate-doodle gate-flower" viewBox="0 0 100 100" focusable="false">
+          <g fill="currentColor" stroke="#101c4d" stroke-width="3">
+            <ellipse cx="50" cy="22" rx="14" ry="22"/><ellipse cx="50" cy="78" rx="14" ry="22"/>
+            <ellipse cx="22" cy="50" rx="22" ry="14"/><ellipse cx="78" cy="50" rx="22" ry="14"/>
+            <circle cx="50" cy="50" r="14" fill="#101c4d"/>
+          </g>
+        </svg>
+        <svg class="gate-doodle gate-cloud gate-cloud-one" viewBox="0 0 180 100" focusable="false">
+          <path d="M22 82c-18 0-24-24-8-32 2-22 30-30 43-14 14-24 48-16 50 8 24-4 36 28 18 38H22Z" fill="currentColor" stroke="#101c4d" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M132 16 138 30 152 36 138 42 132 56 126 42 112 36 126 30Z" fill="#ffd84d" stroke="#101c4d" stroke-width="3"/>
+        </svg>
+        <svg class="gate-doodle gate-cloud gate-cloud-two" viewBox="0 0 180 100" focusable="false">
+          <path d="M22 82c-18 0-24-24-8-32 2-22 30-30 43-14 14-24 48-16 50 8 24-4 36 28 18 38H22Z" fill="currentColor" stroke="#101c4d" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
       </div>
-      <div class="poster-art" aria-hidden="true"><img class="poster-photo" src="assets/poster-hero.jpg" alt="" fetchpriority="high" decoding="async"></div>
+      <div class="subject-gate-heading">
+        <p class="section-kicker"><span>01</span> CHỌN MÔN HỌC</p>
+        <h2 id="subjectGateTitle" tabindex="-1">Bạn muốn ôn môn nào?</h2>
+        <p>Chọn một môn để mở phần ôn tiếp theo. Ngân hàng câu hỏi chỉ được tải sau khi bạn chọn.</p>
+      </div>
+      <div class="subject-gate-steps" aria-label="Các bước ôn tập"><span class="is-current">01 · Chọn môn</span><span>02 · Ôn tập</span><span>03 · Nhớ lâu</span></div>
+      <div class="subject-grid" role="group" aria-label="Chọn môn học">
+        <button class="subject-card subject-card-network" type="button" data-subject="network" aria-pressed="false">
+          <span class="subject-card-visual" aria-hidden="true">
+            <svg viewBox="0 0 320 160" focusable="false">
+              <defs><pattern id="gateNetworkGrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#101c4d" stroke-opacity=".12"/></pattern></defs>
+              <rect width="320" height="160" fill="#e9f2ff"/><rect width="320" height="160" fill="url(#gateNetworkGrid)"/>
+              <path d="M0 132c30-26 58-20 82 4 22-34 62-34 84 0 26-22 58-18 76 8 20-12 48-8 78 16H0Z" fill="#ffd84d" stroke="#101c4d" stroke-width="3"/>
+              <path d="M48 112 142 48l112 62M48 112l138 12 68-66M142 48l42 76" fill="none" stroke="#101c4d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="48" cy="112" r="13" fill="#ffffff" stroke="#101c4d" stroke-width="4"/><circle cx="142" cy="48" r="13" fill="#ffd84d" stroke="#101c4d" stroke-width="4"/>
+              <circle cx="262" cy="110" r="13" fill="#ffffff" stroke="#101c4d" stroke-width="4"/><circle cx="190" cy="124" r="9" fill="#ffd84d" stroke="#101c4d" stroke-width="4"/>
+              <path d="m238 18 12 28 12-28 12 28 12-28-8 42-16 22-16-22Z" fill="#ffd84d" stroke="#101c4d" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M42 30 50 42 64 50 50 58 42 70 34 58 20 50 34 42Z" fill="#101c4d"/>
+            </svg>
+          </span>
+          <span class="subject-card-number" aria-hidden="true">01</span>
+          <span class="subject-card-copy"><small>MẠNG MÁY TÍNH TỔNG</small><strong>Mạng máy tính<br>tổng</strong><span class="subject-card-description">Từ OSI, IP đến DNS, HTTP và bảo mật.</span><span class="subject-card-stat">3.000 biến thể · 10 chủ đề</span></span>
+          <span class="subject-card-action">Bắt đầu ôn <b aria-hidden="true">→</b></span>
+        </button>
+        <button class="subject-card subject-card-gdqp" type="button" data-subject="gdqp" aria-pressed="false">
+          <span class="subject-card-visual" aria-hidden="true">
+            <svg viewBox="0 0 320 160" focusable="false">
+              <defs><pattern id="gateGdqpGrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#101c4d" stroke-opacity=".12"/></pattern></defs>
+              <rect width="320" height="160" fill="#e9f2ff"/><rect width="320" height="160" fill="url(#gateGdqpGrid)"/>
+              <path d="M0 132c30-26 58-20 82 4 22-34 62-34 84 0 26-22 58-18 76 8 20-12 48-8 78 16H0Z" fill="#ffd84d" stroke="#101c4d" stroke-width="3"/>
+              <path d="M160 18 210 36v34c0 28-20 46-50 56-30-10-50-28-50-56V36Z" fill="#ffd84d" stroke="#101c4d" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M160 18v98M126 58h34v34h-34zM160 58h34v34h-34z" fill="#ffffff" stroke="#101c4d" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M132 68h22M132 78h22M166 68h22M166 78h22" fill="none" stroke="#101c4d" stroke-width="3" stroke-linecap="round"/>
+              <path d="m145 124 10 10 22-25" fill="none" stroke="#101c4d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="m248 20 12 28 12-28 12 28 12-28-8 42-16 22-16-22Z" fill="#ffd84d" stroke="#101c4d" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M48 30 56 42 70 50 56 58 48 70 40 58 26 50 40 42Z" fill="#101c4d"/>
+            </svg>
+          </span>
+          <span class="subject-card-number" aria-hidden="true">02</span>
+          <span class="subject-card-copy"><small>GDQP-AN</small><strong>Giáo dục quốc phòng<br>và an ninh</strong><span class="subject-card-description">Hai học phần với nguồn và ghi chú rõ ràng.</span><span class="subject-card-stat">6.000 biến thể · 17 chủ đề</span></span>
+          <span class="subject-card-action">Bắt đầu ôn <b aria-hidden="true">→</b></span>
+        </button>
+      </div>
+      <p class="subject-gate-note" id="gateStatus" role="status"><span aria-hidden="true">✓</span> Chưa chọn môn — phần ôn tập đang được ẩn.</p>
     </section>
 
-    <p class="draft-notice page-section" id="source-note" role="note"><span class="notice-icon" aria-hidden="true">i</span><span><strong>Lưu ý nguồn:</strong> nội dung theo <b>dự thảo</b> chương trình GDQP-AN của Bộ GDĐT (11/2026), chưa phải văn bản đang có hiệu lực. Hãy đối chiếu thông tư ban hành và đề cương của trường trước kỳ thi.</span></p>
+    <section class="poster-hero page-section" id="hero" aria-labelledby="heroTitle" hidden>
+      <div class="poster-copy">
+        <p class="poster-kicker"><span class="poster-vol">VOL. 01</span><span id="heroKickerSubject">GDQP-AN · 2026</span></p>
+        <h1 id="heroTitle">HỌC VUI.<br><span>NHỚ DAI.</span></h1>
+        <p class="poster-hand" aria-hidden="true">mỗi ngày một chút</p>
+        <p class="poster-sub" id="heroSubjectDescription">Một trang mỗi ngày.<br>Một nguồn rõ ràng.</p>
+        <a class="hero-search" href="#practice">
+          <span class="hero-search-label">BẮT ĐẦU</span>
+          <span class="hero-search-text" id="heroCtaText">Chọn một lượt ôn</span>
+          <span class="hero-search-icon" aria-hidden="true">↗</span>
+        </a>
+        <p class="poster-proof"><b id="questionCountIntro">2</b><span id="heroProofText"> môn học · chọn môn để bắt đầu</span></p>
+      </div>
+      <div class="poster-art" aria-hidden="true"><img class="poster-photo" id="heroImage" src="assets/poster-hero.svg?v=blue-box-4" alt="" fetchpriority="high" decoding="async"><span class="poster-art-badge">HỌC THEO NHỊP CỦA BẠN <b>↗</b></span></div>
+    </section>
 
-    <section class="practice-section page-section" id="practice" aria-labelledby="practiceTitle">
+    <p class="draft-notice page-section" id="source-note" role="note" hidden><span class="notice-icon" aria-hidden="true">i</span><span><strong id="sourceNoticeTitle">Lưu ý nguồn:</strong> <span id="sourceNoticeBody">Hãy chọn môn để xem lưu ý nguồn và bắt đầu ôn tập.</span></span></p>
+
+    <section class="practice-section page-section" id="practice" aria-labelledby="practiceTitle" hidden>
       <div class="section-heading practice-heading">
         <div class="practice-intro">
-          <p class="section-kicker"><span>01</span> CHỌN HỌC PHẦN</p>
+          <p class="section-kicker"><span>01</span><span id="practiceKickerText">CHỌN HỌC PHẦN</span></p>
           <h2 id="practiceTitle">Trang bạn muốn ôn.</h2>
           <p class="section-lede">Chọn một học phần, rồi chọn nhịp học của bạn.</p>
         </div>
-        <div class="loading-badge" id="bankStatus" role="status" aria-live="polite"><span class="status-light" aria-hidden="true"></span><span>Đang tải ngân hàng câu hỏi…</span></div>
+        <div class="practice-heading-actions">
+          <button class="text-button change-subject" id="changeSubject" type="button">← Đổi môn</button>
+          <div class="loading-badge" id="bankStatus" role="status" aria-live="polite"><span class="status-light" aria-hidden="true"></span><span>Chưa chọn môn</span></div>
+        </div>
       </div>
 
       <div class="module-grid" role="group" aria-label="Chọn học phần">
         <button class="module-card module-card-all is-active" type="button" data-module="all" aria-pressed="true">
-          <span class="module-art" aria-hidden="true"><img src="assets/poster-hp-both.jpg" alt="" loading="lazy" decoding="async"></span>
+          <span class="module-art" aria-hidden="true"><img src="assets/poster-gdqp.svg?v=blue-box-4" alt="" loading="lazy" decoding="async"></span>
           <span class="module-topline"><span class="module-number">I+II</span><span class="module-tag">DỰ THẢO 2026</span></span>
           <span class="module-copy"><small class="module-kicker">HỌC PHẦN I + II</small><strong>Cả hai học phần</strong><small>Ôn tổng hợp · 300 ý nền</small></span>
           <span class="module-card-foot"><span class="module-brand">ÔN PHÒNG<small>GDQP-AN</small></span><span class="module-action"><b id="countAll">6.000 câu</b><span class="module-go">Chọn</span></span></span>
         </button>
         <button class="module-card module-card-one" type="button" data-module="hp1" aria-pressed="false">
-          <span class="module-art" aria-hidden="true"><img src="assets/poster-hp1.jpg" alt="" loading="lazy" decoding="async"></span>
+          <span class="module-art" aria-hidden="true"><img src="assets/poster-gdqp.svg?v=blue-box-4" alt="" loading="lazy" decoding="async"></span>
           <span class="module-topline"><span class="module-number">I</span><span class="module-tag">DỰ THẢO 2026</span></span>
           <span class="module-copy"><small class="module-kicker">HỌC PHẦN I</small><strong>Đường lối QP &amp; AN</strong><small>10 chủ đề · 48 giờ*</small></span>
           <span class="module-card-foot"><span class="module-brand">ÔN PHÒNG<small>GDQP-AN</small></span><span class="module-action"><b id="countHp1">3.600 câu</b><span class="module-go">Chọn</span></span></span>
         </button>
         <button class="module-card module-card-two" type="button" data-module="hp2" aria-pressed="false">
-          <span class="module-art" aria-hidden="true"><img src="assets/poster-hp2.jpg" alt="" loading="lazy" decoding="async"></span>
+          <span class="module-art" aria-hidden="true"><img src="assets/poster-gdqp.svg?v=blue-box-4" alt="" loading="lazy" decoding="async"></span>
           <span class="module-topline"><span class="module-number">II</span><span class="module-tag">DỰ THẢO 2026</span></span>
           <span class="module-copy"><small class="module-kicker">HỌC PHẦN II</small><strong>Công tác QP &amp; AN</strong><small>7 chủ đề · 33 giờ*</small></span>
           <span class="module-card-foot"><span class="module-brand">ÔN PHÒNG<small>GDQP-AN</small></span><span class="module-action"><b id="countHp2">2.400 câu</b><span class="module-go">Chọn</span></span></span>
         </button>
+        <button class="module-card module-card-net-one" type="button" data-module="net1" aria-pressed="false" hidden>
+          <span class="module-art" aria-hidden="true"><img src="assets/poster-network.svg?v=blue-box-4" alt="" loading="lazy" decoding="async"></span>
+          <span class="module-topline"><span class="module-number">1</span><span class="module-tag">MẠNG · 1.500 CÂU</span></span>
+          <span class="module-copy"><small class="module-kicker">HỌC PHẦN 1</small><strong>Nền tảng &amp; hạ tầng</strong><small>5 chủ đề · Mạng máy tính</small></span>
+          <span class="module-card-foot"><span class="module-brand">ÔN PHÒNG<small>MẠNG MÁY TÍNH</small></span><span class="module-action"><b id="countNet1">1.500 câu</b><span class="module-go">Chọn</span></span></span>
+        </button>
+        <button class="module-card module-card-net-two" type="button" data-module="net2" aria-pressed="false" hidden>
+          <span class="module-art" aria-hidden="true"><img src="assets/poster-network.svg?v=blue-box-4" alt="" loading="lazy" decoding="async"></span>
+          <span class="module-topline"><span class="module-number">2</span><span class="module-tag">MẠNG · 1.500 CÂU</span></span>
+          <span class="module-copy"><small class="module-kicker">HỌC PHẦN 2</small><strong>Dịch vụ &amp; an toàn</strong><small>5 chủ đề · Mạng máy tính</small></span>
+          <span class="module-card-foot"><span class="module-brand">ÔN PHÒNG<small>MẠNG MÁY TÍNH</small></span><span class="module-action"><b id="countNet2">1.500 câu</b><span class="module-go">Chọn</span></span></span>
+        </button>
       </div>
-      <p class="draft-footnote">* Thời lượng và tên chủ đề theo dự thảo, không phải khẳng định về chương trình đang áp dụng.</p>
+      <p class="draft-footnote" id="draftFootnote">* Thời lượng và tên chủ đề theo dự thảo, không phải khẳng định về chương trình đang áp dụng.</p>
 
       <div class="practice-controls">
         <div class="control-block">
@@ -90,29 +175,29 @@
           </div>
         </div>
         <div class="setup-actions">
-          <p class="selection-summary" id="selectionSummary">Đang chọn: cả hai học phần · 50 câu</p>
-          <button class="button button-dark start-button" id="startExam" type="button" disabled aria-busy="true">Đang tải câu hỏi… <span aria-hidden="true">→</span></button>
+          <p class="selection-summary" id="selectionSummary">Hãy chọn môn trước khi ôn</p>
+          <button class="button button-dark start-button" id="startExam" type="button" disabled aria-busy="true">Chọn môn để bắt đầu</button>
           <p class="setup-note" id="setupNote">Mỗi câu có đáp án, giải thích và nguồn</p>
         </div>
       </div>
       <p class="setup-error" id="setupError" role="alert" hidden></p>
     </section>
 
-    <section class="topics-section page-section" id="topics" aria-labelledby="topicsTitle">
+    <section class="topics-section page-section" id="topics" aria-labelledby="topicsTitle" hidden>
       <div class="topic-intro">
         <div class="topic-intro-copy"><p class="section-kicker"><span>02</span> CHỦ ĐỀ</p><h2 class="sr-only" id="topicsTitle">Chọn một chủ đề</h2></div>
         <details class="topic-picker">
           <summary>
-            <span class="topic-summary-copy"><strong>Danh sách 17 chủ đề</strong><small>Tìm hoặc chọn nội dung bạn cần</small></span>
+            <span class="topic-summary-copy"><strong id="topicSummaryTitle">Danh sách 17 chủ đề</strong><small id="topicSummarySubtitle">Tìm hoặc chọn nội dung bạn cần</small></span>
             <span class="topic-summary-icon" aria-hidden="true">⌕</span>
           </summary>
           <div class="topic-picker-content">
             <div class="topic-filter-row">
-              <div class="topic-toolbar"><span id="topicResultCount">17 chủ đề</span><button id="clearTopic" type="button" class="text-button" hidden>Xóa chọn chủ đề ×</button></div>
+              <div class="topic-toolbar"><span id="topicResultCount">0 chủ đề</span><button id="clearTopic" type="button" class="text-button" hidden>Xóa chọn chủ đề ×</button></div>
               <label class="search-field"><span class="sr-only">Tìm chủ đề</span><span aria-hidden="true">⌕</span><input id="topicSearch" type="search" placeholder="Tìm theo tên chủ đề…" autocomplete="off"></label>
             </div>
             <div class="topic-grid" id="topicGrid" aria-live="polite"></div>
-            <p class="curriculum-note"><span aria-hidden="true">i</span> Map 10+7 theo dự thảo MOET 11/2026; không dùng làm quy định đang hiệu lực. <a href="docs/RESEARCH_NOTES.md">Xem ghi chú nguồn</a>.</p>
+            <p class="curriculum-note" id="curriculumNote"><span aria-hidden="true">i</span> Map 10+7 theo dự thảo MOET 11/2026; không dùng làm quy định đang hiệu lực. <a href="docs/RESEARCH_NOTES.md">Xem ghi chú nguồn</a>.</p>
           </div>
         </details>
       </div>
@@ -128,7 +213,7 @@
         <article class="quiz-panel">
           <div class="quiz-meta"><div class="quiz-tags"><span class="quiz-tag" id="quizModule">HỌC PHẦN I</span><span class="quiz-tag tag-muted" id="quizTopic">CHỦ ĐỀ 01</span></div><div class="question-counter" id="questionNumber">CÂU 01 / 50</div></div>
           <div class="quiz-progress-track" aria-hidden="true"><span id="trackFill"></span></div>
-          <div class="question-type-row"><span class="question-type" id="questionType">GHI NHỚ</span><span class="source-note" id="sourceNote"></span></div>
+          <div class="question-type-row"><span class="question-type" id="questionType">GHI NHỚ</span><span class="question-type question-difficulty" id="questionDifficulty"></span><span class="source-note" id="sourceNote"></span></div>
           <h3 id="questionText" tabindex="-1">Đang chuẩn bị câu hỏi…</h3>
           <div class="answers" id="answers" role="group" aria-label="Các phương án trả lời"></div>
           <div class="explanation" id="explanation" role="status" aria-live="polite" hidden></div>
@@ -146,13 +231,13 @@
   </main>
 
   <footer class="site-footer page-section">
-    <a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">✿</span><span class="brand-name">ÔN PHÒNG<small>HỌC VUI · NHỚ DAI</small></span></a>
-    <p>Chọn phần → trả lời → đọc giải thích và nguồn.<br>Học liệu ôn tập, hãy đối chiếu với đề cương của trường.</p>
+    <a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">✦</span><span class="brand-name">ÔN PHÒNG<small>HỌC VUI · NHỚ DAI</small></span></a>
+    <p>Chọn môn → chọn phần → trả lời → đọc giải thích và nguồn.<br>Học liệu ôn tập, hãy đối chiếu với đề cương của trường.</p>
     <a href="#home" class="to-top">Lên đầu trang ↑</a>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=single-poster-2" defer></script>
+  <script src="app.js?v=blue-box-4" defer></script>
 </body>
 </html>
