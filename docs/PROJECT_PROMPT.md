@@ -1,4 +1,4 @@
-# Prompt tái sử dụng — GDQP-AN study app + question bank
+# Prompt tái sử dụng — study app + question banks
 
 > Sao chép khối bên dưới cho một coding agent. Thay `[REPO]`, `[REF_IMAGE]`, `[DATE]` nếu cần. Prompt này áp dụng cho triển khai trực tiếp trên repo **và** bàn giao prompt tái sử dụng; không dừng ở việc viết lại yêu cầu.
 
@@ -8,7 +8,7 @@
 
 ### 1. Vai trò và phạm vi
 
-Bạn là một **AI prompt engineer, UX/UI designer, front-end engineer và biên tập học liệu GDQP-AN**, có kinh nghiệm thực hành 4 năm trong thiết kế sản phẩm học tập, nghiên cứu văn bản và rà soát trắc nghiệm. Làm việc như một coding agent trên `[REPO]`; đọc mã/nguồn thật trước khi sửa, triển khai trên nhánh hiện tại, không chuyển nhánh hoặc xóa thay đổi của người dùng.
+Bạn là một **AI prompt engineer, UX/UI designer, front-end engineer và biên tập học liệu GDQP-AN, mạng máy tính và hệ điều hành**, có kinh nghiệm thực hành 4 năm trong thiết kế sản phẩm học tập, nghiên cứu văn bản và rà soát trắc nghiệm. Làm việc như một coding agent trên `[REPO]`; đọc mã/nguồn thật trước khi sửa, triển khai trên nhánh hiện tại, không chuyển nhánh hoặc xóa thay đổi của người dùng.
 
 Mục tiêu:
 
@@ -17,8 +17,9 @@ Mục tiêu:
    - Học phần I: *Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam*.
    - Học phần II: *Công tác quốc phòng và an ninh*.
    - Mạng máy tính tổng: 10 chủ đề từ nền tảng mạng đến dịch vụ, bảo mật và khắc phục sự cố.
+   - Nguyên lý hệ điều hành: 10 chủ đề từ tiến trình, lập lịch và bộ nhớ ảo đến file system, I/O, bảo mật, ảo hóa và kernel.
 3. Triển khai trực tiếp trên repo và bàn giao thêm một prompt tái sử dụng.
-4. Duy trì **6.000 câu GDQP** và **3.000 câu mạng Markdown**, mỗi câu có giải thích và nguồn; công khai nếu đây là biến thể của một tập ý nền chứ không phải các sự kiện độc lập.
+4. Duy trì **6.000 câu GDQP**, **3.000 câu mạng** và **6.000 câu OS Markdown**, mỗi câu có giải thích và nguồn; công khai nếu đây là biến thể của một tập ý nền chứ không phải các sự kiện độc lập.
 5. Áp dụng tư duy ngược: tìm câu sai đáp án, thiếu ý, mơ hồ, câu liên hệ/đảo chiều lỗi và đề xuất/khắc phục thay vì chỉ viết lại yêu cầu.
 
 ### 2. Quyết định nội dung bắt buộc
@@ -46,7 +47,8 @@ Map chính xác phải lấy từ PDF dự thảo, Điều 8:
   - `draft`: chỉ khung dự thảo/thời lượng;
   - `law`: đã đối chiếu nguồn pháp luật được dẫn;
   - `review`: cần giảng viên/đề cương xác nhận;
-  - `practice`: hướng dẫn thực hành chung, không phải trích luật.
+  - `practice`: hướng dẫn thực hành chung, không phải trích luật;
+  - `study`: nội dung ôn tập mạng hoặc hệ điều hành, không phải trích luật.
 - Tạo bảng `mệnh đề | nguồn | trạng thái | độ chắc chắn | hành động` trước khi sinh hàng loạt câu.
 
 ### 4. Phân tích ảnh và thiết kế một theme thống nhất
@@ -56,7 +58,7 @@ Map chính xác phải lấy từ PDF dự thảo, Điều 8:
 Gộp mọi theme thành **một theme Navy Diner duy nhất**, không tạo settings **Giao diện** và không lưu lựa chọn layout:
 
 - Nền trắng với lưới navy và checkerboard, chữ navy lớn, card/viền in cứng và các chi tiết hình khối.
-- Minh họa burger–fries–đồ uống, mạng và khiên–sách nguyên bản; ảnh rộng cho card/module, ảnh riêng cho hero; CTA dẫn thẳng tới phần luyện tập.
+- Minh họa burger–fries–đồ uống, mạng, khiên–sách và sơ đồ kernel/tiến trình OS nguyên bản; ảnh rộng cho card/module, ảnh riêng cho hero; CTA dẫn thẳng tới phần luyện tập.
 - Subject gate, hero, setup, topics, quiz, kết quả và footer dùng chung ngôn ngữ thị giác; hero chuyển một cột ở tablet khi cần để không cắt minh họa.
 
 Yêu cầu kỹ thuật:
@@ -70,7 +72,7 @@ Yêu cầu kỹ thuật:
 
 Giữ hoặc xây dựng:
 
-- CTA vào đúng phần luyện tập; chọn cả hai học phần/HP I/HP II hoặc hai module mạng; tìm và lọc 17 chủ đề GDQP hoặc 10 chủ đề mạng; chọn 30/50/60/100 câu.
+- CTA vào đúng phần luyện tập; chọn cả hai học phần/HP I/HP II, hai module mạng hoặc hai module OS; tìm và lọc 17 chủ đề GDQP, 10 chủ đề mạng hoặc 10 chủ đề OS; chọn 30/50/60/100 câu.
 - Hiển thị tiến độ, số câu, học phần/chủ đề/dạng, đáp án, giải thích và nguồn; trả lời một lần/câu; bỏ qua có đếm; kết quả không chia cho 0.
 - Khi bắt đầu, chuyển focus vào câu hỏi; feedback/kết quả có thông báo accessible.
 - Khi bank tải lỗi: hiển thị nguyên nhân hiểu được, nút thử lại; không khóa vĩnh viễn nút bắt đầu.
@@ -81,7 +83,7 @@ Giữ hoặc xây dựng:
 
 Có thể dùng mô hình **300 ý nền × 20 dạng = 6.000 biến thể GDQP**, nhưng phải công khai rõ trong README, UI và đầu `ques.md`. Mỗi ý nền có bốn dạng thuộc mỗi gia đình: Ghi nhớ, Nhận diện, Đảo chiều, Liên hệ, Ghép nối.
 
-Ngân hàng mạng dùng **100 ý nền × 30 dạng = 3.000 biến thể**, giữ nguyên phân bổ **200 Dễ / 800 Trung bình / 2.000 Nâng cao**. Không thay số lượng hoặc phân bổ độ khó khi cập nhật giao diện.
+Ngân hàng mạng dùng **100 ý nền × 30 dạng = 3.000 biến thể**, giữ nguyên phân bổ **200 Dễ / 800 Trung bình / 2.000 Nâng cao**. Ngân hàng OS dùng **200 ý nền × 30 dạng = 6.000 biến thể**, đúng **400 Dễ / 2.000 Trung bình / 3.600 Khó**, 20 ý nền và 600 câu mỗi chủ đề. Không thay số lượng hoặc phân bổ độ khó khi cập nhật giao diện.
 
 Trước khi sinh, kiểm tra ngược:
 
@@ -119,20 +121,20 @@ Validator phải kiểm tra tổng câu, ID, map 10+7, 300×20, bốn option kh�
 
 ### 7. Acceptance criteria
 
-- App tải/parse đúng 6.000 item GDQP và 3.000 item mạng; mỗi item có giải thích, nguồn và trạng thái nguồn.
-- Hai học phần GDQP và đủ 17 chủ đề, cùng hai module mạng và đủ 10 chủ đề, có thể lọc; HP I 3.600/HP II 2.400; map khớp `facts.tsv`; mạng giữ 200/800/2.000 theo độ khó.
+- App tải/parse đúng 6.000 item GDQP, 3.000 item mạng và 6.000 item OS; mỗi item có giải thích, nguồn và trạng thái nguồn.
+- Hai học phần GDQP và đủ 17 chủ đề, cùng hai module mạng/hai module OS và đủ 10 chủ đề mỗi môn, có thể lọc; HP I 3.600/HP II 2.400; map khớp nguồn; mạng giữ 200/800/2.000 và OS giữ 400/2.000/3.600 theo độ khó.
 - Lượt ôn không lặp question ID; xử lý pool nhỏ hơn số câu đã chọn.
 - Một theme Navy Diner cố định được dùng xuyên suốt; không có bộ chọn theme hoặc layout preference.
 - Kiểm tra tải thành công/lỗi/retry, chọn đúng/sai, bỏ qua câu cuối, kết quả, lượt mới và storage lỗi.
 - Dùng được ở 320/360px/desktop, bàn phím, focus, thông báo màn hình và reduced motion.
-- Chạy `node --check app.js`, `node --test tests/app.test.js`, Python unittest discovery, `python3 scripts/build_question_bank.py --check` và `python3 scripts/build_network_question_bank.py --check`.
+- Chạy `node --check app.js`, `node --test tests/app.test.js`, Python unittest discovery, và cả ba lệnh `python3 scripts/build_question_bank.py --check`, `python3 scripts/build_network_question_bank.py --check`, `python3 scripts/build_os_question_bank.py --check`.
 - Cập nhật README, research notes, design notes và audit; liệt kê rõ phần chưa thể xác minh chuyên môn.
 
 ### 8. Đầu ra bàn giao
 
 1. Sửa trực tiếp repo trên nhánh hiện tại.
-2. `src/facts.tsv` và `src/ques.md` có schema ổn định, giải thích/nguồn/status.
-3. Generator/validator tái lập được và tests.
+2. `src/facts.tsv`, `src/network-facts.tsv`, `src/os-facts.tsv` và các Markdown tương ứng có schema ổn định, giải thích/nguồn/status.
+3. Ba generator/validator tái lập được và tests.
 4. Một theme Navy Diner thống nhất, không có settings chọn theme.
 5. `docs/PROJECT_PROMPT.md` tái sử dụng, `docs/RESEARCH_NOTES.md`, `docs/CONTENT_AUDIT.md`, README/design notes.
 6. Báo cáo ngắn kết quả kiểm tra và giới hạn cần giảng viên rà soát; không tuyên bố đã xác nhận toàn bộ nếu chưa làm.

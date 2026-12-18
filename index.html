@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#073b8f">
-  <meta name="description" content="Ôn tập Giáo dục quốc phòng và an ninh cùng Mạng máy tính tổng với câu hỏi có giải thích và nguồn, theo lựa chọn môn của bạn.">
+  <meta name="description" content="Ôn tập Nguyên lý hệ điều hành, Mạng máy tính tổng và Giáo dục quốc phòng và an ninh với câu hỏi có giải thích và nguồn, theo lựa chọn môn của bạn.">
   <title>Ôn Phòng — Học vui, nhớ dai</title>
   <link rel="preload" as="image" href="assets/poster-hero-diner.jpg?v=navy-diner-1">
   <link rel="stylesheet" href="styles/sky-study-poster.css?v=navy-diner-1">
@@ -12,7 +12,7 @@
 <body class="subject-pending">
   <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
   <header class="site-header">
-    <a class="brand" href="#home" aria-label="Ôn Phòng, về đầu trang">
+    <a class="brand" href="#home">
       <span class="brand-mark" aria-hidden="true">✦</span>
       <span class="brand-name">ÔN PHÒNG<small>HỌC VUI · NHỚ DAI</small></span>
     </a>
@@ -69,6 +69,12 @@
           <span class="subject-card-copy"><small>GDQP-AN</small><strong>Giáo dục quốc phòng<br>và an ninh</strong><span class="subject-card-description">Hai học phần với nguồn và ghi chú rõ ràng.</span><span class="subject-card-stat">6.000 biến thể · 17 chủ đề</span></span>
           <span class="subject-card-action">Bắt đầu ôn <b aria-hidden="true">→</b></span>
         </button>
+        <button class="subject-card subject-card-os" type="button" data-subject="os" aria-pressed="false">
+          <span class="subject-card-visual" aria-hidden="true"><img src="assets/poster-os.svg" alt="" loading="lazy" decoding="async"></span>
+          <span class="subject-card-number" aria-hidden="true">03</span>
+          <span class="subject-card-copy"><small>NGUYÊN LÝ HỆ ĐIỀU HÀNH</small><strong>Nguyên lý hệ<br>điều hành</strong><span class="subject-card-description">Tiến trình, bộ nhớ, file system và kernel.</span><span class="subject-card-stat">6.000 biến thể · 10 chủ đề</span></span>
+          <span class="subject-card-action">Bắt đầu ôn <b aria-hidden="true">→</b></span>
+        </button>
       </div>
       <p class="subject-gate-note" id="gateStatus" role="status"><span aria-hidden="true">✓</span> Chưa chọn môn — phần ôn tập đang được ẩn.</p>
     </section>
@@ -84,7 +90,7 @@
           <span class="hero-search-text" id="heroCtaText">Chọn một lượt ôn</span>
           <span class="hero-search-icon" aria-hidden="true">↗</span>
         </a>
-        <p class="poster-proof"><b id="questionCountIntro">2</b><span id="heroProofText"> môn học · chọn môn để bắt đầu</span></p>
+        <p class="poster-proof"><b id="questionCountIntro">3</b><span id="heroProofText"> môn học · chọn môn để bắt đầu</span></p>
       </div>
       <div class="poster-art" aria-hidden="true"><img class="poster-photo" id="heroImage" src="assets/poster-hero-diner.jpg?v=navy-diner-1" alt="" fetchpriority="high" decoding="async"><span class="poster-art-badge">HỌC THEO NHỊP CỦA BẠN <b>↗</b></span></div>
     </section>
@@ -134,6 +140,18 @@
           <span class="module-topline"><span class="module-number">2</span><span class="module-tag">MẠNG · 1.500 CÂU</span></span>
           <span class="module-copy"><small class="module-kicker">HỌC PHẦN 2</small><strong>Dịch vụ &amp; an toàn</strong><small>5 chủ đề · Mạng máy tính</small></span>
           <span class="module-card-foot"><span class="module-brand">ÔN PHÒNG<small>MẠNG MÁY TÍNH</small></span><span class="module-action"><b id="countNet2">1.500 câu</b><span class="module-go">Chọn</span></span></span>
+        </button>
+        <button class="module-card module-card-os-one" type="button" data-module="os1" aria-pressed="false" hidden>
+          <span class="module-art" aria-hidden="true"><img src="assets/poster-os.svg" alt="" loading="lazy" decoding="async"></span>
+          <span class="module-topline"><span class="module-number">1</span><span class="module-tag">HỆ ĐIỀU HÀNH · 3.000 CÂU</span></span>
+          <span class="module-copy"><small class="module-kicker">HỌC PHẦN 1</small><strong>Tiến trình &amp; bộ nhớ</strong><small>5 chủ đề · Nguyên lý hệ điều hành</small></span>
+          <span class="module-card-foot"><span class="module-brand">ÔN PHÒNG<small>HỆ ĐIỀU HÀNH</small></span><span class="module-action"><b id="countOs1">3.000 câu</b><span class="module-go">Chọn</span></span></span>
+        </button>
+        <button class="module-card module-card-os-two" type="button" data-module="os2" aria-pressed="false" hidden>
+          <span class="module-art" aria-hidden="true"><img src="assets/poster-os.svg" alt="" loading="lazy" decoding="async"></span>
+          <span class="module-topline"><span class="module-number">2</span><span class="module-tag">HỆ ĐIỀU HÀNH · 3.000 CÂU</span></span>
+          <span class="module-copy"><small class="module-kicker">HỌC PHẦN 2</small><strong>File system &amp; kernel</strong><small>5 chủ đề · Nguyên lý hệ điều hành</small></span>
+          <span class="module-card-foot"><span class="module-brand">ÔN PHÒNG<small>HỆ ĐIỀU HÀNH</small></span><span class="module-action"><b id="countOs2">3.000 câu</b><span class="module-go">Chọn</span></span></span>
         </button>
       </div>
       <p class="draft-footnote" id="draftFootnote">* Thời lượng và tên chủ đề theo dự thảo, không phải khẳng định về chương trình đang áp dụng.</p>

@@ -6,6 +6,7 @@ const path = require('node:path');
 const app = require('../app.js');
 const bankMarkdown = fs.readFileSync(path.join(__dirname, '..', 'src', 'ques.md'), 'utf8');
 const networkBankMarkdown = fs.readFileSync(path.join(__dirname, '..', 'src', 'network-ques.md'), 'utf8');
+const osBankMarkdown = fs.readFileSync(path.join(__dirname, '..', 'src', 'os-ques.md'), 'utf8');
 
 test('the browser parser and validator accept the generated 6,000-item bank', () => {
   const parsed = app.parseQuestionBank(bankMarkdown);
@@ -74,17 +75,49 @@ test('network rounds use the same unique-question sampler', () => {
   assert.equal(new Set(round.map((q) => q.sourceId)).size, 10);
 });
 
+test('the browser parser and validator accept the generated 6,000-item OS bank', () => {
+  const parsed = app.parseQuestionBank(osBankMarkdown, 'os');
+  assert.equal(parsed.length, 6000);
+  assert.equal(app.validateBank(parsed, 'os'), 200);
+  assert.equal(app.validateBank(parsed), 200, 'subject is inferred for the pure validator API');
+  assert.equal(app.OS_TOPICS.length, 10);
+  assert.equal(parsed.filter((q) => q.module === 'os1').length, 3000);
+  assert.equal(parsed.filter((q) => q.module === 'os2').length, 3000);
+  assert.deepEqual(parsed.reduce((counts, q) => {
+    counts[q.difficulty] = (counts[q.difficulty] || 0) + 1;
+    return counts;
+  }, {}), { 'Dễ': 400, 'Trung bình': 2000, 'Khó': 3600 });
+  assert.ok(parsed.every((q) => q.answers.length === 4 && q.why.length >= 160 && q.reference.length > 0 && q.status === 'study'));
+});
+
+test('OS rounds use unique questions and reject a difficulty outside the OS map', () => {
+  const parsed = app.parseQuestionBank(osBankMarkdown, 'os');
+  const pool = parsed.filter((q) => q.topic === 'os-05');
+  const round = app.chooseRoundQuestions(pool, 30);
+  assert.equal(round.length, 30);
+  assert.equal(new Set(round.map((q) => q.id)).size, 30);
+  assert.equal(new Set(round.map((q) => q.sourceId)).size, 20);
+  const wrongDifficulty = osBankMarkdown.replace(/^\*\*Độ khó:\*\* Khó$/m, '**Độ khó:** Nâng cao');
+  const invalid = app.parseQuestionBank(wrongDifficulty, 'os');
+  assert.throws(() => app.validateBank(invalid, 'os'), /độ khó không hợp lệ/);
+});
+
 test('the initial page gates study content behind an explicit subject choice', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   assert.match(html, /id="subjectGate"/);
   assert.match(html, /data-subject="gdqp"/);
   assert.match(html, /data-subject="network"/);
+  assert.match(html, /data-subject="os"/);
   assert.ok(html.indexOf('data-subject="network"') < html.indexOf('data-subject="gdqp"'), 'network is subject 01 and GDQP is subject 02');
+  assert.ok(html.indexOf('data-subject="gdqp"') < html.indexOf('data-subject="os"'), 'OS is subject 03');
   for (const id of ['hero', 'source-note', 'practice', 'topics', 'quiz']) {
     assert.match(html, new RegExp(`id="${id}"[^>]*\\shidden|hidden[^>]*id="${id}"`), `${id} starts hidden`);
   }
   assert.equal(app.SUBJECTS.network.bank, 'src/network-ques.md');
   assert.equal(app.SUBJECTS.gdqp.bank, 'src/ques.md');
+  assert.equal(app.SUBJECTS.os.bank, 'src/os-ques.md');
+  assert.match(html, /id="countOs1"/);
+  assert.match(html, /id="countOs2"/);
 });
 
 test('the app ships one fixed poster theme without a theme switcher', () => {

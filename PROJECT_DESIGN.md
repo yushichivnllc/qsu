@@ -2,10 +2,11 @@
 
 ## Product scope
 
-A static Vietnamese study app with two selectable subjects:
+A static Vietnamese study app with three selectable subjects:
 
 - **Mạng máy tính tổng (môn 01):** 10 chủ đề network fundamentals, services, security and troubleshooting.
 - **GDQP-AN (môn 02):** Học phần I — Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam; Học phần II — Công tác quốc phòng và an ninh.
+- **Nguyên lý hệ điều hành (môn 03):** 10 chủ đề processes, threads, scheduling, memory, file systems, I/O, security, distributed/real-time systems, virtualization and kernel architecture.
 
 The initial screen is a mandatory subject gate. The browser does not fetch or reveal a bank until the learner selects a subject. After selection it reads only that subject's Markdown, filters by module/topic, assembles a round without repeating question IDs, reveals one answer at a time, and shows an explanation and source. Optional aggregate statistics are stored locally and never block the result screen.
 
@@ -23,7 +24,9 @@ HP I has 180 anchors/3,600 items; HP II has 120 anchors/2,400 items. The bank ex
 
 `src/network-facts.tsv` and `scripts/build_network_question_bank.py` produce the separate **3,000-item network bank**: 100 anchors × 30 forms, with exactly **200 Dễ, 800 Trung bình and 2.000 Nâng cao**. Each topic has 300 items (20/80/200), and each anchor has 2 easy, 8 medium and 20 advanced forms. Every network item has four options, a key, a detailed explanation and a reference; its source status is `study`. These are variants of 100 study anchors, not 3,000 independent facts.
 
-Each GDQP anchor has a reference and a status: `draft`, `law`, `review`, or `practice`; network anchors use `study`. The status is rendered in Markdown and summarized in the quiz. Generators validate structure and reproducibility, not academic truth. See `docs/CONTENT_AUDIT.md` for the GDQP reverse audit and remaining instructor review; network content still needs normal textbook/technical review before official use.
+`src/os-facts.tsv` and `scripts/build_os_question_bank.py` produce the separate **6,000-item Operating Systems bank**: 200 anchors × 30 forms, with exactly **400 Dễ, 2.000 Trung bình and 3.600 Khó**. Each of 10 topics has 20 anchors and 600 items (40/200/360); os1 and os2 each contain 3,000 items. Each anchor has 2 easy, 10 medium and 18 hard forms, and each question family has 1,200 items. Every OS item has four options, a key, a detailed explanation and a reference; its source status is `study`. These are variants of 200 study anchors, not 6,000 independent facts.
+
+Each GDQP anchor has a reference and a status: `draft`, `law`, `review`, or `practice`; network and OS anchors use `study`. The status is rendered in Markdown and summarized in the quiz. Generators validate structure and reproducibility, not academic truth. See `docs/CONTENT_AUDIT.md` for the GDQP reverse audit and remaining instructor review; network and OS content still need normal textbook/technical review before official use.
 
 ## Curriculum and freshness rule
 
@@ -37,16 +40,16 @@ This is a draft, not an effective replacement for TT05/2020 or a school's assign
 
 ## User journey
 
-1. See the required subject gate first: Mạng máy tính tổng (môn 01) or GDQP-AN (môn 02). Hero, source note, practice, topic browser and quiz are hidden, and no bank request is made.
+1. See the required subject gate first: Mạng máy tính tổng (môn 01), GDQP-AN (môn 02) or Nguyên lý hệ điều hành (môn 03). Hero, source note, practice, topic browser and quiz are hidden, and no bank request is made.
 2. Choose a subject. Only then show the Navy Diner canvas and load that subject's bank; use **Đổi môn** to return to the gate.
-3. Pick both modules, HP I, HP II, or the two network modules as applicable; optionally open the subject's topic browser and search/filter it.
+3. Pick both modules, HP I, HP II, or the two network/OS modules as applicable; optionally open the subject's topic browser and search/filter it.
 4. Choose 30, 50, 60, or 100 questions. Topic pools draw variants if the requested round exceeds the number of anchors.
 5. Answer each question once, see a text-labelled correct/incorrect state plus explanation and source, or skip.
 6. Review the result, replay the current selection, or return to setup. Use the same Navy Diner theme throughout; there is no theme switch or saved layout preference.
 
 ## One unified theme
 
-- **Navy Diner:** white paper, a navy grid and checkerboard rails, bold navy typography, hard-edged print borders and original local hand-drawn line illustrations of diner food, networking equipment and shield/book artwork. Landscape illustrations are used for subject cards and modules, with dedicated hero artwork; tablet and mobile layouts adapt responsively. The quiz uses a focused card layout with clear answer states. Only broad visual cues are adapted; the reference logo, wording and brand identity are not copied.
+- **Navy Diner:** white paper, a navy grid and checkerboard rails, bold navy typography, hard-edged print borders and original local hand-drawn line illustrations of diner food, networking equipment, shield/book artwork and an OS kernel/process diagram. Landscape illustrations are used for subject cards and modules, with dedicated hero artwork; tablet and mobile layouts adapt responsively. The quiz uses a focused card layout with clear answer states. Only broad visual cues are adapted; the reference logo, wording and brand identity are not copied.
 
 The single structural stylesheet is `styles/sky-study-poster.css`. It retains semantic controls, visible focus, text labels for answer states, responsive rules, and reduced-motion support.
 
@@ -71,9 +74,9 @@ Important invariants:
 | Failure mode | Prevention and recovery |
 |---|---|
 | Study content appears before a subject is chosen | Keep the gate as the only initial main section; hide hero/source/practice/topics/quiz and call `initializeBank()` only from subject selection. |
-| Two subject banks are mixed | Keep separate Markdown files, parser subject inference/explicit subject validation, and per-subject cache/pools. |
-| Markdown drifts from the UI parser | Keep field labels stable; run both generator `--check` commands; show a recoverable load error. |
-| Bank count is mistaken for independent facts | Show 300 anchors × 20 forms in README, bank header, UI notes, and research notes. |
+| Subject banks are mixed | Keep separate Markdown files, parser subject inference/explicit subject validation, and per-subject cache/pools. |
+| Markdown drifts from the UI parser | Keep field labels stable; run all three generator `--check` commands; show a recoverable load error. |
+| Bank count is mistaken for independent facts | Show each bank's anchor/form model in README, bank header, UI notes and research notes. |
 | Stale curriculum is treated as current | Keep dated source notes and `draft` status; verify the final publication before changing the map. |
 | A multiple-choice item has two plausible keys | Apply the reverse audit in `docs/CONTENT_AUDIT.md`; narrow the stem, use explicit pairs, improve distractors, or remove the item. |
 | Individual topic has fewer anchors than round size | Sample one per anchor first; fill with unique alternative forms only afterwards. |
@@ -85,10 +88,10 @@ Important invariants:
 
 - GDQP: exactly 6,000 valid Markdown items, 3,600 HP I and 2,400 HP II; all 17 topics represented; 300 anchors × 20 forms.
 - Network: exactly 3,000 valid Markdown items, 1,500 per network module; all 10 topics represented; 100 anchors × 30 forms; exactly 200 Dễ, 800 Trung bình and 2.000 Nâng cao.
-- Every question in either bank has four unique options, one letter key, an explanation, a source and a source status; network explanations meet the detailed-explanation check.
-- The initial subject gate hides all study content and makes no bank request; selecting either subject loads only its own bank.
+- OS: exactly 6,000 valid Markdown items, 3,000 per OS module; all 10 topics represented; 200 anchors × 30 forms; exactly 400 Dễ, 2.000 Trung bình and 3.600 Khó.
+- Every question in all three banks has four unique options, one letter key, an explanation, a source and a source status; network and OS explanations meet the detailed-explanation check.
+- The initial subject gate hides all study content and makes no bank request; selecting any subject loads only its own bank.
 - App setup, topic search/filter, answer/skip/result/retry flows work without a theme picker.
 - No horizontal overflow at 320, 360, 390, 768 or 1440px; the subject CTA fits within a 1440×900 first viewport and shorter laptop viewports such as 1280×720 and 1366×768, while contrast and keyboard focus remain clear in the unified theme.
-- `node --check app.js`, `node --test tests/app.test.js`, Python unittest discovery, and both generator `--check` commands pass.
+- `node --check app.js`, `node --test tests/app.test.js`, Python unittest discovery, and all three generator `--check` commands pass.
 - Remaining academic/legal/technical review is disclosed rather than hidden.
-han hidden.
