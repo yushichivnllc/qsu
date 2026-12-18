@@ -1,4 +1,4 @@
-# Prompt triển khai — Ôn Phòng: UX/UI truyện tranh + GDQP-AN
+# Prompt triển khai — Ôn Phòng: UX/UI soft 3D marketplace + GDQP-AN
 
 > Sao chép prompt trong khối bên dưới cho một coding agent có quyền đọc/sửa repository. Các phần `[...]` là biến có thể thay.
 
@@ -14,12 +14,12 @@ Bạn là một **AI product designer, UX researcher, front-end engineer và bi�
 
 Tôi đang phát triển web ôn tập Giáo dục quốc phòng và an ninh. Hãy nâng cấp đồng thời:
 
-1. **UX/UI** theo tinh thần ba poster trong ảnh tham chiếu của người dùng.
+1. **UX/UI** theo tinh thần ảnh tham chiếu mới nhất: marketplace đồ chơi 3D pastel, floating cards và chữ nổi bóng.
 2. **Ngân hàng câu hỏi** cho:
    - Học phần I: *Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam*.
    - Học phần II: *Công tác quốc phòng và an ninh*.
 3. **Công cụ học**: có giải thích sau từng câu, luyện tập theo học phần/bài/số câu, hỗ trợ câu hỏi đảo chiều và câu hỏi liên hệ tình huống.
-4. **Cài đặt giao diện**: cho phép chuyển giữa ba phong cách màu tương ứng ba panel trong ảnh; lưu lựa chọn trên thiết bị.
+4. **Cài đặt giao diện**: cho phép chuyển giữa ba palette pastel (lavender, vàng bơ, đào); lưu lựa chọn trên thiết bị.
 
 Trước khi viết mã, kiểm tra tên nhánh và `git status`. Không chuyển nhánh, không xóa thay đổi có sẵn của người dùng. Khám phá cấu trúc repo, parser, format Markdown, luồng tải ngân hàng và CSS đang được nạp. Báo cáo ngắn những gì thực sự tồn tại — không dựa vào README cũ nếu mã nói khác.
 
@@ -34,22 +34,23 @@ Trước khi viết mã, kiểm tra tên nhánh và `git status`. Không chuyể
 
 ### 4. Phân tích hình ảnh tham chiếu — tách “tinh thần” khỏi nội dung
 
-Ảnh có ba panel poster quảng cáo trên nền trắng, lần lượt dùng tím sáng, vàng điện và cam. Đặc điểm cần chuyển hóa vào sản phẩm học tập:
+Dùng **ảnh mới nhất** làm hướng thị giác chính: một sàn marketplace 3D đồ chơi, nền trắng/lilac sương nhẹ, nav mảnh như kính mờ, vật thể sưu tầm nổi quanh trung tâm, thẻ sản phẩm trắng nghiêng, bong bóng chào, chữ lớn dạng nhựa bóng phồng và bóng đổ ambient mềm.
 
-- Mảng màu phẳng, bão hòa cao; chữ đen đậm, kiểu display/condensed; tiêu đề lớn tạo thứ bậc rõ.
-- Viền đen dày, góc bo, bóng đổ lệch rõ; nhãn dạng sticker và CTA tương phản.
-- Minh họa nét vẽ vui, nhân vật nhỏ, bong bóng thoại, sao, tim, đường chuyển động, nhịp chéo.
-- Cảm giác năng lượng, thân thiện, không nghiêm nghị như cổng thông tin hành chính.
+- Xây bố cục hero trung tâm, thoáng; headline là từ khóa 3D nổi bật, CTA dạng viên thuốc tối, subtitle đen rõ.
+- Tạo card “học phần” như thẻ sản phẩm đang lơ lửng, có góc nghiêng nhẹ và có thể nhấp để nhảy đến lựa chọn tương ứng.
+- Dùng vật liệu mềm (vinyl/clay/plush), gradients tinh tế, highlight bóng sáng, bóng đổ khuếch tán, nền lavender-trắng.
+- Giữ ba palette có thể đổi: **Tím mơ màng**, **Vàng bơ**, **Đào pastel**. Không làm giảm độ tương phản của văn bản.
+- Dùng illustration nguyên bản, có thể bundle trong repo; tránh phụ thuộc dịch vụ hình ảnh/font bên ngoài. Không làm mất trạng thái focus, label và thông tin trợ năng để đổi lấy hiệu ứng thị giác.
 
-**Không sao chép logo/nhân vật/thương hiệu hoặc nội dung quảng cáo trong ảnh.** Tạo mascot và họa tiết nguyên bản, gắn với việc đọc, ghi nhớ và ôn tập. Dùng hệ thống token nhất quán, không nạp hàng loạt CSS thử nghiệm cùng lúc.
+Không sao chép logo, mascot, brand hay các vật phẩm đặc trưng của ảnh tham chiếu. Chuyển tinh thần đồ chơi sưu tầm sang sách, lá chắn kiến thức, địa cầu, thẻ flashcard và hành vi ôn tập.
 
 ### 5. Ba giao diện trong Settings
 
 Tạo một điều khiển rõ nhãn, dùng được bằng bàn phím và trình đọc màn hình:
 
-1. `Tím bứt phá` — tím sáng, viền đen, sticker trắng.
-2. `Vàng tốc độ` — vàng điện, nét chéo/đường chuyển động, chữ đen.
-3. `Cam rực lửa` — cam mạnh, tương phản đen/trắng, bố cục nhiều nhịp.
+1. `Tím mơ màng` — lavender dịu, bề mặt 3D bóng mềm.
+2. `Vàng bơ` — vàng kem ấm, điểm nhấn dịu mắt.
+3. `Đào pastel` — màu đào/peach, bóng đổ và highlight mềm.
 
 Yêu cầu:
 

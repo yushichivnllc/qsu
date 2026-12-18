@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#b946f5">
+  <meta name="theme-color" content="#a48cf5">
   <meta name="description" content="Ôn tập Giáo dục quốc phòng và an ninh với 6.000 câu trắc nghiệm có giải thích, theo Học phần 1 và 2.">
   <title>Ôn Phòng — Học chắc, nhớ lâu</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="styles/soft-3d.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
@@ -33,20 +34,42 @@
   <main id="main">
     <section class="hero-wrap" id="home" aria-labelledby="heroTitle">
       <div class="hero-poster">
-        <div class="hero-doodles" aria-hidden="true">
-          <span class="doodle-star star-one">✦</span>
-          <span class="doodle-star star-two">✳</span>
-          <span class="doodle-rays">〰</span>
-          <span class="doodle-bubble bubble-one">+1</span>
-          <span class="doodle-bubble bubble-two">A+</span>
+        <div class="hero-clouds" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="hero-sparkles" aria-hidden="true"><i class="sparkle sparkle-one">✦</i><i class="sparkle sparkle-two">✧</i><i class="sparkle sparkle-three">✳</i><i class="hero-greeting">Chào bạn!</i></div>
+        <div class="hero-scene-art" aria-hidden="true">
+          <img class="hero-toys" src="assets/hero-toys.png" alt="" fetchpriority="high" decoding="async">
         </div>
+
+        <button class="floating-study-card floating-card-left" type="button" data-jump-module="hp1" aria-label="Chọn Học phần 1: Đường lối quốc phòng và an ninh">
+          <span class="floating-card-meta"><span>HỌC PHẦN 01</span><span aria-hidden="true">↗</span></span>
+          <span class="floating-product-icon product-book" aria-hidden="true">
+            <svg viewBox="0 0 100 80"><path d="M12 18c14-7 27-5 38 3v47c-11-8-24-10-38-3zm76 0c-14-7-27-5-38 3v47c11-8 24-10 38-3z"/><path d="M21 29c8-3 16-2 23 2m-23 8c8-3 16-2 23 2m-23 8c8-3 16-2 23 2m34-20c-8-3-16-2-23 2m23 6c-8-3-16-2-23 2m23 8c-8-3-16-2-23 2"/></svg>
+          </span>
+          <span class="floating-card-title">Đường lối QP-AN</span>
+          <span class="floating-card-subtitle">11 bài học · 3.600 câu</span>
+          <span class="floating-card-spark" aria-hidden="true">✦</span>
+        </button>
+
+        <button class="floating-study-card floating-card-right" type="button" data-jump-module="hp2" aria-label="Chọn Học phần 2: Công tác quốc phòng và an ninh">
+          <span class="floating-card-meta"><span>HỌC PHẦN 02</span><span aria-hidden="true">↗</span></span>
+          <span class="floating-product-icon product-shield" aria-hidden="true">
+            <svg viewBox="0 0 100 90"><path d="M50 8 81 20v23c0 21-13 33-31 42C32 76 19 64 19 43V20z"/><path d="m36 45 9 9 20-21"/></svg>
+          </span>
+          <span class="floating-card-title">Công tác QP-AN</span>
+          <span class="floating-card-subtitle">7 bài học · 2.400 câu</span>
+          <span class="floating-card-spark" aria-hidden="true">✧</span>
+        </button>
+
+        <div class="floating-note note-left" aria-hidden="true"><span class="note-orb">✦</span><span><b>300</b><small>ý nền kiến thức</small></span></div>
+        <div class="floating-note note-right" aria-hidden="true"><span class="note-check">✓</span><span><b>20 cách hỏi</b><small>cho mỗi ý nền</small></span></div>
+
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot"></span> GÓC ÔN TẬP QUỐC PHÒNG · AN NINH</p>
-          <h1 id="heroTitle">VỮNG KIẾN THỨC.<br><span>CHẮC TƯƠNG LAI.</span></h1>
-          <p class="hero-lede">Hai học phần, 18 bài học — luyện theo nhịp của bạn với câu hỏi có giải thích rõ ràng.</p>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> KHÔNG GIAN ÔN TẬP QUỐC PHÒNG · AN NINH</p>
+          <h1 id="heroTitle"><span class="hero-wordmark">ÔN TẬP</span><span class="hero-title-line">Quốc phòng · An ninh</span></h1>
+          <p class="hero-lede">Khám phá 18 bài học, luyện từng ý nhỏ và hiểu vì sao đáp án đúng — theo nhịp của riêng bạn.</p>
           <div class="hero-actions">
-            <button class="button button-dark hero-start" id="heroStart" type="button">Chọn lượt ôn <span aria-hidden="true">→</span></button>
-            <div class="hero-proof"><span class="proof-stamp" aria-hidden="true">✦</span><span><b>Học từng ý nhỏ</b><small>Hiểu đúng rồi mới nhớ lâu</small></span></div>
+            <button class="button button-dark hero-start" id="heroStart" type="button">Khám phá bài học <span aria-hidden="true">↗</span></button>
+            <div class="hero-proof"><span class="proof-stamp" aria-hidden="true">✦</span><span><b>Học thật nhẹ</b><small>Ghi nhớ · liên hệ · đảo chiều</small></span></div>
           </div>
           <div class="hero-facts" aria-label="Tổng quan bộ câu hỏi">
             <span><b id="heroQuestionCount">6.000</b><small>câu có giải thích</small></span>
@@ -54,36 +77,8 @@
             <span><b>18</b><small>bài học</small></span>
           </div>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="art-note note-top">HỌC TỪ GỐC</div>
-          <svg class="study-illustration" viewBox="0 0 520 440" role="img" focusable="false">
-            <path class="swoosh" d="M29 333C101 298 158 326 217 303c63-25 105-92 184-94 41-1 72 15 94 35-25 1-41 12-54 30-34 46-75 83-144 90-92 9-177-13-268 13Z"/>
-            <path class="swoosh-line" d="M35 348c77-31 129 5 221-24 66-20 90-74 148-86"/>
-            <path class="spark-line" d="m58 109 22-24m-12 42 32-7m-11 20 23 8m313-78 10-22m12 39 26-9m-23 31 20 9"/>
-            <path class="star-outline" d="m144 65 5 13 14 1-11 8 4 13-12-8-11 8 4-13-11-8 14-1z"/>
-            <path class="star-outline" d="m430 147 4 9 10 1-8 6 3 10-9-6-8 6 3-10-8-6 10-1z"/>
-            <path class="bubble-outline" d="M353 45c0-17 15-30 37-30 20 0 34 11 34 27 0 16-14 27-34 27h-12l-16 12 4-17c-8-5-13-12-13-19Z"/>
-            <text class="bubble-text" x="370" y="49">A+</text>
-            <path class="bubble-outline" d="M91 176c0-12 10-21 25-21s25 9 25 21-10 21-25 21h-7l-13 9 3-12c-5-4-8-10-8-18Z"/>
-            <text class="bubble-text small-text" x="104" y="181">✓</text>
-            <!-- A friendly study mascot drawn in simple poster-style line art. -->
-            <path class="mascot-body" d="M198 222c-5-39 21-69 61-69 39 0 65 26 65 66 0 28-15 49-39 59l9 50-44 14-23-52c-30-4-48-28-29-68Z"/>
-            <path class="mascot-hair" d="M202 205c-7-34 11-67 46-75 32-8 66 12 73 45-18-9-32-13-47-12-16 20-39 32-72 42Z"/>
-            <path class="mascot-face" d="M222 215c0 31 16 51 39 52 22 1 42-18 43-48"/>
-            <path class="mascot-features" d="M242 218h2m33-2h2m-27 22c8 6 16 6 24 0"/>
-            <path class="mascot-arm" d="M208 241c-25 7-38 27-48 54l-23 24m190-76c22-8 42-2 58 13l33 27"/>
-            <path class="mascot-hand" d="m136 318-15 11 8 12 20-9m270-40 16 7-2 14-20-1"/>
-            <path class="book-cover" d="M118 340c42-15 83-13 122 8v49c-39-20-80-22-122-8zm122 8c39-21 80-23 122-8v49c-42-14-83-12-122 8z"/>
-            <path class="book-line" d="M133 354c30-9 62-7 91 7m-90 4c30-9 61-7 90 7m31-11c30-14 61-16 91-7m-90 25c30-14 61-16 91-7"/>
-            <path class="leg-line" d="m211 331-27 25m100-12 24 22"/>
-            <path class="small-star" d="m75 283 4 10 11 1-9 6 3 10-9-6-8 6 3-10-8-6 10-1z"/>
-            <path class="small-star" d="m438 247 3 8 9 1-7 5 2 8-7-5-7 5 3-8-7-5 8-1z"/>
-          </svg>
-          <div class="art-note note-bottom">MỖI CÂU · MỘT BƯỚC TIẾN</div>
-          <div class="hero-sticker"><b>6K</b><span>CÂU HỎI<br>ÔN TẬP</span></div>
-        </div>
       </div>
-      <div class="hero-caption"><span>KIẾN THỨC RÕ RÀNG</span><span class="caption-star" aria-hidden="true">✳</span><span>PHẢN HỒI NGAY</span><span class="caption-star" aria-hidden="true">✳</span><span>HỌC THEO CÁCH CỦA BẠN</span></div>
+      <div class="hero-caption"><span>HỌC TỪNG Ý NHỎ</span><span class="caption-star" aria-hidden="true">✦</span><span>PHẢN HỒI NGAY</span><span class="caption-star" aria-hidden="true">✦</span><span>TIẾN BỘ THEO CÁCH CỦA BẠN</span></div>
     </section>
 
     <section class="practice-section page-section" id="practice" aria-labelledby="practiceTitle">
@@ -189,11 +184,11 @@
 
   <dialog class="theme-dialog" id="themeDialog" aria-labelledby="themeTitle">
     <form method="dialog" class="theme-dialog-inner">
-      <div class="theme-dialog-heading"><div><p class="section-kicker"><span>✳</span> CHỌN MÀU SẮC</p><h2 id="themeTitle">Đổi phong cách ôn tập</h2><p>Một chạm để chuyển giữa ba bảng màu truyện tranh.</p></div><button class="dialog-close" id="closeThemes" type="submit" aria-label="Đóng cài đặt giao diện">×</button></div>
+      <div class="theme-dialog-heading"><div><p class="section-kicker"><span>✳</span> CHỌN MÀU SẮC</p><h2 id="themeTitle">Đổi không khí học tập</h2><p>Chọn một sắc thái mềm mại cho góc ôn tập của bạn.</p></div><button class="dialog-close" id="closeThemes" type="submit" aria-label="Đóng cài đặt giao diện">×</button></div>
       <div class="theme-choices" role="group" aria-label="Các giao diện">
-        <button class="theme-choice" type="button" data-theme-choice="purple" aria-pressed="true"><span class="theme-swatch swatch-purple"><i>✦</i></span><span><b>Tím bứt phá</b><small>Nổi bật · vui mắt</small></span><span class="theme-check" aria-hidden="true">✓</span></button>
-        <button class="theme-choice" type="button" data-theme-choice="yellow" aria-pressed="false"><span class="theme-swatch swatch-yellow"><i>↗</i></span><span><b>Vàng tốc độ</b><small>Sáng · giàu năng lượng</small></span><span class="theme-check" aria-hidden="true">✓</span></button>
-        <button class="theme-choice" type="button" data-theme-choice="orange" aria-pressed="false"><span class="theme-swatch swatch-orange"><i>✳</i></span><span><b>Cam rực lửa</b><small>Mạnh · tương phản cao</small></span><span class="theme-check" aria-hidden="true">✓</span></button>
+        <button class="theme-choice" type="button" data-theme-choice="purple" aria-pressed="true"><span class="theme-swatch swatch-purple"><i>✦</i></span><span><b>Tím mơ màng</b><small>Lavender · dịu mắt</small></span><span class="theme-check" aria-hidden="true">✓</span></button>
+        <button class="theme-choice" type="button" data-theme-choice="yellow" aria-pressed="false"><span class="theme-swatch swatch-yellow"><i>↗</i></span><span><b>Vàng bơ</b><small>Ấm áp · tươi sáng</small></span><span class="theme-check" aria-hidden="true">✓</span></button>
+        <button class="theme-choice" type="button" data-theme-choice="orange" aria-pressed="false"><span class="theme-swatch swatch-orange"><i>✳</i></span><span><b>Đào pastel</b><small>Ngọt dịu · thư giãn</small></span><span class="theme-check" aria-hidden="true">✓</span></button>
       </div>
       <p class="theme-footnote">Giao diện được lưu trên thiết bị này.</p>
     </form>

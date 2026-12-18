@@ -452,7 +452,7 @@ function showToast(message) {
 function applyTheme(themeId) {
   const theme = THEME_IDS.includes(themeId) ? themeId : 'purple';
   document.documentElement.dataset.theme = theme;
-  const themeColors = { purple: '#b946f5', yellow: '#fff43b', orange: '#ff5a08' };
+  const themeColors = { purple: '#a48cf5', yellow: '#ffdf91', orange: '#ffad91' };
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
   if (themeColorMeta) themeColorMeta.setAttribute('content', themeColors[theme]);
   document.querySelectorAll('.theme-choice').forEach((button) => {
@@ -472,6 +472,15 @@ function bindControls() {
       activeTopic = null;
       renderTopicVisibility();
       updateSelection();
+    });
+  });
+  document.querySelectorAll('[data-jump-module]').forEach((button) => {
+    button.addEventListener('click', () => {
+      activeModule = button.dataset.jumpModule;
+      activeTopic = null;
+      renderTopicVisibility();
+      updateSelection();
+      $('practice').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
   document.querySelectorAll('.mode-option').forEach((button) => {

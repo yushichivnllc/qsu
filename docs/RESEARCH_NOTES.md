@@ -2,11 +2,11 @@
 
 **Research snapshot:** 18 December 2026 (UTC). This file records what the repository and source references support; it is not a legal opinion or a substitute for a university syllabus.
 
-## 1. What the supplied image communicates
+## 1. What the latest supplied image communicates
 
-The reference is a sequence of three promotional comic posters on a white page. Each panel uses a bright, nearly flat color field (purple, electric yellow, or orange), a bold black outline, rounded corners, and a thick offset dark shadow. Large condensed uppercase type creates the headline; smaller illustrated characters, speech bubbles, hearts, stars, speed lines, and slanted labels add an upbeat, hand-drawn feel. The three colors are independent, high-contrast directions rather than a single gradient palette.
+The latest reference is a premium 3D toy-marketplace landing page: cool white/lilac atmosphere, subtle fogged gradients, floating collectible objects, a playful greeting bubble, miniature white product cards at slight angles, and a huge glossy inflated purple wordmark with soft depth. The overall composition is airy and centered; the objects feel like rounded vinyl/clay toys with studio lighting and soft shadows, rather than flat icon stickers.
 
-The site translates those visual signals into a learning interface instead of copying the advertising artwork: thick outlined cards, confident display lettering, comic marks, a small original inline study mascot, expressive accent surfaces, compact topic cards, and three persistent theme choices. The quiz itself stays quieter than the poster: white answer cards, readable body copy, clear correct/incorrect colors, and visible keyboard focus.
+The site translates those signals into a learning interface without copying the reference brand or its NFT subject matter: a centered 3D-style “ÔN TẬP” wordmark, a locally bundled original study-object illustration, two clickable floating module cards, a light translucent nav, and soft pastel card surfaces. The earlier three palette setting remains but now uses lavender, butter-yellow, and peach. The quiz remains calm and readable, with explicit correct/incorrect wording, visible keyboard focus, and semantic controls.
 
 ## 2. Repository findings before this update
 

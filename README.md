@@ -45,7 +45,9 @@ This is a study aid, not legal advice or an official examination key. Where a qu
 
 ## Design and accessibility
 
-- Change between **Tím bứt phá**, **Vàng tốc độ**, and **Cam rực lửa** with the header's *Giao diện* setting; the choice is saved locally.
+- The current visual direction follows a soft 3D toy-marketplace reference: a calm lilac-white canvas, floating study cards, glossy rounded forms, gentle shadows, and an original generated study-object illustration.
+- Change between **Tím mơ màng**, **Vàng bơ**, and **Đào pastel** with the header's *Giao diện* setting; the choice is saved locally.
+- The two floating home-screen cards also jump directly to Học phần I or II in the practice setup.
 - Select a module, lesson, session length, or search the topic map.
 - Answer feedback and explanations are announced accessibly; focus is moved into the quiz, and the layout supports keyboard use, reduced motion, and narrow screens.
 - The app is static vanilla HTML/CSS/JavaScript, has no external font/image dependencies, and stores optional session totals in local storage.

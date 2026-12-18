@@ -29,18 +29,19 @@ The base curriculum map is the higher-education program under **Thông tư 05/20
 
 ## User journey
 
-1. See an upbeat but legible poster-style hero and an honest overview of the bank.
+1. See a calm, pastel 3D marketplace-style hero, floating module cards, and an honest overview of the bank.
 2. Pick both modules, HP I, or HP II; optionally pick one lesson or search the lesson map.
 3. Choose 30, 50, 60, or 100 questions. Topic pools draw variants if the requested session exceeds the number of unique anchors.
 4. Answer each question once, see a visual state plus text explanation, or skip.
 5. Review the result, replay the current selection, or return to setup.
-6. Open Settings at any time to switch among Tím bứt phá, Vàng tốc độ, and Cam rực lửa. Theme choice persists locally.
+6. Open Settings at any time to switch among Tím mơ màng, Vàng bơ, and Đào pastel. Theme choice persists locally.
 
-## Visual direction from the supplied image
+## Visual direction from the latest supplied image
 
-Three bright panels (purple, yellow, orange) on white use heavy black outlines, rounded corners, offset shadows, oversized condensed lettering, sticker-like labels, and small hand-drawn comic motifs. The site translates the treatment into an original inline study illustration, star/speech-bubble marks, outlined cards, and three theme palettes. It does not reuse the source brand or mascot.
+The current reference is a dreamy 3D toy marketplace: a cool white/lilac background, a small quiet floating nav, glossy inflated purple display lettering, toy-like study objects, miniature product cards tilted in space, gentle ambient shadows, soft gradients, and a playful greeting. The site translates that atmosphere into a large centered “ÔN TẬP” wordmark, an original locally bundled 3D study-object illustration, two clickable floating module cards, and subtle pastel clouds/sparkles. It does not copy the reference's marketplace brand or objects.
 
-The quiz interface intentionally reduces decoration: white answer cards, readable body copy, explicit selected/correct/incorrect text, and visible focus states. No third-party fonts or image requests are needed.
+Three theme settings remain available, now tuned to soft 3D palettes (lavender, butter yellow, peach) rather than the earlier hard comic-poster colors. Module/topic/result/quiz cards use soft depth and rounded surfaces; the answer quiz still prioritizes clarity with explicit correct/incorrect text, readable contrast, and visible focus states. The app stays free of external font requests; the hero illustration is stored at `assets/hero-toys.png`.
+
 
 ## State model
 
