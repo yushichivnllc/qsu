@@ -14,10 +14,26 @@ const MODULES = {
     tag: 'HỌC PHẦN II',
     lessons: 7,
     hours: 33
+  },
+  net1: {
+    id: 'net1',
+    short: 'Học phần 1',
+    name: 'Nền tảng và hạ tầng mạng máy tính',
+    tag: 'MẠNG · HỌC PHẦN 1',
+    lessons: 5,
+    hours: null
+  },
+  net2: {
+    id: 'net2',
+    short: 'Học phần 2',
+    name: 'Dịch vụ, ứng dụng và an toàn mạng',
+    tag: 'MẠNG · HỌC PHẦN 2',
+    lessons: 5,
+    hours: null
   }
 };
 
-const TOPICS = [
+const GDQP_TOPICS = [
   { id: 'hp1-01', module: 'hp1', lesson: 1, hours: 2, title: 'Đối tượng, nhiệm vụ, phương pháp nghiên cứu môn học', short: 'Đối tượng & phương pháp' },
   { id: 'hp1-02', module: 'hp1', lesson: 2, hours: 5, title: 'Quan điểm cơ bản của chủ nghĩa Mác – Lênin, tư tưởng Hồ Chí Minh về chiến tranh, quân đội và bảo vệ Tổ quốc', short: 'Mác – Lênin & Hồ Chí Minh' },
   { id: 'hp1-03', module: 'hp1', lesson: 3, hours: 6, title: 'Xây dựng nền quốc phòng toàn dân, nền an ninh nhân dân, thế trận quốc phòng toàn dân gắn với thế trận an ninh nhân dân bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa', short: 'QP toàn dân & AN nhân dân' },
@@ -37,14 +53,69 @@ const TOPICS = [
   { id: 'hp2-07', module: 'hp2', lesson: 7, hours: 4, title: 'An ninh phi truyền thống và các mối đe dọa an ninh phi truyền thống ở Việt Nam', short: 'An ninh phi truyền thống' }
 ];
 
+const NETWORK_TOPICS = [
+  { id: 'net-01', module: 'net1', lesson: 1, hours: null, title: 'Mô hình và nền tảng mạng', short: 'Mô hình & nền tảng' },
+  { id: 'net-02', module: 'net1', lesson: 2, hours: null, title: 'Tầng vật lý và đường truyền', short: 'Vật lý & đường truyền' },
+  { id: 'net-03', module: 'net1', lesson: 3, hours: null, title: 'Tầng liên kết và Ethernet', short: 'Liên kết & Ethernet' },
+  { id: 'net-04', module: 'net1', lesson: 4, hours: null, title: 'Địa chỉ IP và subnet', short: 'Địa chỉ IP & subnet' },
+  { id: 'net-05', module: 'net1', lesson: 5, hours: null, title: 'Định tuyến và IP', short: 'Định tuyến & IP' },
+  { id: 'net-06', module: 'net2', lesson: 1, hours: null, title: 'Tầng vận chuyển', short: 'Tầng vận chuyển' },
+  { id: 'net-07', module: 'net2', lesson: 2, hours: null, title: 'DNS và tên miền', short: 'DNS & tên miền' },
+  { id: 'net-08', module: 'net2', lesson: 3, hours: null, title: 'HTTP và ứng dụng web', short: 'HTTP & ứng dụng web' },
+  { id: 'net-09', module: 'net2', lesson: 4, hours: null, title: 'Bảo mật mạng', short: 'Bảo mật mạng' },
+  { id: 'net-10', module: 'net2', lesson: 5, hours: null, title: 'Hiệu năng và khắc phục sự cố', short: 'Hiệu năng & sự cố' }
+];
+
+// TOPICS remains the original GDQP map for backwards compatibility with the
+// existing question-bank tools. ALL_TOPICS is used by the two-subject UI.
+const TOPICS = GDQP_TOPICS;
+const ALL_TOPICS = [...GDQP_TOPICS, ...NETWORK_TOPICS];
+const SUBJECTS = {
+  gdqp: {
+    id: 'gdqp',
+    name: 'Giáo dục quốc phòng và an ninh',
+    short: 'GDQP-AN',
+    tag: 'GDQP-AN',
+    bank: 'src/ques.md',
+    modules: ['hp1', 'hp2'],
+    topics: GDQP_TOPICS,
+    questionCount: 6000,
+    anchorCount: 300,
+    formsPerAnchor: 20,
+    typeCount: 1200,
+    moduleCounts: { hp1: 3600, hp2: 2400 },
+    sourceTitle: 'Lưu ý nguồn:',
+    sourceBody: 'nội dung theo dự thảo chương trình GDQP-AN của Bộ GDĐT (11/2026), chưa phải văn bản đang có hiệu lực. Hãy đối chiếu thông tư ban hành và đề cương của trường trước kỳ thi.'
+  },
+  network: {
+    id: 'network',
+    name: 'Mạng máy tính tổng',
+    short: 'Mạng máy tính',
+    tag: 'MẠNG MÁY TÍNH',
+    bank: 'src/network-ques.md',
+    modules: ['net1', 'net2'],
+    topics: NETWORK_TOPICS,
+    questionCount: 3000,
+    anchorCount: 100,
+    formsPerAnchor: 30,
+    typeCount: 600,
+    moduleCounts: { net1: 1500, net2: 1500 },
+    sourceTitle: 'Lưu ý nội dung:',
+    sourceBody: 'ngân hàng gồm 100 ý nền × 30 biến thể, dùng để luyện tập. Hãy đối chiếu giáo trình và tài liệu chuyên môn trước khi dùng làm đáp án chính thức.'
+  }
+};
+
 const THEME_ID = 'poster';
-const STATUS_SHORT = { draft: 'Dự thảo', law: 'Nguồn luật đã đối chiếu', review: 'Cần đề cương xác nhận', practice: 'Hướng dẫn thực hành' };
+const STATUS_SHORT = { draft: 'Dự thảo', law: 'Nguồn luật đã đối chiếu', review: 'Cần đề cương xác nhận', practice: 'Hướng dẫn thực hành', study: 'Nội dung ôn tập' };
 const TYPE_ROTATION = ['Ghi nhớ', 'Nhận diện', 'Đảo chiều', 'Liên hệ', 'Ghép nối'];
+const DIFFICULTIES = ['Dễ', 'Trung bình', 'Nâng cao'];
 const EXPECTED_QUESTION_COUNT = 6000;
 const EXPECTED_ANCHOR_COUNT = 300;
 
 let bank = [];
-let bankState = 'loading';
+let bankState = 'idle';
+let bankCache = new Map();
+let activeSubject = null;
 let activeModule = 'all';
 let activeTopic = null;
 let selectedMode = 50;
@@ -55,34 +126,49 @@ let skipped = 0;
 let locked = false;
 let sessionModule = 'all';
 let sessionTopic = null;
+let sessionSubject = null;
 let toastTimer = 0;
 let pendingLaunch = false;
 let loadingBank = false;
+let loadSubject = null;
+let loadSequence = 0;
 
 const $ = (id) => document.getElementById(id);
-const topicFor = (id) => TOPICS.find((topic) => topic.id === id) || TOPICS[0];
+const topicFor = (id) => ALL_TOPICS.find((topic) => topic.id === id) || topicsForSubject()[0] || GDQP_TOPICS[0];
 const moduleFor = (id) => MODULES[id] || MODULES.hp1;
 const formatNumber = (number) => Number(number || 0).toLocaleString('vi-VN');
 
-function parseQuestionBank(markdown) {
+function topicsForSubject(subjectId = activeSubject) {
+  return subjectId && SUBJECTS[subjectId] ? SUBJECTS[subjectId].topics : [];
+}
+
+function inferSubject(parsed) {
+  if (!parsed.length) return 'gdqp';
+  const first = parsed[0];
+  return first.module && first.module.startsWith('net') || first.topic && first.topic.startsWith('net-') ? 'network' : 'gdqp';
+}
+
+function parseQuestionBank(markdown, subjectId = null) {
   const headings = [...markdown.matchAll(/^### (Q\d{6})\s*$/gm)].map((match) => match[1]);
   const blocks = markdown.split(/^### Q\d{6}\s*$/m).slice(1);
   if (headings.length !== blocks.length) throw new Error('Ngân hàng có tiêu đề câu hỏi không hợp lệ.');
   return blocks.map((block, index) => {
-    const moduleMatch = block.match(/^\*\*Học phần:\*\*\s*(hp[12])\s*$/m);
-    const topicMatch = block.match(/^\*\*Chủ đề:\*\*\s*(hp[12]-\d{2})\s*$/m);
+    const moduleMatch = block.match(/^\*\*Học phần:\*\*\s*([a-z0-9]+)\s*$/m);
+    const topicMatch = block.match(/^\*\*Chủ đề:\*\*\s*([a-z0-9-]+)\s*$/m);
     const lessonMatch = block.match(/^\*\*Bài:\*\*\s*(\d+)\s*$/m);
     const sourceMatch = block.match(/^\*\*Nguồn kiến thức:\*\*\s*([^\r\n]+)$/m);
     const typeMatch = block.match(/^\*\*Dạng câu hỏi:\*\*\s*([^\r\n]+)$/m);
+    const difficultyMatch = block.match(/^\*\*Độ khó:\*\*\s*([^\r\n]+)$/m);
     const statusMatch = block.match(/^\*\*Trạng thái nguồn:\*\*\s*([^\r\n]+)$/m);
     const questionMatch = block.match(/^\*\*Câu hỏi:\*\*\s*(.+)$/m);
     const choices = [...block.matchAll(/^- ([ABCD])\)\s*(.+)$/gm)];
     const answerMatch = block.match(/^\*\*Đáp án:\*\*\s*([ABCD])\s*$/m);
     const explanationMatch = block.match(/^\*\*Giải thích:\*\*\s*(.+)$/m);
     const referenceMatch = block.match(/^\*\*Nguồn tham khảo:\*\*\s*(.+)$/m);
+    const isNetwork = subjectId === 'network' || moduleMatch && moduleMatch[1].startsWith('net');
 
-    if (!moduleMatch || !topicMatch || !lessonMatch || !sourceMatch || !typeMatch || !statusMatch || !questionMatch || choices.length !== 4 || !answerMatch || !explanationMatch || !referenceMatch) {
-      throw new Error(`Câu hỏi ${index + 1} thiếu trường bắt buộc, trạng thái nguồn hoặc không có đủ bốn lựa chọn.`);
+    if (!moduleMatch || !topicMatch || !lessonMatch || !sourceMatch || !typeMatch || !statusMatch || !questionMatch || choices.length !== 4 || !answerMatch || !explanationMatch || !referenceMatch || isNetwork && !difficultyMatch) {
+      throw new Error(`Câu hỏi ${index + 1} thiếu trường bắt buộc, trạng thái nguồn, độ khó hoặc không có đủ bốn lựa chọn.`);
     }
     if (choices.map((choice) => choice[1]).join('') !== 'ABCD') {
       throw new Error(`Câu hỏi ${index + 1} cần đúng bốn lựa chọn theo thứ tự A, B, C, D.`);
@@ -91,6 +177,7 @@ function parseQuestionBank(markdown) {
     if (new Set(optionTexts.map((text) => text.toLocaleLowerCase('vi'))).size !== 4) throw new Error(`Câu hỏi ${index + 1} có phương án trùng nhau.`);
     if (!STATUS_SHORT[statusMatch[1].trim()]) throw new Error(`Câu hỏi ${index + 1} có trạng thái nguồn không hợp lệ.`);
     if (!TYPE_ROTATION.includes(typeMatch[1].trim())) throw new Error(`Câu hỏi ${index + 1} có dạng không hợp lệ.`);
+    if (difficultyMatch && !DIFFICULTIES.includes(difficultyMatch[1].trim())) throw new Error(`Câu hỏi ${index + 1} có độ khó không hợp lệ.`);
 
     return {
       id: `q-${headings[index].slice(1).toLowerCase()}`,
@@ -99,6 +186,7 @@ function parseQuestionBank(markdown) {
       lesson: Number(lessonMatch[1]),
       sourceId: sourceMatch[1].trim(),
       type: typeMatch[1].trim(),
+      difficulty: difficultyMatch ? difficultyMatch[1].trim() : null,
       status: statusMatch[1].trim(),
       question: questionMatch[1].trim(),
       answers: optionTexts,
@@ -109,36 +197,56 @@ function parseQuestionBank(markdown) {
   });
 }
 
-function validateBank(parsed) {
-  if (parsed.length !== EXPECTED_QUESTION_COUNT) {
-    throw new Error(`Ngân hàng cần ${formatNumber(EXPECTED_QUESTION_COUNT)} câu; hiện tải được ${formatNumber(parsed.length)} câu.`);
+function validateBank(parsed, subjectId = null) {
+  const resolvedSubject = subjectId || inferSubject(parsed);
+  const subject = SUBJECTS[resolvedSubject];
+  if (!subject) throw new Error(`Môn học không hợp lệ: ${resolvedSubject}.`);
+  if (parsed.length !== subject.questionCount) {
+    throw new Error(`Ngân hàng ${subject.short} cần ${formatNumber(subject.questionCount)} câu; hiện tải được ${formatNumber(parsed.length)} câu.`);
   }
   const sourceGroups = new Map();
   const ids = new Set();
   const topicCounts = new Map();
   const moduleCounts = new Map();
   const typeCounts = new Map();
+  const difficultyCounts = new Map();
+  const expectedTopics = new Map(subject.topics.map((topic) => [topic.id, topic]));
   parsed.forEach((question, index) => {
     const expectedId = `q-${String(index + 1).padStart(6, '0')}`;
     if (question.id !== expectedId || ids.has(question.id)) throw new Error(`Mã câu hỏi thiếu, trùng hoặc không liên tục tại ${expectedId}.`);
     ids.add(question.id);
-    if (!TOPICS.some((topic) => topic.id === question.topic && topic.module === question.module && topic.lesson === question.lesson)) {
-      throw new Error(`Câu ${question.id} có chủ đề/bài học không hợp lệ.`);
+    const expectedTopic = expectedTopics.get(question.topic);
+    if (!expectedTopic || expectedTopic.module !== question.module || expectedTopic.lesson !== question.lesson || !subject.modules.includes(question.module)) {
+      throw new Error(`Câu ${question.id} có chủ đề/bài học không hợp lệ cho môn ${subject.short}.`);
     }
     if (question.correct < 0 || question.correct > 3) throw new Error(`Câu ${question.id} có đáp án không hợp lệ.`);
+    if (resolvedSubject === 'network' && !DIFFICULTIES.includes(question.difficulty)) throw new Error(`Câu ${question.id} thiếu hoặc có độ khó không hợp lệ.`);
+    if (resolvedSubject === 'network' && question.why.length < 160) throw new Error(`Câu ${question.id} cần giải thích chi tiết hơn.`);
     if (!sourceGroups.has(question.sourceId)) sourceGroups.set(question.sourceId, []);
     sourceGroups.get(question.sourceId).push(question);
     topicCounts.set(question.topic, (topicCounts.get(question.topic) || 0) + 1);
     moduleCounts.set(question.module, (moduleCounts.get(question.module) || 0) + 1);
     typeCounts.set(question.type, (typeCounts.get(question.type) || 0) + 1);
+    if (question.difficulty) difficultyCounts.set(question.difficulty, (difficultyCounts.get(question.difficulty) || 0) + 1);
   });
-  if (sourceGroups.size !== EXPECTED_ANCHOR_COUNT) throw new Error(`Cần ${EXPECTED_ANCHOR_COUNT} nhóm ý kiến thức; hiện có ${sourceGroups.size}.`);
+  if (sourceGroups.size !== subject.anchorCount) throw new Error(`Cần ${subject.anchorCount} nhóm ý kiến thức; hiện có ${sourceGroups.size}.`);
   for (const [sourceId, questions] of sourceGroups) {
-    if (questions.length !== 20) throw new Error(`Nhóm ${sourceId} cần 20 cách hỏi; hiện có ${questions.length}.`);
+    if (questions.length !== subject.formsPerAnchor) throw new Error(`Nhóm ${sourceId} cần ${subject.formsPerAnchor} cách hỏi; hiện có ${questions.length}.`);
   }
-  if (topicCounts.size !== TOPICS.length) throw new Error(`Cần đủ ${TOPICS.length} chủ đề; hiện có ${topicCounts.size}.`);
-  if (moduleCounts.get('hp1') !== 3600 || moduleCounts.get('hp2') !== 2400) throw new Error('Phân bổ câu theo học phần không đúng 3.600/2.400.');
-  for (const type of TYPE_ROTATION) if (typeCounts.get(type) !== 1200) throw new Error(`Dạng ${type} cần 1.200 câu.`);
+  if (topicCounts.size !== subject.topics.length) throw new Error(`Cần đủ ${subject.topics.length} chủ đề; hiện có ${topicCounts.size}.`);
+  for (const [module, count] of Object.entries(subject.moduleCounts)) {
+    if (moduleCounts.get(module) !== count) throw new Error(`Phân bổ câu theo học phần không đúng: ${module} cần ${formatNumber(count)}.`);
+  }
+  if (moduleCounts.size !== Object.keys(subject.moduleCounts).length) throw new Error('Ngân hàng có học phần ngoài môn đã chọn.');
+  for (const type of TYPE_ROTATION) if (typeCounts.get(type) !== subject.typeCount) throw new Error(`Dạng ${type} cần ${formatNumber(subject.typeCount)} câu.`);
+  if (resolvedSubject === 'network') {
+    const expectedDifficulty = { 'Dễ': 200, 'Trung bình': 800, 'Nâng cao': 2000 };
+    for (const [difficulty, count] of Object.entries(expectedDifficulty)) {
+      if (difficultyCounts.get(difficulty) !== count) throw new Error(`Độ khó ${difficulty} cần ${formatNumber(count)} câu.`);
+    }
+    if (difficultyCounts.size !== DIFFICULTIES.length) throw new Error('Ngân hàng mạng có độ khó ngoài ba mức.');
+    for (const topic of subject.topics) if (topicCounts.get(topic.id) !== 300) throw new Error(`Chủ đề ${topic.id} cần 300 câu.`);
+  }
   return sourceGroups.size;
 }
 
@@ -150,13 +258,19 @@ function setBankStatus(state, message) {
 }
 
 function updateCounts() {
+  const subject = activeSubject ? SUBJECTS[activeSubject] : null;
   const hp1 = bank.filter((question) => question.module === 'hp1').length;
   const hp2 = bank.filter((question) => question.module === 'hp2').length;
-  $('questionCountIntro').textContent = formatNumber(bank.length || EXPECTED_QUESTION_COUNT);
-  $('countAll').textContent = `${formatNumber(bank.length)} câu`;
-  $('countHp1').textContent = `${formatNumber(hp1)} câu`;
-  $('countHp2').textContent = `${formatNumber(hp2)} câu`;
-  $('topicResultCount').textContent = `${TOPICS.filter((topic) => activeModule === 'all' || topic.module === activeModule).length} chủ đề`;
+  const net1 = bank.filter((question) => question.module === 'net1').length;
+  const net2 = bank.filter((question) => question.module === 'net2').length;
+  $('questionCountIntro').textContent = subject ? formatNumber(bank.length || subject.questionCount) : '2';
+  $('heroProofText').textContent = subject ? ` biến thể · ${subject.topics.length} chủ đề` : ' môn học · chọn môn để bắt đầu';
+  $('countAll').textContent = `${formatNumber(bank.length || (subject ? subject.questionCount : 0))} câu`;
+  $('countHp1').textContent = `${formatNumber(hp1 || (subject === 'gdqp' ? 3600 : 0))} câu`;
+  $('countHp2').textContent = `${formatNumber(hp2 || (subject === 'gdqp' ? 2400 : 0))} câu`;
+  $('countNet1').textContent = `${formatNumber(net1 || (subject === 'network' ? 1500 : 0))} câu`;
+  $('countNet2').textContent = `${formatNumber(net2 || (subject === 'network' ? 1500 : 0))} câu`;
+  renderTopicVisibility();
 }
 
 function setButtonLabel(button, text) {
@@ -168,6 +282,8 @@ function updateSelection() {
     const active = button.dataset.module === activeModule;
     button.classList.toggle('is-active', active);
     button.setAttribute('aria-pressed', String(active));
+    const action = button.querySelector('.module-go');
+    if (action) action.textContent = active && activeSubject ? 'Đã chọn' : 'Chọn';
   });
   document.querySelectorAll('.mode-option').forEach((button) => {
     const active = Number(button.dataset.count) === selectedMode;
@@ -180,19 +296,74 @@ function updateSelection() {
     button.setAttribute('aria-pressed', String(active));
   });
   $('clearTopic').hidden = !activeTopic;
-  const moduleName = activeTopic ? topicFor(activeTopic).short : (activeModule === 'all' ? 'cả hai học phần' : moduleFor(activeModule).short);
+  const subject = activeSubject ? SUBJECTS[activeSubject] : null;
+  const moduleName = !subject ? 'chưa chọn môn' : activeTopic ? topicFor(activeTopic).short : activeModule === 'all' ? `cả ${subject.modules.length} học phần` : moduleFor(activeModule).short;
   $('selectionSummary').textContent = `Đang chọn: ${moduleName} · ${selectedMode} câu`;
-  if (bankState === 'ready' && bank.length) {
+  const start = $('startExam');
+  if (subject && bankState === 'ready' && bank.length) {
     const available = getPool().length;
-    $('startExam').disabled = available === 0;
-    setButtonLabel($('startExam'), available < selectedMode ? `Bắt đầu ${available} câu →` : `Bắt đầu ${selectedMode} câu →`);
+    start.disabled = available === 0;
+    start.removeAttribute('aria-busy');
+    setButtonLabel(start, available < selectedMode ? `Bắt đầu ${available} câu →` : `Bắt đầu ${selectedMode} câu →`);
+  } else {
+    const canRetry = subject && bankState === 'error';
+    start.disabled = !canRetry;
+    if (bankState === 'loading') start.setAttribute('aria-busy', 'true');
+    else start.removeAttribute('aria-busy');
+    if (!subject) setButtonLabel(start, 'Chọn môn để bắt đầu');
+    else if (bankState === 'error') setButtonLabel(start, 'Thử tải lại ngân hàng');
+    else setButtonLabel(start, 'Đang tải câu hỏi…');
   }
+}
+
+function renderModuleCards() {
+  const subject = activeSubject ? SUBJECTS[activeSubject] : null;
+  document.querySelectorAll('.module-card').forEach((card) => {
+    const module = card.dataset.module;
+    card.hidden = !subject || module !== 'all' && !subject.modules.includes(module);
+  });
+  if (!subject) return;
+  const allCard = document.querySelector('.module-card-all');
+  const isGdqp = subject.id === 'gdqp';
+  allCard.querySelector('.module-number').textContent = isGdqp ? 'I+II' : 'N';
+  allCard.querySelector('.module-tag').textContent = isGdqp ? 'DỰ THẢO 2026' : '3.000 CÂU';
+  allCard.querySelector('.module-kicker').textContent = isGdqp ? 'HỌC PHẦN I + II' : 'MẠNG MÁY TÍNH TỔNG';
+  allCard.querySelector('.module-copy strong').textContent = isGdqp ? 'Cả hai học phần' : 'Ôn toàn bộ môn';
+  allCard.querySelector('.module-copy small:not(.module-kicker)').textContent = isGdqp ? 'Ôn tổng hợp · 300 ý nền' : 'Ôn tổng hợp · 100 ý nền';
+  allCard.querySelector('.module-art img').src = isGdqp ? 'assets/poster-gdqp.svg?v=blue-box-4' : 'assets/poster-network.svg?v=blue-box-4';
+  const brand = allCard.querySelector('.module-brand');
+  brand.textContent = 'ÔN PHÒNG';
+  const brandSmall = document.createElement('small');
+  brandSmall.textContent = subject.short.toUpperCase();
+  brand.append(brandSmall);
+}
+
+function updateSubjectLabels() {
+  const subject = activeSubject ? SUBJECTS[activeSubject] : null;
+  if (!subject) return;
+  const isGdqp = subject.id === 'gdqp';
+  $('heroKickerSubject').textContent = isGdqp ? 'GDQP-AN · 2026' : 'MẠNG MÁY TÍNH · 2026';
+  $('heroSubjectDescription').textContent = isGdqp ? 'Hai học phần · một nhịp học rõ ràng.' : 'Từ nền tảng đến thực hành · mỗi câu một bước tiến.';
+  $('heroCtaText').textContent = isGdqp ? 'Tiếp tục ôn GDQP-AN' : 'Bắt đầu ôn Mạng máy tính';
+  $('heroImage').src = isGdqp ? 'assets/poster-hero.svg?v=blue-box-4' : 'assets/poster-network.svg?v=blue-box-4';
+  $('practiceKickerText').textContent = `CHỌN HỌC PHẦN · ${subject.short.toUpperCase()}`;
+  $('sourceNoticeTitle').textContent = subject.sourceTitle;
+  $('sourceNoticeBody').textContent = subject.sourceBody;
+  $('draftFootnote').hidden = !isGdqp;
+  $('curriculumNote').hidden = !isGdqp;
+  $('topicSummaryTitle').textContent = `Danh sách ${subject.topics.length} chủ đề`;
+  $('topicSummarySubtitle').textContent = isGdqp ? 'Tìm hoặc chọn nội dung bạn cần' : '10 chủ đề · 3.000 biến thể có giải thích';
 }
 
 function createTopicCards() {
   const grid = $('topicGrid');
   grid.replaceChildren();
-  TOPICS.forEach((topic) => {
+  const subject = activeSubject ? SUBJECTS[activeSubject] : null;
+  if (!subject) {
+    renderTopicVisibility();
+    return;
+  }
+  subject.topics.forEach((topic) => {
     const card = document.createElement('button');
     card.type = 'button';
     card.className = 'topic-card';
@@ -203,7 +374,7 @@ function createTopicCards() {
     top.className = 'topic-card-top';
     const lesson = document.createElement('span');
     lesson.className = 'topic-lesson';
-    lesson.textContent = `${moduleFor(topic.module).short.toUpperCase()} · CHỦ ĐỀ ${String(topic.lesson).padStart(2, '0')} · ${topic.hours} GIỜ (DỰ THẢO)`;
+    lesson.textContent = topic.hours ? `${moduleFor(topic.module).short.toUpperCase()} · CHỦ ĐỀ ${String(topic.lesson).padStart(2, '0')} · ${topic.hours} GIỜ (DỰ THẢO)` : `${moduleFor(topic.module).short.toUpperCase()} · CHỦ ĐỀ ${String(topic.lesson).padStart(2, '0')}`;
     top.append(lesson);
 
     const title = document.createElement('strong');
@@ -243,6 +414,7 @@ function renderTopicVisibility() {
 }
 
 function getPool() {
+  if (!activeSubject) return [];
   return bank.filter((question) => {
     if (activeTopic) return question.topic === activeTopic;
     return activeModule === 'all' || question.module === activeModule;
@@ -290,6 +462,11 @@ function chooseRoundQuestions(pool, count) {
 }
 
 function makeRound(moduleId = activeModule, topicId = activeTopic, count = selectedMode) {
+  const subject = activeSubject ? SUBJECTS[activeSubject] : null;
+  if (!subject || !subject.modules.includes(moduleId) && moduleId !== 'all' || topicId && !subject.topics.some((topic) => topic.id === topicId)) {
+    showToast('Hãy chọn môn và chủ đề hợp lệ trước khi bắt đầu.');
+    return false;
+  }
   const pool = bank.filter((question) => {
     if (topicId) return question.topic === topicId;
     return moduleId === 'all' || question.module === moduleId;
@@ -307,7 +484,8 @@ function makeRound(moduleId = activeModule, topicId = activeTopic, count = selec
   locked = false;
   sessionModule = moduleId;
   sessionTopic = topicId;
-  $('quizTitle').textContent = topicId ? `Cùng ôn: ${topicFor(topicId).short}` : (moduleId === 'all' ? 'Một lượt ôn tổng hợp' : moduleFor(moduleId).short);
+  sessionSubject = activeSubject;
+  $('quizTitle').textContent = topicId ? `Cùng ôn: ${topicFor(topicId).short}` : moduleId === 'all' ? `Một lượt ôn ${subject.short}` : moduleFor(moduleId).short;
   const sourceCount = new Set(round.map((question) => question.sourceId)).size;
   $('quizSubtitle').textContent = `${round.length} câu · ${sourceCount} ý kiến thức khác nhau · xem giải thích và nguồn sau mỗi câu.`;
   $('sideQuestionCount').textContent = `${round.length} câu trong lượt`;
@@ -318,7 +496,12 @@ function makeRound(moduleId = activeModule, topicId = activeTopic, count = selec
 }
 
 function launchQuiz() {
-  if (!bank.length) {
+  if (!activeSubject) {
+    showSubjectGate(true);
+    showToast('Hãy chọn một môn trước khi bắt đầu ôn tập.');
+    return;
+  }
+  if (!bank.length || bankState !== 'ready') {
     pendingLaunch = true;
     initializeBank();
     return;
@@ -347,6 +530,7 @@ function renderQuestion() {
   $('quizModule').textContent = moduleFor(question.module).tag;
   $('quizTopic').textContent = `CHỦ ĐỀ ${String(question.lesson).padStart(2, '0')}`;
   $('questionType').textContent = question.type.toLocaleUpperCase('vi');
+  $('questionDifficulty').textContent = question.difficulty ? question.difficulty.toLocaleUpperCase('vi') : '';
   $('sourceNote').textContent = `${question.sourceId} · ${STATUS_SHORT[question.status]}`;
   $('sourceNote').title = question.reference;
   $('questionText').textContent = question.question;
@@ -478,9 +662,96 @@ function showToast(message) {
   toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 2300);
 }
 
+function showSubjectGate(scroll = false) {
+  loadSequence++;
+  loadingBank = false;
+  loadSubject = null;
+  activeSubject = null;
+  activeModule = 'all';
+  activeTopic = null;
+  bank = [];
+  bankState = 'idle';
+  pendingLaunch = false;
+  round = [];
+  $('subjectGate').hidden = false;
+  $('hero').hidden = true;
+  $('source-note').hidden = true;
+  $('practice').hidden = true;
+  $('topics').hidden = true;
+  $('quiz').hidden = true;
+  $('topicSearch').value = '';
+  document.body.classList.remove('is-quiz', 'subject-selected');
+  document.body.classList.add('subject-pending');
+  delete document.body.dataset.subject;
+  document.querySelectorAll('.subject-card').forEach((button) => button.setAttribute('aria-pressed', 'false'));
+  renderModuleCards();
+  createTopicCards();
+  updateCounts();
+  updateSelection();
+  setBankStatus('idle', 'Chưa chọn môn');
+  $('setupError').hidden = true;
+  if (scroll) {
+    $('subjectGate').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    window.setTimeout(() => $('subjectGateTitle').focus({ preventScroll: true }), 220);
+  }
+}
+
+function selectSubject(subjectId) {
+  const subject = SUBJECTS[subjectId];
+  if (!subject) return;
+  loadSequence++;
+  loadingBank = false;
+  loadSubject = null;
+  activeSubject = subjectId;
+  activeModule = 'all';
+  activeTopic = null;
+  bank = bankCache.get(subjectId) || [];
+  bankState = bank.length ? 'ready' : 'idle';
+  pendingLaunch = false;
+  $('subjectGate').hidden = true;
+  $('hero').hidden = false;
+  $('source-note').hidden = false;
+  $('practice').hidden = false;
+  $('topics').hidden = false;
+  $('quiz').hidden = true;
+  $('topicSearch').value = '';
+  document.body.classList.remove('is-quiz', 'subject-pending');
+  document.body.classList.add('subject-selected');
+  document.body.dataset.subject = subjectId;
+  document.querySelectorAll('.subject-card').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.subject === subjectId)));
+  updateSubjectLabels();
+  renderModuleCards();
+  createTopicCards();
+  updateCounts();
+  updateSelection();
+  $('setupError').hidden = true;
+  if (bank.length) applyBank(bank, subjectId);
+  else initializeBank();
+  $('practice').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function applyBank(parsed, subjectId, anchors = null) {
+  if (activeSubject !== subjectId) return;
+  bank = parsed;
+  bankState = 'ready';
+  const anchorCount = anchors === null ? validateBank(parsed, subjectId) : anchors;
+  createTopicCards();
+  updateCounts();
+  updateSelection();
+  setBankStatus('ready', `${formatNumber(bank.length)} câu · ${anchorCount} ý nền đã sẵn sàng`);
+  const stats = safeReadStats();
+  const personalProgress = stats.sessions ? ` · Bạn đã hoàn thành ${stats.sessions} lượt` : '';
+  $('setupNote').textContent = `${formatNumber(SUBJECTS[subjectId].anchorCount)} ý nền × ${SUBJECTS[subjectId].formsPerAnchor} biến thể · Có câu đảo chiều, liên hệ, giải thích và nguồn${personalProgress}`;
+  if (pendingLaunch) launchQuiz();
+}
+
 function bindControls() {
+  document.querySelectorAll('.subject-card').forEach((button) => {
+    button.addEventListener('click', () => selectSubject(button.dataset.subject));
+  });
   document.querySelectorAll('.module-card').forEach((button) => {
     button.addEventListener('click', () => {
+      if (!activeSubject) return;
       activeModule = button.dataset.module;
       activeTopic = null;
       renderTopicVisibility();
@@ -489,6 +760,7 @@ function bindControls() {
   });
   document.querySelectorAll('[data-jump-module]').forEach((button) => {
     button.addEventListener('click', () => {
+      if (!activeSubject) return;
       activeModule = button.dataset.jumpModule;
       activeTopic = null;
       renderTopicVisibility();
@@ -503,9 +775,14 @@ function bindControls() {
     });
   });
   $('startExam').addEventListener('click', () => {
+    if (!activeSubject) {
+      showSubjectGate(true);
+      return;
+    }
     if (!bank.length || bankState === 'error') initializeBank();
     else launchQuiz();
   });
+  $('changeSubject').addEventListener('click', () => showSubjectGate(true));
   $('changeMode').addEventListener('click', returnToSetup);
   $('nextBtn').addEventListener('click', nextQuestion);
   $('skipBtn').addEventListener('click', () => {
@@ -521,6 +798,11 @@ function bindControls() {
     }
   });
   $('again').addEventListener('click', () => {
+    if (sessionSubject && sessionSubject !== activeSubject) {
+      selectSubject(sessionSubject);
+      pendingLaunch = true;
+      return;
+    }
     activeModule = sessionModule;
     activeTopic = sessionTopic;
     updateSelection();
@@ -535,6 +817,14 @@ function bindControls() {
   });
   $('topicSearch').addEventListener('input', renderTopicVisibility);
 
+  document.querySelectorAll('.main-nav a, .header-cta, .hero-search').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (!activeSubject) {
+        event.preventDefault();
+        showSubjectGate(true);
+      }
+    });
+  });
   $('menuToggle').addEventListener('click', () => {
     const open = $('mainNav').classList.toggle('is-open');
     $('menuToggle').setAttribute('aria-expanded', String(open));
@@ -550,33 +840,35 @@ function bindControls() {
 }
 
 async function initializeBank() {
-  if (loadingBank) return;
+  const subjectId = activeSubject;
+  if (!subjectId) {
+    updateSelection();
+    return;
+  }
+  if (bankCache.has(subjectId)) {
+    applyBank(bankCache.get(subjectId), subjectId);
+    return;
+  }
+  if (loadingBank && loadSubject === subjectId) return;
+  const sequence = ++loadSequence;
   loadingBank = true;
+  loadSubject = subjectId;
   bankState = 'loading';
   $('startExam').disabled = true;
   $('startExam').setAttribute('aria-busy', 'true');
   setButtonLabel($('startExam'), 'Đang tải câu hỏi…');
   $('setupError').hidden = true;
-  setBankStatus('loading', 'Đang tải ngân hàng câu hỏi…');
+  setBankStatus('loading', `Đang tải ngân hàng ${SUBJECTS[subjectId].short}…`);
   try {
-    const response = await fetch('src/ques.md');
-    if (!response.ok) throw new Error(`Không tải được src/ques.md (${response.status}).`);
-    const parsed = parseQuestionBank(await response.text());
-    const anchors = validateBank(parsed);
-    bank = parsed;
-    bankState = 'ready';
-    createTopicCards();
-    updateCounts();
-    updateSelection();
-    setBankStatus('ready', `${formatNumber(bank.length)} câu · ${anchors} ý nền đã sẵn sàng`);
-    $('startExam').disabled = false;
-    $('startExam').removeAttribute('aria-busy');
-    setButtonLabel($('startExam'), `Bắt đầu ${selectedMode} câu →`);
-    const stats = safeReadStats();
-    const personalProgress = stats.sessions ? ` · Bạn đã hoàn thành ${stats.sessions} lượt` : '';
-    $('setupNote').textContent = `300 ý nền × 20 biến thể · Có câu đảo chiều, liên hệ, giải thích và nguồn${personalProgress}`;
-    if (pendingLaunch) launchQuiz();
+    const response = await fetch(SUBJECTS[subjectId].bank);
+    if (!response.ok) throw new Error(`Không tải được ${SUBJECTS[subjectId].bank} (${response.status}).`);
+    const parsed = parseQuestionBank(await response.text(), subjectId);
+    const anchors = validateBank(parsed, subjectId);
+    bankCache.set(subjectId, parsed);
+    if (sequence !== loadSequence || activeSubject !== subjectId) return;
+    applyBank(parsed, subjectId, anchors);
   } catch (error) {
+    if (sequence !== loadSequence || activeSubject !== subjectId) return;
     console.error(error);
     bankState = 'error';
     pendingLaunch = false;
@@ -588,20 +880,22 @@ async function initializeBank() {
     $('setupError').hidden = false;
     $('setupNote').textContent = 'Không mất dữ liệu lựa chọn. Có thể tải lại ngân hàng bất cứ lúc nào.';
   } finally {
-    loadingBank = false;
+    if (sequence === loadSequence) {
+      loadingBank = false;
+      loadSubject = null;
+    }
   }
 }
 
 function initialize() {
   document.documentElement.dataset.theme = THEME_ID;
-  createTopicCards();
   bindControls();
-  initializeBank();
+  showSubjectGate(false);
 }
 
 // Export pure parser/sampler functions for the repository's Node tests. The
 // browser initializes only when a document exists.
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { MODULES, TOPICS, THEME_ID, parseQuestionBank, validateBank, chooseRoundQuestions };
+  module.exports = { MODULES, TOPICS, GDQP_TOPICS, NETWORK_TOPICS, ALL_TOPICS, SUBJECTS, THEME_ID, parseQuestionBank, validateBank, chooseRoundQuestions };
 }
 if (typeof document !== 'undefined') initialize();

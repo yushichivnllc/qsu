@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" role="img" aria-label="Mạng máy tính trên hộp quà xanh dương với mây và ngôi sao">
+  <defs>
+    <pattern id="blueNetworkGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" fill="none" stroke="#ffffff" stroke-opacity=".17"/>
+    </pattern>
+    <linearGradient id="networkBox" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8f7cff"/><stop offset="1" stop-color="#5540c4"/>
+    </linearGradient>
+    <g id="networkStar" stroke="#101c4d" stroke-width="4" stroke-linejoin="round">
+      <path d="M0-32 9-9 32 0 9 9 0 32-9 9-32 0-9-9Z" fill="#ffd84d"/>
+    </g>
+    <g id="networkCloud" fill="#ffffff" stroke="#101c4d" stroke-width="5" stroke-linejoin="round">
+      <path d="M12 72C-2 72-8 52 6 44 8 24 34 18 47 32 58 8 94 14 96 38 122 32 138 62 120 72Z"/>
+    </g>
+  </defs>
+  <rect width="600" height="600" fill="#0868d7"/>
+  <rect width="600" height="600" fill="url(#blueNetworkGrid)"/>
+  <use href="#networkCloud" transform="translate(22 82) scale(.68)"/>
+  <use href="#networkCloud" transform="translate(430 74) scale(.62)"/>
+  <use href="#networkStar" transform="translate(514 48) scale(.7)"/>
+  <use href="#networkStar" transform="translate(84 216) scale(.55)"/>
+
+  <!-- A dimensional box carrying a connected network. -->
+  <g stroke="#101c4d" stroke-width="6" stroke-linejoin="round">
+    <path d="M104 344 300 242 510 330 314 438Z" fill="#c9b8ff"/>
+    <path d="M104 344 314 438 314 536 104 438Z" fill="#1e83ee"/>
+    <path d="M314 438 510 330 510 424 314 536Z" fill="url(#networkBox)"/>
+    <path d="M140 342 300 262 470 326 312 408Z" fill="#074f9e"/>
+    <path d="M104 344 314 438 510 330" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M164 312 298 240 438 306M164 312l150 42 124-48M298 240l44 114M164 312l178-2"/>
+  </g>
+  <g stroke="#101c4d" stroke-width="6">
+    <circle cx="164" cy="312" r="27" fill="#ffd84d"/>
+    <circle cx="298" cy="240" r="27" fill="#ffffff"/>
+    <circle cx="438" cy="306" r="27" fill="#f5a8df"/>
+    <circle cx="314" cy="354" r="24" fill="#ffd84d"/>
+    <circle cx="342" cy="310" r="18" fill="#ffffff"/>
+  </g>
+  <g fill="#101c4d">
+    <circle cx="164" cy="312" r="7"/><circle cx="298" cy="240" r="7"/><circle cx="438" cy="306" r="7"/><circle cx="314" cy="354" r="6"/>
+  </g>
+
+  <!-- Small book and gift accents. -->
+  <g stroke="#101c4d" stroke-width="5" stroke-linejoin="round">
+    <path d="M58 188 142 156 190 180 106 214Z" fill="#f5a8df"/>
+    <path d="M58 188 106 214 106 292 58 262Z" fill="#d76bc4"/>
+    <path d="M106 214 190 180 190 254 106 292Z" fill="#f5a8df"/>
+    <path d="M448 142 520 112 558 134 486 166Z" fill="#ffd84d"/>
+    <path d="M448 142 486 166 486 254 448 224Z" fill="#e8a92e"/>
+    <path d="M486 166 558 134 558 218 486 254Z" fill="#fff0a6"/>
+    <path d="M462 172v38M462 184l28-10M462 198l28-10" fill="none" stroke="#101c4d" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Friendly network mascot. -->
+  <g stroke="#101c4d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M76 392 64 330 102 356Q126 346 150 356L188 330 176 392Q196 432 164 458 132 480 100 458 68 432 76 392Z" fill="#8f7cff"/>
+    <path d="m72 350 6 32 20-18Z M180 350l-6 32-20-18Z" fill="#f5a8df"/>
+    <ellipse cx="108" cy="404" rx="9" ry="12" fill="#101c4d" stroke="none"/><ellipse cx="144" cy="404" rx="9" ry="12" fill="#101c4d" stroke="none"/>
+    <path d="M120 428h12l-6 7Z" fill="#ffd84d"/>
+    <path d="M126 435v8m0 0c-8 9-18 8-24 0m24 0c8 9 18 8 24 0" fill="none"/>
+    <path d="M98 458q28 16 56 0l-6 34q-22 12-44 0Z" fill="#c9b8ff"/>
+  </g>
+
+  <use href="#networkCloud" transform="translate(-18 474) scale(1.04)"/>
+  <use href="#networkCloud" transform="translate(122 496) scale(1.1)"/>
+  <use href="#networkCloud" transform="translate(278 486) scale(1.08)"/>
+  <use href="#networkCloud" transform="translate(432 474) scale(1.06)"/>
+  <path d="M-20 548c40-42 90-34 118 0 30-48 104-48 136 0 40-30 92-22 112 16 42-22 96-10 112 28 46-14 92 0 118 38v30H-20Z" fill="#ffffff" stroke="#101c4d" stroke-width="6" stroke-linejoin="round"/>
+  <use href="#networkStar" transform="translate(508 292) scale(.78)"/>
+  <use href="#networkStar" transform="translate(48 444) scale(.66)"/>
+  <circle cx="534" cy="362" r="14" fill="#ffd84d" stroke="#101c4d" stroke-width="4"/>
+</svg>

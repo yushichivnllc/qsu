@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" role="img" aria-label="Khiên và sách học trên hộp quà xanh dương với mây và ngôi sao">
+  <defs>
+    <pattern id="blueGdqpGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" fill="none" stroke="#ffffff" stroke-opacity=".17"/>
+    </pattern>
+    <linearGradient id="gdqpShield" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c9b8ff"/><stop offset="1" stop-color="#8f7cff"/>
+    </linearGradient>
+    <g id="gdqpStar" stroke="#101c4d" stroke-width="4" stroke-linejoin="round">
+      <path d="M0-32 9-9 32 0 9 9 0 32-9 9-32 0-9-9Z" fill="#ffd84d"/>
+    </g>
+    <g id="gdqpCloud" fill="#ffffff" stroke="#101c4d" stroke-width="5" stroke-linejoin="round">
+      <path d="M12 72C-2 72-8 52 6 44 8 24 34 18 47 32 58 8 94 14 96 38 122 32 138 62 120 72Z"/>
+    </g>
+  </defs>
+  <rect width="600" height="600" fill="#0868d7"/>
+  <rect width="600" height="600" fill="url(#blueGdqpGrid)"/>
+  <use href="#gdqpCloud" transform="translate(20 80) scale(.68)"/>
+  <use href="#gdqpCloud" transform="translate(430 72) scale(.64)"/>
+  <use href="#gdqpStar" transform="translate(514 46) scale(.72)"/>
+  <use href="#gdqpStar" transform="translate(82 218) scale(.55)"/>
+
+  <!-- Books and a gift behind the shield. -->
+  <g stroke="#101c4d" stroke-width="5" stroke-linejoin="round">
+    <path d="M54 206 142 172 194 198 106 234Z" fill="#ffd84d"/>
+    <path d="M54 206 106 234 106 320 54 286Z" fill="#e8a92e"/>
+    <path d="M106 234 194 198 194 280 106 320Z" fill="#fff0a6"/>
+    <path d="M74 224v42M74 238l28-10M74 252l28-10" fill="none" stroke="#101c4d" stroke-width="4" stroke-linecap="round"/>
+    <path d="M438 164 512 134 552 158 478 190Z" fill="#f5a8df"/>
+    <path d="M438 164 478 190 478 272 438 242Z" fill="#d76bc4"/>
+    <path d="M478 190 552 158 552 236 478 272Z" fill="#f5a8df"/>
+    <path d="M456 192v36M456 204l26-10M456 218l26-10" fill="none" stroke="#101c4d" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Dimensional box base. -->
+  <g stroke="#101c4d" stroke-width="6" stroke-linejoin="round">
+    <path d="M104 354 300 252 510 340 314 446Z" fill="#c9b8ff"/>
+    <path d="M104 354 314 446 314 540 104 440Z" fill="#1e83ee"/>
+    <path d="M314 446 510 340 510 430 314 540Z" fill="#6750d7"/>
+    <path d="M104 354 314 446 510 340" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Shield and open book. -->
+  <g stroke="#101c4d" stroke-width="6" stroke-linejoin="round">
+    <path d="M300 154 430 202v82c0 74-50 116-130 148-80-32-130-74-130-148v-82Z" fill="url(#gdqpShield)"/>
+    <path d="M300 154v206M170 254h130v88H170zM300 254h130v88H300z" fill="#ffffff"/>
+    <path d="M194 278h82M194 304h82M324 278h82M324 304h82" fill="none" stroke="#0868d7" stroke-width="6" stroke-linecap="round"/>
+    <path d="m256 348 30 30 66-74" fill="none" stroke="#ffd84d" stroke-width="13" stroke-linecap="round"/>
+  </g>
+  <use href="#gdqpStar" transform="translate(300 128) scale(.78)"/>
+
+  <!-- A small friendly mascot beside the book. -->
+  <g stroke="#101c4d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M76 394 64 332 102 358Q126 348 150 358L188 332 176 394Q196 434 164 460 132 482 100 460 68 434 76 394Z" fill="#8f7cff"/>
+    <path d="m72 352 6 32 20-18Z M180 352l-6 32-20-18Z" fill="#f5a8df"/>
+    <ellipse cx="108" cy="406" rx="9" ry="12" fill="#101c4d" stroke="none"/><ellipse cx="144" cy="406" rx="9" ry="12" fill="#101c4d" stroke="none"/>
+    <path d="M120 430h12l-6 7Z" fill="#ffd84d"/>
+    <path d="M126 437v8m0 0c-8 9-18 8-24 0m24 0c8 9 18 8 24 0" fill="none"/>
+    <path d="M98 460q28 16 56 0l-6 34q-22 12-44 0Z" fill="#c9b8ff"/>
+  </g>
+
+  <use href="#gdqpCloud" transform="translate(-18 474) scale(1.04)"/>
+  <use href="#gdqpCloud" transform="translate(122 496) scale(1.1)"/>
+  <use href="#gdqpCloud" transform="translate(278 486) scale(1.08)"/>
+  <use href="#gdqpCloud" transform="translate(432 474) scale(1.06)"/>
+  <path d="M-20 548c40-42 90-34 118 0 30-48 104-48 136 0 40-30 92-22 112 16 42-22 96-10 112 28 46-14 92 0 118 38v30H-20Z" fill="#ffffff" stroke="#101c4d" stroke-width="6" stroke-linejoin="round"/>
+  <use href="#gdqpStar" transform="translate(510 292) scale(.78)"/>
+  <use href="#gdqpStar" transform="translate(48 448) scale(.66)"/>
+  <circle cx="534" cy="362" r="14" fill="#ffd84d" stroke="#101c4d" stroke-width="4"/>
+</svg>

@@ -1,15 +1,15 @@
 # Ôn Phòng — Học chắc, nhớ lâu
 
-A static Vietnamese GDQP-AN study app for:
+A static Vietnamese study app with two subjects:
 
-- **Học phần I — Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam**.
-- **Học phần II — Công tác quốc phòng và an ninh**.
+- **Mạng máy tính tổng (môn 01)**: 10 chủ đề từ mô hình mạng, địa chỉ IP, định tuyến đến DNS, HTTP, bảo mật và khắc phục sự cố.
+- **Giáo dục quốc phòng và an ninh (GDQP-AN, môn 02)**: Học phần I — Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam; Học phần II — Công tác quốc phòng và an ninh.
 
-The app reads a local Markdown bank, filters by module/topic, samples a round without repeating a question ID, and shows an explanation plus a source after each answer. It has no external font or runtime dependency.
+The app first asks the learner to choose a subject. It does not fetch or display a question bank on the initial screen. After a subject is chosen, it loads only that subject's local Markdown bank, filters by module/topic, samples a round without repeating a question ID, and shows an explanation plus a source after each answer. It has no external font or runtime dependency.
 
 ## Run locally
 
-Serve the repository over HTTP so the browser can fetch `src/ques.md`:
+Serve the repository over HTTP so the browser can fetch `src/ques.md` and `src/network-ques.md` after the learner chooses a subject:
 
 ```sh
 python3 -m http.server 8000 --bind 0.0.0.0
@@ -17,7 +17,9 @@ python3 -m http.server 8000 --bind 0.0.0.0
 
 Open the preview served on port `8000`. The server must be reached through the preview/proxy URL, not by calling a backend from the browser.
 
-## Question bank
+## Question banks
+
+### GDQP-AN
 
 [`src/ques.md`](src/ques.md) contains **6,000 Markdown multiple-choice variants**. Every item has four distinct options, a keyed answer, an explanation, a knowledge-anchor ID, a source-status label, and a reference.
 
@@ -29,21 +31,35 @@ The count model is deliberately explicit:
 - Five families, balanced at 1,200 items each: *Ghi nhớ*, *Nhận diện*, *Đảo chiều*, *Liên hệ*, *Ghép nối*.
 - These are variants of study anchors, **not 6,000 independent facts**.
 
-The editable source is [`src/facts.tsv`](src/facts.tsv), with seven tab-separated columns: topic, label, answer/study answer, explanation, application scenario, reference, and source status. Rebuild after editing it:
+The editable GDQP source is [`src/facts.tsv`](src/facts.tsv). Rebuild or validate it with:
 
 ```sh
 python3 scripts/build_question_bank.py
-```
-
-Validate the existing file without modifying it:
-
-```sh
 python3 scripts/build_question_bank.py --check
 ```
 
-The check also rebuilds the expected Markdown in memory and verifies that the checked-in file matches the current source and generator.
+### Mạng máy tính tổng
 
-## Curriculum status — read before using answers
+[`src/network-ques.md`](src/network-ques.md) contains **3,000 Markdown multiple-choice items**, with **200 Dễ + 800 Trung bình + 2.000 Nâng cao**. Every item has four distinct A–D options, a keyed answer, a detailed explanation, a knowledge-anchor ID, a `study` source-status label, and a reference.
+
+The network count model is also explicit:
+
+- **100 study anchors × 30 assessment forms = 3,000 items**.
+- Each of **10 topics** has 10 anchors and 300 items: 20 Dễ, 80 Trung bình and 200 Nâng cao per topic.
+- Each anchor contributes 2 Dễ, 8 Trung bình and 20 Nâng cao forms.
+- Five families are balanced at 600 items each: *Ghi nhớ*, *Nhận diện*, *Đảo chiều*, *Liên hệ*, *Ghép nối*.
+- These are variants of study anchors, **not 3,000 independent facts**. The bank is compiled study material and should be checked against a textbook before official use.
+
+The editable network source is [`src/network-facts.tsv`](src/network-facts.tsv), with seven tab-separated columns: topic, label, prompt, answer, three pipe-separated distractors, scenario and explanation. Rebuild or validate it with:
+
+```sh
+python3 scripts/build_network_question_bank.py
+python3 scripts/build_network_question_bank.py --check
+```
+
+Both `--check` commands rebuild the expected Markdown in memory and verify that the checked-in file matches the current source and generator. The browser validator additionally checks subject-specific topic/module maps, anchor counts, question types and the network difficulty totals.
+
+## GDQP-AN curriculum status — read before using answers
 
 The selected map is the **MOET draft published for consultation in November 2026**, not a representation that a final replacement is in force:
 
@@ -61,18 +77,19 @@ Each source anchor carries one of four statuses:
 | `law` | The cited official legal text was checked; recheck the consolidated version before publication. |
 | `review` | Needs instructor/syllabus and subject-matter confirmation. |
 | `practice` | General safety guidance, not a quotation of a legal clause. |
+| `study` | Network study material, not a quotation of a legal clause. Used only by the network bank. |
 
 This distinction is intentional. The repository does **not** claim that all 300 anchors have been independently certified by a subject-matter expert. See [`docs/CONTENT_AUDIT.md`](docs/CONTENT_AUDIT.md) for the reverse audit and remaining review work.
 
-## One unified poster theme
+## One unified blue-box theme
 
-The app now has **one fixed theme**, not a theme or layout picker. The header's **Bắt đầu ôn** action leads directly to practice setup; there is no `Giao diện` dialog and no `onphong.layout` preference.
+The app has **one fixed theme**, not a theme or layout picker. On the initial screen the header's **Bắt đầu ôn** action leads to the required subject gate; after a subject is chosen it leads to practice setup. There is no `Giao diện` dialog and no `onphong.layout` preference.
 
-The unified **Poster** theme uses a cyan graph-paper canvas, a soft diagonal light wash, oversized deep-teal typography, a handwritten accent, original dimensional book/paper illustrations, yellow flower and pink butterfly details, a search-style CTA, spacious module cards and a quiz sidebar. The same visual language continues through the quiz and result screens.
+The unified **Blue Box** theme uses a saturated blue graph canvas, white dimensional typography with lavender/pink extrusion, yellow accent ribbons, hard offset shadows, clouds/stars and original vector gift-box, network and shield illustrations. The two-subject entry adds custom inline SVG illustrations and local SVG artwork; the quiz uses a focused card layout with clear answer states. The same visual language continues through setup, topics, the quiz and result screens, with single-column mobile and tablet adaptations where needed.
 
-Only `styles/sky-study-poster.css` is loaded by `index.html`; the other root CSS files are unreferenced experiments and must not be loaded together. The theme retains keyboard focus, text labels for correct/incorrect states, responsive rules, and `prefers-reduced-motion` support.
+Only `styles/sky-study-poster.css` is loaded by `index.html`; the other root CSS files are unreferenced experiments and must not be loaded together. The theme retains keyboard focus, text labels for correct/incorrect states, responsive rules, and `prefers-reduced-motion` support. No additional stylesheet, external font or theme/layout picker is introduced.
 
-The supplied reference image informed the graph-paper grid, oversized dark typography, dimensional green books and floating papers, yellow flower, pink butterfly and search-like action bar. The app does not copy the reference's logo, Chinese wording, characters or brand identity; all bundled illustrations are original local artwork.
+The supplied reference image informed the blue grid, white dimensional type, yellow banner, clouds, stars and playful gift-box/mascot composition. The app does not copy the reference's logo, wording or brand identity; all bundled illustrations are original local artwork.
 
 ## Tests and checks
 
@@ -81,9 +98,12 @@ node --check app.js
 node --test tests/app.test.js
 python3 -m unittest discover -s tests -p 'test_*.py' -v
 python3 scripts/build_question_bank.py --check
+python3 scripts/build_network_question_bank.py --check
 ```
 
-The tests cover the 6,000-item parse, 300×20 grouping, 10+7 map, draft hours, distinct options, source statuses, explicit application pairs, sampler uniqueness, malformed-input rejection, and the single fixed poster theme. A jsdom smoke test also passed bank loading, all 17 topic cards, answer/feedback, skip-to-result, failed-load recovery and retry. A headless Chromium pass covered the unified theme at 320, 360, 390, 768 and 1440px, local image loading and card geometry, horizontal overflow, answer feedback/source, keyboard navigation, topic search/selection and reduced motion. Structural validation is not proof of academic truth; the remaining content audit still requires subject-matter review.
+The tests cover both banks: the GDQP 6,000-item parse and 300×20 grouping, the network 3,000-item parse with exact 200/800/2,000 difficulty totals and 100×30 grouping, both topic maps, distinct options, source statuses, explicit application pairs, sampler uniqueness, malformed-input rejection, the initial subject gate, and the single fixed theme. Current results are **8/8 Node tests** and **10/10 Python tests**, with both generator reproducibility checks and all three jsdom smoke flows passing.
+
+Headless Chromium checks covered 320, 360, 390, 768, 1024 and 1440px: no horizontal or card-internal overflow, all local SVG assets loaded, explicit correct/incorrect states, 100% results, keyboard menu/subject/answer flows and reduced motion. Axe-core WCAG A/AA checks reported zero violations on the initial, practice, topics, wrong-feedback and result screens at 390 and 1440px. Short gate viewports at 1280×720, 1366×768 and 768×720 keep the subject CTA and gate note within the first screen. Structural validation is not proof of academic truth; the remaining content audit still requires subject-matter review.
 
 ## Reusable prompt and design notes
 
