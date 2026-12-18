@@ -15,7 +15,7 @@ Mục tiêu của audit không phải chỉ kiểm tra Markdown parse được. 
 | Câu liên hệ có nhiều nguyên tắc plausibly đúng | Scenario chung và options chỉ là nhãn | Đổi options liên hệ sang cặp `nhãn — nội dung`; sửa các scenario trùng nguyên văn | Rà soát ngữ nghĩa từng tình huống, đặc biệt các ý `review` |
 | Đảo chiều không một–một | Nhãn cũ có thể trùng hoặc mô tả quá rộng | Nhãn trong từng chủ đề được validator yêu cầu duy nhất; reverse options lấy từ cùng chủ đề | Kiểm tra thủ công các định nghĩa chuyên ngành |
 | Biến thể chỉ đổi lời dẫn | Template cũ lặp | Giữ mô hình 300×20 nhưng công khai rõ; thêm kiểm tra trùng stem, đủ bốn option, đủ 20 biến thể/ý nền | Đây vẫn là biến thể luyện tập, không phải 6.000 sự kiện độc lập |
-| Nhiều theme làm giao diện phân mảnh | Settings cũ có nhiều palette/layout | Gộp thành một theme Blue Box thống nhất với nền xanh dương lưới, typography trắng nổi khối tím–hồng, banner vàng, minh họa local và structural CSS | Đã kiểm tra trực quan 320/360/390/768/1024/1440px, bàn phím, reduced motion và axe-core; còn zoom 200% và đối chiếu nội dung học thuật |
+| Nhiều theme làm giao diện phân mảnh | Settings cũ có nhiều palette/layout | Gộp thành một theme Spring Clay thống nhất với nền xanh lá tươi/dịu, typography trắng lớn, card kem bo tròn, minh họa clay local và structural CSS | Đã kiểm tra trực quan 320/360/390/768/1024/1280/1366/1440px, bàn phím, reduced motion và axe-core; còn zoom 200% và đối chiếu nội dung học thuật |
 
 ## 2. Reverse audit cho từng dạng câu
 
@@ -59,7 +59,7 @@ Mục tiêu của audit không phải chỉ kiểm tra Markdown parse được. 
 
 **Validator không thể chứng minh:** đáp án học thuật đúng, nguồn có còn hiệu lực, một tình huống chỉ có một cách hiểu, hoặc một câu không có hai đáp án hợp lý. Những hạn chế này được ghi rõ trong UI/README thay vì che đi.
 
-Kiểm thử bổ sung bằng jsdom đã xác nhận: tải 6.000 câu và 17 thẻ chủ đề, trả lời và xem giải thích/nguồn, cũng như phục hồi sau lỗi tải 503 và bấm thử lại. Chromium đã kiểm tra theme Poster thống nhất tại 320/360/390/768/1440px, ảnh, geometry card, quiz và reduced motion. Đây là kiểm thử DOM giả lập, không thay thế rà soát học thuật hay kiểm tra trực quan thủ công.
+Kiểm thử bổ sung bằng jsdom đã xác nhận: tải 6.000 câu và 17 thẻ chủ đề, trả lời và xem giải thích/nguồn, cũng như phục hồi sau lỗi tải 503 và bấm thử lại. Chromium đã kiểm tra theme Spring Clay tại 320/360/390/768/1024/1280/1366/1440px, ảnh JPG, geometry card, quiz và reduced motion. Đây là kiểm thử DOM giả lập, không thay thế rà soát học thuật hay kiểm tra trực quan thủ công.
 
 ## 4. Công việc còn cần trước khi dùng làm đề thi chính thức
 
@@ -67,6 +67,6 @@ Kiểm thử bổ sung bằng jsdom đã xác nhận: tải 6.000 câu và 17 th
 2. Đối chiếu bản hợp nhất hiện hành của Hiến pháp, các luật được nhắc trong reference cũ; không suy ra hiệu lực từ snippet tìm kiếm.
 3. Đọc lại PDF Luật 116 bằng bản in/scan rõ hơn trước khi trích nguyên văn các đoạn OCR chưa rõ.
 4. Kiểm tra thông tư MOET cuối cùng và đề cương của từng cơ sở đào tạo; cập nhật map nếu văn bản ban hành khác dự thảo.
-5. Kiểm thử trực quan thủ công theme Poster thống nhất ở 360px, desktop, quiz, zoom 200%, bàn phím và `prefers-reduced-motion`; bổ sung kiểm thử trình duyệt tự động nếu môi trường có Playwright.
+5. Kiểm thử trực quan thủ công theme Spring Clay ở 360px, desktop, quiz, zoom 200%, bàn phím và `prefers-reduced-motion`; bổ sung kiểm thử trình duyệt tự động nếu môi trường có Playwright.
 
 Cho đến khi hoàn tất các bước trên, sản phẩm nên được dùng như **học liệu ôn tập có nguồn và có giới hạn**, không phải đáp án chính thức của kỳ thi.

@@ -4,12 +4,12 @@
 
 ## 1. Ảnh tham chiếu và hướng thị giác
 
-Ảnh tham chiếu mới nhất dùng nền xanh dương với lưới đậm, typography trắng nổi khối với sắc tím–hồng, banner vàng, mây, ngôi sao và minh họa hộp quà/nhân vật vui mắt. Chỉ các đặc điểm trừu tượng được chuyển sang sản phẩm: nền lưới, typography đậm nhiều lớp, bảng màu xanh dương–vàng–tím, shadow cứng và minh họa vector.
+Ảnh tham chiếu mới nhất dùng nền xanh lá tươi/dịu với glow, typography trắng lớn, khối clay mềm, tre–hoa–thỏ–cá. Chỉ các đặc điểm trừu tượng được chuyển sang sản phẩm: bảng màu xanh lá–kem–vàng–hồng, shadow mềm và minh họa 3D clay local.
 
-Không sao chép logo, chữ hoặc nhận diện thương hiệu của ảnh tham chiếu. Nhân vật, mây, ngôi sao, hộp quà và các biểu tượng trong `assets/poster-hero.svg`, `assets/poster-network.svg` và `assets/poster-gdqp.svg` là minh họa local nguyên bản, không phải asset lấy từ ảnh. Không tải font/ảnh ngoài. Sản phẩm dùng **một theme Blue Box thống nhất**:
+Không sao chép logo, chữ hoặc nhận diện thương hiệu của ảnh tham chiếu. Bộ ảnh local `assets/poster-hero-clay.jpg`, `assets/poster-network-clay.jpg`, `assets/poster-network-wide.jpg` và `assets/poster-gdqp-wide.jpg` được tạo riêng cho dự án, không phải asset lấy từ ảnh. Không tải font/ảnh ngoài lúc runtime. Sản phẩm dùng **một theme Spring Clay thống nhất**:
 
-- Nền xanh dương có lưới, chữ trắng nổi khối tím–hồng, banner vàng và các chi tiết mây–sao.
-- CTA dạng khối, card học phần gọn và quiz có thanh bên; hero chuyển một cột ở tablet khi cần để không cắt minh họa.
+- Nền xanh lá tươi/dịu, chữ trắng lớn, card kem bo tròn, accent vàng/hồng và shadow mềm.
+- Ảnh rộng cho card/module, ảnh vuông cho hero; CTA và quiz giữ bố cục quen thuộc, hero chuyển một cột ở tablet khi cần.
 - Cùng một theme được dùng cho subject gate, hero, setup, topics, quiz, kết quả và footer; không có bộ chọn theme hoặc layout preference.
 
 `index.html` chỉ nạp `styles/sky-study-poster.css`. Các CSS thực nghiệm ở root không được nạp đồng thời.
@@ -125,4 +125,4 @@ node --test tests/app.test.js
 python3 -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
-Kết quả cục bộ: validator 6.000 câu GDQP/300 ý nền/17 chủ đề và 3.000 câu mạng/100 ý nền/10 chủ đề khớp bản tái tạo; **8/8 test Node, 10/10 test Python**, hai generator `--check` và ba smoke jsdom đạt. Chromium đã kiểm tra theme Blue Box tại 320/360/390/768/1024/1440px: không tràn ngang hoặc tràn nội bộ chân card, SVG tải đủ, đúng/sai và kết quả 100% hiển thị; bàn phím và reduced motion đạt. Axe-core WCAG A/AA không báo vi phạm ở subject gate, setup, topics, phản hồi sai và kết quả tại 390/1440px. Các viewport gate 1280×720, 1366×768 và 768×720 giữ CTA cùng ghi chú trong màn hình đầu. Vẫn cần rà soát của giảng viên độc lập cho toàn bộ 239 ý nền `review`.
+Kết quả cục bộ: validator 6.000 câu GDQP/300 ý nền/17 chủ đề và 3.000 câu mạng/100 ý nền/10 chủ đề khớp bản tái tạo; **8/8 test Node, 10/10 test Python**, hai generator `--check` và ba smoke jsdom đạt. Chromium đã kiểm tra theme Spring Clay tại 320/360/390/768/1024/1280/1366/1440px: không tràn ngang, ảnh JPG tải đủ, đúng/sai và kết quả hiển thị; bàn phím và reduced motion đạt. Axe-core WCAG A/AA không báo vi phạm ở các trạng thái subject gate, setup, quiz, phản hồi và kết quả đã audit tại 390/1440px. Các viewport gate 1280×720, 1366×768 và 768×720 giữ CTA cùng ghi chú trong màn hình đầu. Vẫn cần rà soát của giảng viên độc lập cho toàn bộ 239 ý nền `review`.

@@ -330,7 +330,7 @@ function renderModuleCards() {
   allCard.querySelector('.module-kicker').textContent = isGdqp ? 'HỌC PHẦN I + II' : 'MẠNG MÁY TÍNH TỔNG';
   allCard.querySelector('.module-copy strong').textContent = isGdqp ? 'Cả hai học phần' : 'Ôn toàn bộ môn';
   allCard.querySelector('.module-copy small:not(.module-kicker)').textContent = isGdqp ? 'Ôn tổng hợp · 300 ý nền' : 'Ôn tổng hợp · 100 ý nền';
-  allCard.querySelector('.module-art img').src = isGdqp ? 'assets/poster-gdqp.svg?v=blue-box-4' : 'assets/poster-network.svg?v=blue-box-4';
+  allCard.querySelector('.module-art img').src = isGdqp ? 'assets/poster-gdqp-wide.jpg?v=spring-clay-3' : 'assets/poster-network-wide.jpg?v=spring-clay-3';
   const brand = allCard.querySelector('.module-brand');
   brand.textContent = 'ÔN PHÒNG';
   const brandSmall = document.createElement('small');
@@ -345,7 +345,7 @@ function updateSubjectLabels() {
   $('heroKickerSubject').textContent = isGdqp ? 'GDQP-AN · 2026' : 'MẠNG MÁY TÍNH · 2026';
   $('heroSubjectDescription').textContent = isGdqp ? 'Hai học phần · một nhịp học rõ ràng.' : 'Từ nền tảng đến thực hành · mỗi câu một bước tiến.';
   $('heroCtaText').textContent = isGdqp ? 'Tiếp tục ôn GDQP-AN' : 'Bắt đầu ôn Mạng máy tính';
-  $('heroImage').src = isGdqp ? 'assets/poster-hero.svg?v=blue-box-4' : 'assets/poster-network.svg?v=blue-box-4';
+  $('heroImage').src = isGdqp ? 'assets/poster-hero-clay.jpg?v=spring-clay-3' : 'assets/poster-network-clay.jpg?v=spring-clay-3';
   $('practiceKickerText').textContent = `CHỌN HỌC PHẦN · ${subject.short.toUpperCase()}`;
   $('sourceNoticeTitle').textContent = subject.sourceTitle;
   $('sourceNoticeBody').textContent = subject.sourceBody;
