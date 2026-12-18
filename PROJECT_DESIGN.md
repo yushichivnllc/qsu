@@ -38,15 +38,15 @@ This is a draft, not an effective replacement for TT05/2020 or a school's assign
 ## User journey
 
 1. See the required subject gate first: Mạng máy tính tổng (môn 01) or GDQP-AN (môn 02). Hero, source note, practice, topic browser and quiz are hidden, and no bank request is made.
-2. Choose a subject. Only then show the blue-box canvas and load that subject's bank; use **Đổi môn** to return to the gate.
+2. Choose a subject. Only then show the Navy Diner canvas and load that subject's bank; use **Đổi môn** to return to the gate.
 3. Pick both modules, HP I, HP II, or the two network modules as applicable; optionally open the subject's topic browser and search/filter it.
 4. Choose 30, 50, 60, or 100 questions. Topic pools draw variants if the requested round exceeds the number of anchors.
 5. Answer each question once, see a text-labelled correct/incorrect state plus explanation and source, or skip.
-6. Review the result, replay the current selection, or return to setup. Use the same Blue Box theme throughout; there is no theme switch or saved layout preference.
+6. Review the result, replay the current selection, or return to setup. Use the same Navy Diner theme throughout; there is no theme switch or saved layout preference.
 
 ## One unified theme
 
-- **Blue Box:** saturated blue graph canvas, white dimensional typography with lavender/pink extrusion, yellow accent ribbons, hard offset shadows, clouds/stars and original vector gift-box/network/shield art. The subject gate uses custom inline SVG illustrations and compact cards; tablet and mobile layouts adapt without cropping the main illustration. The quiz uses a focused card layout with clear answer states. Only broad visual cues are adapted; the reference logo, wording and brand identity are not copied.
+- **Navy Diner:** white paper, a navy grid and checkerboard rails, bold navy typography, hard-edged print borders and original local hand-drawn line illustrations of diner food, networking equipment and shield/book artwork. Landscape illustrations are used for subject cards and modules, with dedicated hero artwork; tablet and mobile layouts adapt responsively. The quiz uses a focused card layout with clear answer states. Only broad visual cues are adapted; the reference logo, wording and brand identity are not copied.
 
 The single structural stylesheet is `styles/sky-study-poster.css`. It retains semantic controls, visible focus, text labels for answer states, responsive rules, and reduced-motion support.
 
@@ -64,7 +64,7 @@ Important invariants:
 - Session size is bounded by distinct Markdown question items in the chosen pool; no duplicate question IDs occur in one session.
 - Progress uses a non-zero denominator and reaches 100% on completion.
 - Focus moves to the question at launch and subsequent questions; reduced-motion settings are honored.
-- The document keeps the fixed `data-theme="poster"` implementation identifier for the Blue Box theme. No layout preference is read or written; only optional study statistics use local storage.
+- The document keeps the fixed `data-theme="poster"` implementation identifier for compatibility; the visual theme is Navy Diner. No layout preference is read or written; only optional study statistics use local storage.
 
 ## Reverse failure analysis
 

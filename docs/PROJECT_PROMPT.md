@@ -51,17 +51,17 @@ Map chính xác phải lấy từ PDF dự thảo, Điều 8:
 
 ### 4. Phân tích ảnh và thiết kế một theme thống nhất
 
-Đọc `[REF_IMAGE]` trước khi thiết kế. Ảnh tham chiếu dùng trong dự án này có nền xanh dương với lưới đậm, typography trắng nổi khối với sắc tím–hồng, banner vàng, mây, ngôi sao và minh họa hộp quà/nhân vật vui mắt. Chỉ chuyển tinh thần thị giác: nền lưới, typography đậm nhiều lớp, bảng màu xanh dương–vàng–tím, shadow cứng và minh họa vector. Không sao chép logo, chữ hoặc nhận diện thương hiệu chính xác.
+Đọc `[REF_IMAGE]` trước khi thiết kế. Ảnh tham chiếu dùng trong dự án này có nền trắng với lưới navy, checkerboard navy–trắng, typography navy đậm và minh họa nét mực retro. Chỉ chuyển tinh thần thị giác: bảng màu navy–trắng, lưới giấy, viền in cứng và minh họa tay vẽ local. Không sao chép logo, chữ hoặc nhận diện thương hiệu chính xác.
 
-Gộp mọi theme thành **một theme Blue Box duy nhất**, không tạo settings **Giao diện** và không lưu lựa chọn layout:
+Gộp mọi theme thành **một theme Navy Diner duy nhất**, không tạo settings **Giao diện** và không lưu lựa chọn layout:
 
-- Nền xanh dương có lưới, chữ trắng nổi khối tím–hồng, banner vàng và các chi tiết mây–sao.
-- Minh họa hộp quà, mạng, khiên, sách và nhân vật nguyên bản; CTA dẫn thẳng tới phần luyện tập.
+- Nền trắng với lưới navy và checkerboard, chữ navy lớn, card/viền in cứng và các chi tiết hình khối.
+- Minh họa burger–fries–đồ uống, mạng và khiên–sách nguyên bản; ảnh rộng cho card/module, ảnh riêng cho hero; CTA dẫn thẳng tới phần luyện tập.
 - Subject gate, hero, setup, topics, quiz, kết quả và footer dùng chung ngôn ngữ thị giác; hero chuyển một cột ở tablet khi cần để không cắt minh họa.
 
 Yêu cầu kỹ thuật:
 
-- Giữ mã định danh `data-theme="poster"` cố định trên `html` cho theme Blue Box; không đọc/ghi `onphong.layout` và không tạo dialog chọn theme.
+- Giữ mã định danh `data-theme="poster"` cố định trên `html` để tương thích; theme thị giác hiện tại là Navy Diner. Không đọc/ghi `onphong.layout` và không tạo dialog chọn theme.
 - Chỉ nạp một stylesheet chính; không tải đồng loạt các CSS thực nghiệm gây xung đột cascade.
 - Giữ focus bàn phím, nhãn đúng/sai bằng chữ, responsive 320/360px, reduced motion và tương phản trong theme thống nhất.
 - Dùng ảnh/font local nếu có; không phụ thuộc dịch vụ ngoài khi không cần.
@@ -122,7 +122,7 @@ Validator phải kiểm tra tổng câu, ID, map 10+7, 300×20, bốn option kh�
 - App tải/parse đúng 6.000 item GDQP và 3.000 item mạng; mỗi item có giải thích, nguồn và trạng thái nguồn.
 - Hai học phần GDQP và đủ 17 chủ đề, cùng hai module mạng và đủ 10 chủ đề, có thể lọc; HP I 3.600/HP II 2.400; map khớp `facts.tsv`; mạng giữ 200/800/2.000 theo độ khó.
 - Lượt ôn không lặp question ID; xử lý pool nhỏ hơn số câu đã chọn.
-- Một theme Blue Box cố định được dùng xuyên suốt; không có bộ chọn theme hoặc layout preference.
+- Một theme Navy Diner cố định được dùng xuyên suốt; không có bộ chọn theme hoặc layout preference.
 - Kiểm tra tải thành công/lỗi/retry, chọn đúng/sai, bỏ qua câu cuối, kết quả, lượt mới và storage lỗi.
 - Dùng được ở 320/360px/desktop, bàn phím, focus, thông báo màn hình và reduced motion.
 - Chạy `node --check app.js`, `node --test tests/app.test.js`, Python unittest discovery, `python3 scripts/build_question_bank.py --check` và `python3 scripts/build_network_question_bank.py --check`.
@@ -133,7 +133,7 @@ Validator phải kiểm tra tổng câu, ID, map 10+7, 300×20, bốn option kh�
 1. Sửa trực tiếp repo trên nhánh hiện tại.
 2. `src/facts.tsv` và `src/ques.md` có schema ổn định, giải thích/nguồn/status.
 3. Generator/validator tái lập được và tests.
-4. Một theme Blue Box thống nhất, không có settings chọn theme.
+4. Một theme Navy Diner thống nhất, không có settings chọn theme.
 5. `docs/PROJECT_PROMPT.md` tái sử dụng, `docs/RESEARCH_NOTES.md`, `docs/CONTENT_AUDIT.md`, README/design notes.
 6. Báo cáo ngắn kết quả kiểm tra và giới hạn cần giảng viên rà soát; không tuyên bố đã xác nhận toàn bộ nếu chưa làm.
 

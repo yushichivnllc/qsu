@@ -81,15 +81,15 @@ Each source anchor carries one of four statuses:
 
 This distinction is intentional. The repository does **not** claim that all 300 anchors have been independently certified by a subject-matter expert. See [`docs/CONTENT_AUDIT.md`](docs/CONTENT_AUDIT.md) for the reverse audit and remaining review work.
 
-## One unified blue-box theme
+## One unified Navy Diner theme
 
 The app has **one fixed theme**, not a theme or layout picker. On the initial screen the header's **Bắt đầu ôn** action leads to the required subject gate; after a subject is chosen it leads to practice setup. There is no `Giao diện` dialog and no `onphong.layout` preference.
 
-The unified **Blue Box** theme uses a saturated blue graph canvas, white dimensional typography with lavender/pink extrusion, yellow accent ribbons, hard offset shadows, clouds/stars and original vector gift-box, network and shield illustrations. The two-subject entry adds custom inline SVG illustrations and local SVG artwork; the quiz uses a focused card layout with clear answer states. The same visual language continues through setup, topics, the quiz and result screens, with single-column mobile and tablet adaptations where needed.
+The unified **Navy Diner** theme uses white paper, a navy grid and checkerboard rails, bold navy typography, hard-edged print borders and original local hand-drawn line illustrations: diner food, networking equipment, and shield/book artwork. The two-subject entry uses landscape artwork for cards and dedicated artwork for the hero; the quiz uses a focused card layout with clear answer states. The same visual language continues through setup, topics, the quiz and result screens, with single-column mobile and tablet adaptations where needed.
 
 Only `styles/sky-study-poster.css` is loaded by `index.html`; the other root CSS files are unreferenced experiments and must not be loaded together. The theme retains keyboard focus, text labels for correct/incorrect states, responsive rules, and `prefers-reduced-motion` support. No additional stylesheet, external font or theme/layout picker is introduced.
 
-The supplied reference image informed the blue grid, white dimensional type, yellow banner, clouds, stars and playful gift-box/mascot composition. The app does not copy the reference's logo, wording or brand identity; all bundled illustrations are original local artwork.
+The supplied reference image informed the navy-and-white checkerboard, grid-lined paper, bold retro typography and hand-drawn diner composition. The app does not copy the reference's logo, wording or brand identity; all bundled illustrations are original local artwork created for this project.
 
 ## Tests and checks
 
@@ -101,9 +101,9 @@ python3 scripts/build_question_bank.py --check
 python3 scripts/build_network_question_bank.py --check
 ```
 
-The tests cover both banks: the GDQP 6,000-item parse and 300×20 grouping, the network 3,000-item parse with exact 200/800/2,000 difficulty totals and 100×30 grouping, both topic maps, distinct options, source statuses, explicit application pairs, sampler uniqueness, malformed-input rejection, the initial subject gate, and the single fixed theme. Current results are **8/8 Node tests** and **10/10 Python tests**, with both generator reproducibility checks and all three jsdom smoke flows passing.
+The tests cover both banks: the GDQP 6,000-item parse and 300×20 grouping, the network 3,000-item parse with exact 200/800/2,000 difficulty totals and 100×30 grouping, both topic maps, distinct options, source statuses, explicit application pairs, sampler uniqueness, malformed-input rejection, the initial subject gate, and the single fixed theme. Current results are **8/8 Node tests** and **10/10 Python tests**, with both generator reproducibility checks passing.
 
-Headless Chromium checks covered 320, 360, 390, 768, 1024 and 1440px: no horizontal or card-internal overflow, all local SVG assets loaded, explicit correct/incorrect states, 100% results, keyboard menu/subject/answer flows and reduced motion. Axe-core WCAG A/AA checks reported zero violations on the initial, practice, topics, wrong-feedback and result screens at 390 and 1440px. Short gate viewports at 1280×720, 1366×768 and 768×720 keep the subject CTA and gate note within the first screen. Structural validation is not proof of academic truth; the remaining content audit still requires subject-matter review.
+Headless Chromium checks for Navy Diner covered 320, 390, 640, 768, 1280 and 1440px: no horizontal overflow, local JPG artwork loaded, answer/result states worked, keyboard menu/subject flows and reduced motion passed. A 30-question keyboard-only quiz reached the result screen, and the 640px reflow viewport (the CSS viewport equivalent of a 1280px desktop at 200% zoom) also passed overflow and axe checks. Axe-core WCAG A/AA checks reported zero violations in the audited gate, setup, quiz, feedback and result states at 390/1440px, plus gate/setup/quiz at 640px. Short gate viewports at 1280×720, 1366×768 and 768×720 keep the subject CTA and gate note within the first screen. Structural validation is not proof of academic truth; the remaining content audit still requires subject-matter review.
 
 ## Reusable prompt and design notes
 
