@@ -1,0 +1,3 @@
+gdqp solver 40.5% longest-is-key 21.0% {'Ghi nhớ': 38.2, 'Nhận diện': 38.4, 'Đảo chiều': 43.1, 'Liên hệ': 44.7, 'Ghép nối': 37.8}
+network solver 32.6% longest-is-key 29.7% {'Ghi nhớ': 27.9, 'Nhận diện': 30.3, 'Đảo chiều': 32.4, 'Liên hệ': 43.0, 'Ghép nối': 29.5}
+os solver 31.3% longest-is-key 28.3% {'Ghi nhớ': 30.0, 'Nhận diện': 30.0, 'Đảo chiều': 28.5, 'Liên hệ': 37.6, 'Ghép nối': 30.5}

@@ -1,0 +1,27 @@
+import chromium from '@sparticuz/chromium';
+import puppeteer from 'puppeteer-core';
+import { serve } from './server.mjs';
+const s = await serve('/home/user/qsu', 8127);
+const browser = await puppeteer.launch({ executablePath: await chromium.executablePath(), args: chromium.args.filter((a) => a !== '--disable-web-security'), headless: 'shell' });
+const page = await browser.newPage();
+await page.setViewport({ width: 390, height: 844 });
+await page.goto('http://127.0.0.1:8127/', { waitUntil: 'networkidle0' });
+const gate = await page.evaluate(() => [...document.querySelectorAll('.subject-card')].map((c) => Math.round(c.getBoundingClientRect().top)));
+await page.click('.subject-card[data-subject="gdqp"]');
+await page.waitForFunction(() => document.getElementById('bankStatus').classList.contains('is-ready'));
+await new Promise((r) => setTimeout(r, 1500));
+await page.click('#startExam');
+await page.waitForSelector('#quiz:not([hidden]) .answer');
+await new Promise((r) => setTimeout(r, 1500));
+const geo = await page.evaluate(() => {
+  const r = (sel) => { const b = document.querySelector(sel).getBoundingClientRect(); return { top: Math.round(b.top), bottom: Math.round(b.bottom), h: Math.round(b.height), w: Math.round(b.width) }; };
+  const small = [...document.querySelectorAll('button, a, input, summary')].filter((el) => el.offsetParent !== null).map((el) => { const b = el.getBoundingClientRect(); return { t: (el.id || el.className || el.textContent).toString().slice(0, 30), w: Math.round(b.width), h: Math.round(b.height) }; }).filter((x) => x.w < 44 || x.h < 44);
+  const fonts = [...document.querySelectorAll('#quiz *, .site-header *')].filter((e) => e.childNodes.length && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())).map((e) => parseFloat(getComputedStyle(e).fontSize));
+  return { header: r('.site-header'), quizHeading: r('.quiz-heading'), question: r('#questionText'), answers: [...document.querySelectorAll('#answers .answer')].map((a) => Math.round(a.getBoundingClientRect().bottom)), vh: innerHeight, scrollY: Math.round(scrollY), smallTargets: small, minFontPx: Math.min(...fonts), under12: fonts.filter((f) => f < 12).length, total: fonts.length };
+});
+console.log(JSON.stringify({ gateCardTops390: gate, ...geo }));
+await page.setViewport({ width: 1440, height: 900 });
+await page.goto('http://127.0.0.1:8127/', { waitUntil: 'networkidle0' });
+const gateFonts = await page.evaluate(() => { const f = [...document.querySelectorAll('body *')].filter((e) => e.offsetParent !== null && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())).map((e) => parseFloat(getComputedStyle(e).fontSize)); return { min: Math.min(...f), under12: f.filter((x) => x < 12).length, total: f.length }; });
+console.log(JSON.stringify({ gateFonts }));
+await browser.close(); s.close();
