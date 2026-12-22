@@ -41,15 +41,15 @@ This is a draft, not an effective replacement for TT05/2020 or a school's assign
 ## User journey
 
 1. See the required subject gate first: Mạng máy tính tổng (môn 01), GDQP-AN (môn 02) or Nguyên lý hệ điều hành (môn 03). Hero, source note, practice, topic browser and quiz are hidden, and no bank request is made.
-2. Choose a subject. Only then show the Navy Diner canvas and load that subject's bank; use **Đổi môn** to return to the gate.
+2. Choose a subject. Only then show the study screens and load that subject's bank; use **Đổi môn** to return to the gate.
 3. Pick both modules, HP I, HP II, or the two network/OS modules as applicable; optionally open the subject's topic browser and search/filter it.
 4. Choose 30, 50, 60, or 100 questions. Topic pools draw variants if the requested round exceeds the number of anchors.
 5. Answer each question once, see a text-labelled correct/incorrect state plus explanation and source, or skip.
-6. Review the result, replay the current selection, or return to setup. Use the same Navy Diner theme throughout; there is no theme switch or saved layout preference.
+6. Review the result: wrong and skipped questions with their explanations, replay only those, start a new round, or return to setup. Browser Back moves between screens and an unfinished round can be resumed. The same theme is used throughout; there is no theme switch or saved layout preference.
 
 ## One unified theme
 
-- **Navy Diner:** white paper, a navy grid and checkerboard rails, bold navy typography, hard-edged print borders and original local hand-drawn line illustrations of diner food, networking equipment, shield/book artwork and an OS kernel/process diagram. Landscape illustrations are used for subject cards and modules, with dedicated hero artwork; tablet and mobile layouts adapt responsively. The quiz uses a focused card layout with clear answer states. Only broad visual cues are adapted; the reference logo, wording and brand identity are not copied.
+- **Lưới pixel (pixel grid):** black canvas, 1px-grid poster cells, blocky inline-SVG pixel art, dot-matrix marks and 0-radius components. One accent per subject: lime (Network), violet (GDQP-AN), yellow (OS). Handjet for display, Be Vietnam Pro for text, both self-hosted. Correct/wrong states use colour, border style and a text label. Tokens and component specs: `audit/07B_DESIGN_SYSTEM.md`. Only abstract features of the reference image are adapted; its logo, wording and identity are not copied.
 
 The single structural stylesheet is `styles/sky-study-poster.css`. It retains semantic controls, visible focus, text labels for answer states, responsive rules, and reduced-motion support.
 
@@ -66,8 +66,9 @@ Important invariants:
 - A question locks after one selection. Score increments at most once; skip increments separately.
 - Session size is bounded by distinct Markdown question items in the chosen pool; no duplicate question IDs occur in one session.
 - Progress uses a non-zero denominator and reaches 100% on completion.
-- Focus moves to the question at launch and subsequent questions; reduced-motion settings are honored.
-- The document keeps the fixed `data-theme="poster"` implementation identifier for compatibility; the visual theme is Navy Diner. No layout preference is read or written; only optional study statistics use local storage.
+- Focus moves to the question at launch and subsequent questions, and to the next-question button after answering; reduced-motion settings are honored.
+- Replaying missed questions never changes saved statistics. Back/Forward only switch screens; in-page links add no history entries. A round lives in memory and is lost on reload.
+- The document keeps the fixed `data-theme="poster"` implementation identifier for compatibility; the visual theme is the pixel grid. No layout preference is read or written; only optional study statistics use local storage.
 
 ## Reverse failure analysis
 

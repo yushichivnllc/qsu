@@ -3,17 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#073b8f">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
   <meta name="description" content="Ôn tập Nguyên lý hệ điều hành, Mạng máy tính tổng và Giáo dục quốc phòng và an ninh với câu hỏi có giải thích và nguồn, theo lựa chọn môn của bạn.">
   <title>Ôn Phòng — Học vui, nhớ dai</title>
-  <link rel="preload" as="image" href="assets/poster-hero-diner.jpg?v=navy-diner-1">
-  <link rel="stylesheet" href="styles/sky-study-poster.css?v=navy-diner-1">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/handjet-vietnamese-600.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/handjet-latin-600.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/be-vietnam-pro-vietnamese-400.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/be-vietnam-pro-latin-400.woff2" crossorigin>
+  <link rel="stylesheet" href="styles/sky-study-poster.css?v=pixel-grid-1">
 </head>
 <body class="subject-pending">
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="violet-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9D62FF"/><stop offset="1" stop-color="#CB98FF"/></linearGradient></defs>
+    <symbol id="glyph-a" viewBox="0 0 34 27"><circle cx="3" cy="3" r="3"/><circle cx="10" cy="3" r="3"/><circle cx="17" cy="3" r="3"/><circle cx="24" cy="3" r="3"/><circle cx="31" cy="3" r="3"/><circle cx="3" cy="10" r="3"/><circle cx="10" cy="10" r="3"/><circle cx="17" cy="10" r="3"/><circle cx="31" cy="10" r="3"/><circle cx="3" cy="17" r="3"/><circle cx="17" cy="17" r="3"/><circle cx="31" cy="17" r="3"/><circle cx="3" cy="24" r="3"/><circle cx="10" cy="24" r="3"/><circle cx="24" cy="24" r="3"/><circle cx="31" cy="24" r="3"/></symbol>
+    <symbol id="glyph-b" viewBox="0 0 34 27"><circle cx="3" cy="3" r="3"/><circle cx="10" cy="3" r="3"/><circle cx="17" cy="3" r="3"/><circle cx="24" cy="3" r="3"/><circle cx="31" cy="3" r="3"/><circle cx="3" cy="10" r="3"/><circle cx="10" cy="10" r="3"/><circle cx="17" cy="10" r="3"/><circle cx="3" cy="17" r="3"/><circle cx="10" cy="17" r="3"/><circle cx="17" cy="17" r="3"/><circle cx="24" cy="17" r="3"/><circle cx="31" cy="17" r="3"/><circle cx="10" cy="24" r="3"/></symbol>
+    <symbol id="glyph-c" viewBox="0 0 34 27"><circle cx="3" cy="3" r="3"/><circle cx="10" cy="3" r="3"/><circle cx="17" cy="3" r="3"/><circle cx="24" cy="3" r="3"/><circle cx="31" cy="3" r="3"/><circle cx="3" cy="10" r="3"/><circle cx="24" cy="10" r="3"/><circle cx="3" cy="17" r="3"/><circle cx="17" cy="17" r="3"/><circle cx="24" cy="17" r="3"/><circle cx="31" cy="17" r="3"/><circle cx="10" cy="24" r="3"/><circle cx="17" cy="24" r="3"/><circle cx="31" cy="24" r="3"/></symbol>
+    <symbol id="icon-network" viewBox="0 0 10 8"><path fill="currentColor" d="M0 0h2v1h-2zM8 0h2v1h-2zM0 1h2v1h-2zM8 1h2v1h-2zM2 2h1v1h-1zM7 2h1v1h-1zM3 3h1v1h-1zM6 3h1v1h-1zM3 4h1v1h-1zM6 4h1v1h-1zM2 5h1v1h-1zM7 5h1v1h-1zM0 6h2v1h-2zM8 6h2v1h-2zM0 7h2v1h-2zM8 7h2v1h-2z"/><path style="fill:var(--px-2)" d="M4 3h2v1h-2zM4 4h2v1h-2z"/></symbol>
+    <symbol id="icon-gdqp" viewBox="0 0 10 8"><path fill="currentColor" d="M0 0h10v1h-10zM0 1h4v1h-4zM6 1h4v1h-4zM0 2h1v1h-1zM9 2h1v1h-1zM0 3h3v1h-3zM7 3h3v1h-3zM0 4h2v1h-2zM4 4h2v1h-2zM8 4h2v1h-2zM1 5h8v1h-8zM2 6h6v1h-6zM4 7h2v1h-2z"/><path style="fill:var(--px-2)" d="M4 1h2v1h-2zM1 2h8v1h-8zM3 3h4v1h-4zM2 4h2v1h-2zM6 4h2v1h-2z"/></symbol>
+    <symbol id="icon-os" viewBox="0 0 10 8"><path fill="currentColor" d="M2 0h1v1h-1zM4 0h2v1h-2zM7 0h1v1h-1zM1 1h8v1h-8zM0 2h2v1h-2zM8 2h2v1h-2zM1 3h1v1h-1zM3 3h4v1h-4zM8 3h1v1h-1zM1 4h1v1h-1zM3 4h4v1h-4zM8 4h1v1h-1zM0 5h2v1h-2zM8 5h2v1h-2zM1 6h8v1h-8zM2 7h1v1h-1zM4 7h2v1h-2zM7 7h1v1h-1z"/><path style="fill:var(--px-2)" d="M2 2h6v1h-6zM2 3h1v1h-1zM7 3h1v1h-1zM2 4h1v1h-1zM7 4h1v1h-1zM2 5h6v1h-6z"/></symbol>
+  </svg>
   <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
   <header class="site-header">
     <a class="brand" href="#home">
-      <span class="brand-mark" aria-hidden="true">✦</span>
+      <svg class="brand-mark" viewBox="0 0 34 27" aria-hidden="true" focusable="false"><use href="#glyph-a"/></svg>
       <span class="brand-name">ÔN PHÒNG<small>HỌC VUI · NHỚ DAI</small></span>
     </a>
     <nav class="main-nav" id="mainNav" aria-label="Điều hướng chính">
@@ -22,77 +35,83 @@
       <a href="#source-note">Nguồn</a>
     </nav>
     <div class="header-actions">
+      <span class="header-subject" id="headerSubject"></span>
       <a class="header-cta" href="#practice">Bắt đầu ôn <span aria-hidden="true">→</span></a>
     </div>
     <button class="menu-toggle" id="menuToggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="mainNav">☰</button>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <span class="anchor-target" id="home" aria-hidden="true"></span>
 
     <section class="subject-gate page-section" id="subjectGate" aria-labelledby="subjectGateTitle">
-      <div class="gate-doodles" aria-hidden="true">
-        <svg class="gate-doodle gate-bolt gate-bolt-left" viewBox="0 0 100 140" focusable="false">
-          <path d="M58 4 18 76h30l-8 60 52-82H60Z" fill="none" stroke="#073b8f" stroke-width="4" stroke-linejoin="round"/>
-        </svg>
-        <svg class="gate-doodle gate-spark" viewBox="0 0 100 100" focusable="false">
-          <path d="M50 4 61 36 96 50 61 64 50 96 39 64 4 50 39 36Z" fill="none" stroke="#073b8f" stroke-width="4" stroke-linejoin="round"/>
-        </svg>
-        <svg class="gate-doodle gate-flower" viewBox="0 0 100 100" focusable="false">
-          <path d="M18 18h64v64H18z" fill="none" stroke="#073b8f" stroke-width="3"/>
-          <path d="M42 4h16v92H42zM4 42h92v16H4z" fill="none" stroke="#073b8f" stroke-width="3"/>
-        </svg>
-        <svg class="gate-doodle gate-cloud gate-cloud-one" viewBox="0 0 180 100" focusable="false">
-          <path d="M0 72C36 22 70 96 112 42 140 8 160 22 180 34V100H0Z" fill="none" stroke="#073b8f" stroke-width="4" stroke-linejoin="round"/>
-          <path d="M132 16 138 30 152 36 138 42 132 56 126 42 112 36 126 30Z" fill="none" stroke="#073b8f" stroke-width="3"/>
-        </svg>
-        <svg class="gate-doodle gate-cloud gate-cloud-two" viewBox="0 0 180 100" focusable="false">
-          <path d="M12 20h156v60H12z" fill="none" stroke="#073b8f" stroke-width="4"/>
-        </svg>
-      </div>
-      <div class="subject-gate-heading">
-        <p class="section-kicker"><span>01</span> CHỌN MÔN HỌC</p>
-        <h2 id="subjectGateTitle" tabindex="-1">Bạn muốn ôn môn nào?</h2>
-        <p>Chọn một môn để mở phần ôn tiếp theo. Ngân hàng câu hỏi chỉ được tải sau khi bạn chọn.</p>
-      </div>
-      <div class="subject-gate-steps" aria-label="Các bước ôn tập"><span class="is-current">01 · Chọn môn</span><span>02 · Ôn tập</span><span>03 · Nhớ lâu</span></div>
-      <div class="subject-grid" role="group" aria-label="Chọn môn học">
+      <div class="poster-grid">
+        <div class="poster-cell cell-lime" aria-hidden="true"><svg class="pixel-art" viewBox="0 0 6 5" preserveAspectRatio="xMinYMin slice" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#C8F401" d="M0 0h4v1h-4zM0 1h6v1h-6zM0 2h1v1h-1zM4 2h2v1h-2zM0 3h2v1h-2zM5 3h1v1h-1zM2 4h4v1h-4z"/></svg><svg class="cell-glyph" viewBox="0 0 34 27" aria-hidden="true" focusable="false"><use href="#glyph-b"/></svg></div>
+        <div class="poster-cell cell-grid" aria-hidden="true"></div>
+        <div class="poster-cell cell-violet" aria-hidden="true"><svg class="pixel-art" viewBox="0 0 4 4" preserveAspectRatio="xMinYMin slice" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="url(#violet-fade)" d="M0 0h1v1h-1zM3 0h1v1h-1zM1 1h1v1h-1zM0 2h4v1h-4zM0 3h4v1h-4z"/></svg></div>
+        <div class="poster-cell subject-gate-heading">
+          <p class="section-kicker"><span>01</span> Chọn môn học</p>
+          <h1 id="subjectGateTitle" tabindex="-1">Bạn muốn ôn môn nào?</h1>
+          <p>Chọn một môn để mở phần ôn tiếp theo. Ngân hàng câu hỏi chỉ được tải sau khi bạn chọn.</p>
+        </div>
+        <div class="poster-cell cell-stat">
+          <p><b>15.000</b><span>biến thể câu hỏi</span><small>từ 600 ý kiến thức nền</small></p>
+          <svg class="cell-glyph" viewBox="0 0 34 27" aria-hidden="true" focusable="false"><use href="#glyph-c"/></svg>
+        </div>
+        <div class="subject-grid" role="group" aria-label="Chọn môn học">
         <button class="subject-card subject-card-network" type="button" data-subject="network" aria-pressed="false">
-          <span class="subject-card-visual" aria-hidden="true"><img src="assets/poster-network-wide-diner.jpg?v=navy-diner-1" alt="" loading="lazy" decoding="async"></span>
-          <span class="subject-card-number" aria-hidden="true">01</span>
-          <span class="subject-card-copy"><small>MẠNG MÁY TÍNH TỔNG</small><strong>Mạng máy tính<br>tổng</strong><span class="subject-card-description">Từ OSI, IP đến DNS, HTTP và bảo mật.</span><span class="subject-card-stat">3.000 biến thể · 10 chủ đề</span></span>
-          <span class="subject-card-action">Bắt đầu ôn <b aria-hidden="true">→</b></span>
+          <span class="subject-card-visual" aria-hidden="true">
+            <svg class="subject-icon" focusable="false"><use href="#icon-network"/></svg>
+            <svg class="subject-glyph" viewBox="0 0 34 27" aria-hidden="true" focusable="false"><use href="#glyph-a"/></svg>
+          </span>
+          <span class="subject-card-body">
+            <span class="subject-card-number">Môn 01</span>
+            <span class="subject-card-copy"><strong>Mạng máy tính tổng</strong><span class="subject-card-description">Từ OSI, IP đến DNS, HTTP và bảo mật.</span><span class="subject-card-stat">3.000 biến thể · 10 chủ đề</span></span>
+            <span class="subject-card-action">Bắt đầu ôn <b aria-hidden="true">→</b></span>
+          </span>
         </button>
         <button class="subject-card subject-card-gdqp" type="button" data-subject="gdqp" aria-pressed="false">
-          <span class="subject-card-visual" aria-hidden="true"><img src="assets/poster-gdqp-wide-diner.jpg?v=navy-diner-1" alt="" loading="lazy" decoding="async"></span>
-          <span class="subject-card-number" aria-hidden="true">02</span>
-          <span class="subject-card-copy"><small>GDQP-AN</small><strong>Giáo dục quốc phòng<br>và an ninh</strong><span class="subject-card-description">Hai học phần với nguồn và ghi chú rõ ràng.</span><span class="subject-card-stat">6.000 biến thể · 17 chủ đề</span></span>
-          <span class="subject-card-action">Bắt đầu ôn <b aria-hidden="true">→</b></span>
+          <span class="subject-card-visual" aria-hidden="true">
+            <svg class="subject-icon" focusable="false"><use href="#icon-gdqp"/></svg>
+            <svg class="subject-glyph" viewBox="0 0 34 27" aria-hidden="true" focusable="false"><use href="#glyph-b"/></svg>
+          </span>
+          <span class="subject-card-body">
+            <span class="subject-card-number">Môn 02</span>
+            <span class="subject-card-copy"><strong>Giáo dục quốc phòng và an ninh</strong><span class="subject-card-description">Hai học phần với nguồn và ghi chú rõ ràng.</span><span class="subject-card-stat">6.000 biến thể · 17 chủ đề · theo dự thảo</span></span>
+            <span class="subject-card-action">Bắt đầu ôn <b aria-hidden="true">→</b></span>
+          </span>
         </button>
         <button class="subject-card subject-card-os" type="button" data-subject="os" aria-pressed="false">
-          <span class="subject-card-visual" aria-hidden="true"><img src="assets/poster-os.svg" alt="" loading="lazy" decoding="async"></span>
-          <span class="subject-card-number" aria-hidden="true">03</span>
-          <span class="subject-card-copy"><small>NGUYÊN LÝ HỆ ĐIỀU HÀNH</small><strong>Nguyên lý hệ<br>điều hành</strong><span class="subject-card-description">Tiến trình, bộ nhớ, file system và kernel.</span><span class="subject-card-stat">6.000 biến thể · 10 chủ đề</span></span>
-          <span class="subject-card-action">Bắt đầu ôn <b aria-hidden="true">→</b></span>
+          <span class="subject-card-visual" aria-hidden="true">
+            <svg class="subject-icon" focusable="false"><use href="#icon-os"/></svg>
+            <svg class="subject-glyph" viewBox="0 0 34 27" aria-hidden="true" focusable="false"><use href="#glyph-c"/></svg>
+          </span>
+          <span class="subject-card-body">
+            <span class="subject-card-number">Môn 03</span>
+            <span class="subject-card-copy"><strong>Nguyên lý hệ điều hành</strong><span class="subject-card-description">Tiến trình, bộ nhớ, file system và kernel.</span><span class="subject-card-stat">6.000 biến thể · 10 chủ đề</span></span>
+            <span class="subject-card-action">Bắt đầu ôn <b aria-hidden="true">→</b></span>
+          </span>
         </button>
+        </div>
+        <div class="poster-cell cell-side">
+          <ol class="subject-gate-steps" aria-label="Các bước ôn tập"><li class="is-current" aria-current="step">01 · Chọn môn</li><li>02 · Ôn tập</li><li>03 · Nhớ lâu</li></ol>
+          <p class="subject-gate-note" id="gateStatus"><span aria-hidden="true">✓</span> Chưa chọn môn — phần ôn tập đang được ẩn.</p>
+          <div class="cell-glow" aria-hidden="true"><svg class="pixel-art" viewBox="0 0 6 4" preserveAspectRatio="xMinYMin slice" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#FFFF01" d="M1 0h2v1h-2zM5 0h1v1h-1zM0 1h2v1h-2zM5 1h1v1h-1zM0 2h1v1h-1zM4 2h1v1h-1zM0 3h6v1h-6z"/></svg></div>
+        </div>
       </div>
-      <p class="subject-gate-note" id="gateStatus" role="status"><span aria-hidden="true">✓</span> Chưa chọn môn — phần ôn tập đang được ẩn.</p>
     </section>
 
     <section class="poster-hero page-section" id="hero" aria-labelledby="heroTitle" hidden>
       <div class="poster-copy">
         <p class="poster-kicker"><span class="poster-vol">VOL. 01</span><span id="heroKickerSubject">GDQP-AN · 2026</span></p>
-        <h1 id="heroTitle">HỌC VUI.<br><span>NHỚ DAI.</span></h1>
-        <p class="poster-hand" aria-hidden="true">mỗi ngày một chút</p>
-        <p class="poster-sub" id="heroSubjectDescription">Một trang mỗi ngày.<br>Một nguồn rõ ràng.</p>
-        <a class="hero-search" href="#practice">
-          <span class="hero-search-label">BẮT ĐẦU</span>
-          <span class="hero-search-text" id="heroCtaText">Chọn một lượt ôn</span>
-          <span class="hero-search-icon" aria-hidden="true">↗</span>
-        </a>
+        <h1 id="heroTitle">HỌC VUI. <span>NHỚ DAI.</span></h1>
+        <p class="poster-sub" id="heroSubjectDescription">Một trang mỗi ngày. Một nguồn rõ ràng.</p>
         <p class="poster-proof"><b id="questionCountIntro">3</b><span id="heroProofText"> môn học · chọn môn để bắt đầu</span></p>
       </div>
-      <div class="poster-art" aria-hidden="true"><img class="poster-photo" id="heroImage" src="assets/poster-hero-diner.jpg?v=navy-diner-1" alt="" fetchpriority="high" decoding="async"><span class="poster-art-badge">HỌC THEO NHỊP CỦA BẠN <b>↗</b></span></div>
+      <div class="poster-art" aria-hidden="true">
+        <div class="art-icon"><svg class="hero-icon hero-icon-network" focusable="false"><use href="#icon-network"/></svg><svg class="hero-icon hero-icon-gdqp" focusable="false"><use href="#icon-gdqp"/></svg><svg class="hero-icon hero-icon-os" focusable="false"><use href="#icon-os"/></svg></div>
+        <div class="art-blocks"><svg class="pixel-art" viewBox="0 0 6 5" preserveAspectRatio="xMinYMin slice" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 0h2v1h-2zM2 1h2v1h-2zM0 2h2v1h-2zM0 3h1v1h-1zM4 3h2v1h-2zM0 4h6v1h-6z"/></svg><svg class="cell-glyph" viewBox="0 0 34 27" aria-hidden="true" focusable="false"><use href="#glyph-c"/></svg></div>
+      </div>
     </section>
 
     <p class="draft-notice page-section" id="source-note" role="note" hidden><span class="notice-icon" aria-hidden="true">i</span><span><strong id="sourceNoticeTitle">Lưu ý nguồn:</strong> <span id="sourceNoticeBody">Hãy chọn môn để xem lưu ý nguồn và bắt đầu ôn tập.</span></span></p>
@@ -101,64 +120,57 @@
       <div class="section-heading practice-heading">
         <div class="practice-intro">
           <p class="section-kicker"><span>01</span><span id="practiceKickerText">CHỌN HỌC PHẦN</span></p>
-          <h2 id="practiceTitle">Trang bạn muốn ôn.</h2>
+          <h2 id="practiceTitle" tabindex="-1">Trang bạn muốn ôn.</h2>
           <p class="section-lede">Chọn một học phần, rồi chọn nhịp học của bạn.</p>
         </div>
         <div class="practice-heading-actions">
-          <button class="text-button change-subject" id="changeSubject" type="button">← Đổi môn</button>
+          <button class="text-button change-subject" id="changeSubject" type="button"><span aria-hidden="true">←</span> Đổi môn</button>
           <div class="loading-badge" id="bankStatus" role="status" aria-live="polite"><span class="status-light" aria-hidden="true"></span><span>Chưa chọn môn</span></div>
         </div>
       </div>
 
       <div class="module-grid" role="group" aria-label="Chọn học phần">
         <button class="module-card module-card-all is-active" type="button" data-module="all" aria-pressed="true">
-          <span class="module-art" aria-hidden="true"><img src="assets/poster-gdqp-wide-diner.jpg?v=navy-diner-1" alt="" loading="lazy" decoding="async"></span>
           <span class="module-topline"><span class="module-number">I+II</span><span class="module-tag">DỰ THẢO 2026</span></span>
           <span class="module-copy"><small class="module-kicker">HỌC PHẦN I + II</small><strong>Cả hai học phần</strong><small>Ôn tổng hợp · 300 ý nền</small></span>
-          <span class="module-card-foot"><span class="module-brand">ÔN PHÒNG<small>GDQP-AN</small></span><span class="module-action"><b id="countAll">6.000 câu</b><span class="module-go">Chọn</span></span></span>
+          <span class="module-card-foot"><b id="countAll">6.000 câu</b><span class="module-go">Chọn</span></span>
         </button>
         <button class="module-card module-card-one" type="button" data-module="hp1" aria-pressed="false">
-          <span class="module-art" aria-hidden="true"><img src="assets/poster-gdqp-wide-diner.jpg?v=navy-diner-1" alt="" loading="lazy" decoding="async"></span>
           <span class="module-topline"><span class="module-number">I</span><span class="module-tag">DỰ THẢO 2026</span></span>
           <span class="module-copy"><small class="module-kicker">HỌC PHẦN I</small><strong>Đường lối QP &amp; AN</strong><small>10 chủ đề · 48 giờ*</small></span>
-          <span class="module-card-foot"><span class="module-brand">ÔN PHÒNG<small>GDQP-AN</small></span><span class="module-action"><b id="countHp1">3.600 câu</b><span class="module-go">Chọn</span></span></span>
+          <span class="module-card-foot"><b id="countHp1">3.600 câu</b><span class="module-go">Chọn</span></span>
         </button>
         <button class="module-card module-card-two" type="button" data-module="hp2" aria-pressed="false">
-          <span class="module-art" aria-hidden="true"><img src="assets/poster-gdqp-wide-diner.jpg?v=navy-diner-1" alt="" loading="lazy" decoding="async"></span>
           <span class="module-topline"><span class="module-number">II</span><span class="module-tag">DỰ THẢO 2026</span></span>
           <span class="module-copy"><small class="module-kicker">HỌC PHẦN II</small><strong>Công tác QP &amp; AN</strong><small>7 chủ đề · 33 giờ*</small></span>
-          <span class="module-card-foot"><span class="module-brand">ÔN PHÒNG<small>GDQP-AN</small></span><span class="module-action"><b id="countHp2">2.400 câu</b><span class="module-go">Chọn</span></span></span>
+          <span class="module-card-foot"><b id="countHp2">2.400 câu</b><span class="module-go">Chọn</span></span>
         </button>
         <button class="module-card module-card-net-one" type="button" data-module="net1" aria-pressed="false" hidden>
-          <span class="module-art" aria-hidden="true"><img src="assets/poster-network-wide-diner.jpg?v=navy-diner-1" alt="" loading="lazy" decoding="async"></span>
-          <span class="module-topline"><span class="module-number">1</span><span class="module-tag">MẠNG · 1.500 CÂU</span></span>
+          <span class="module-topline"><span class="module-number">1</span><span class="module-tag">MẠNG</span></span>
           <span class="module-copy"><small class="module-kicker">HỌC PHẦN 1</small><strong>Nền tảng &amp; hạ tầng</strong><small>5 chủ đề · Mạng máy tính</small></span>
-          <span class="module-card-foot"><span class="module-brand">ÔN PHÒNG<small>MẠNG MÁY TÍNH</small></span><span class="module-action"><b id="countNet1">1.500 câu</b><span class="module-go">Chọn</span></span></span>
+          <span class="module-card-foot"><b id="countNet1">1.500 câu</b><span class="module-go">Chọn</span></span>
         </button>
         <button class="module-card module-card-net-two" type="button" data-module="net2" aria-pressed="false" hidden>
-          <span class="module-art" aria-hidden="true"><img src="assets/poster-network-wide-diner.jpg?v=navy-diner-1" alt="" loading="lazy" decoding="async"></span>
-          <span class="module-topline"><span class="module-number">2</span><span class="module-tag">MẠNG · 1.500 CÂU</span></span>
+          <span class="module-topline"><span class="module-number">2</span><span class="module-tag">MẠNG</span></span>
           <span class="module-copy"><small class="module-kicker">HỌC PHẦN 2</small><strong>Dịch vụ &amp; an toàn</strong><small>5 chủ đề · Mạng máy tính</small></span>
-          <span class="module-card-foot"><span class="module-brand">ÔN PHÒNG<small>MẠNG MÁY TÍNH</small></span><span class="module-action"><b id="countNet2">1.500 câu</b><span class="module-go">Chọn</span></span></span>
+          <span class="module-card-foot"><b id="countNet2">1.500 câu</b><span class="module-go">Chọn</span></span>
         </button>
         <button class="module-card module-card-os-one" type="button" data-module="os1" aria-pressed="false" hidden>
-          <span class="module-art" aria-hidden="true"><img src="assets/poster-os.svg" alt="" loading="lazy" decoding="async"></span>
-          <span class="module-topline"><span class="module-number">1</span><span class="module-tag">HỆ ĐIỀU HÀNH · 3.000 CÂU</span></span>
+          <span class="module-topline"><span class="module-number">1</span><span class="module-tag">HỆ ĐIỀU HÀNH</span></span>
           <span class="module-copy"><small class="module-kicker">HỌC PHẦN 1</small><strong>Tiến trình &amp; bộ nhớ</strong><small>5 chủ đề · Nguyên lý hệ điều hành</small></span>
-          <span class="module-card-foot"><span class="module-brand">ÔN PHÒNG<small>HỆ ĐIỀU HÀNH</small></span><span class="module-action"><b id="countOs1">3.000 câu</b><span class="module-go">Chọn</span></span></span>
+          <span class="module-card-foot"><b id="countOs1">3.000 câu</b><span class="module-go">Chọn</span></span>
         </button>
         <button class="module-card module-card-os-two" type="button" data-module="os2" aria-pressed="false" hidden>
-          <span class="module-art" aria-hidden="true"><img src="assets/poster-os.svg" alt="" loading="lazy" decoding="async"></span>
-          <span class="module-topline"><span class="module-number">2</span><span class="module-tag">HỆ ĐIỀU HÀNH · 3.000 CÂU</span></span>
+          <span class="module-topline"><span class="module-number">2</span><span class="module-tag">HỆ ĐIỀU HÀNH</span></span>
           <span class="module-copy"><small class="module-kicker">HỌC PHẦN 2</small><strong>File system &amp; kernel</strong><small>5 chủ đề · Nguyên lý hệ điều hành</small></span>
-          <span class="module-card-foot"><span class="module-brand">ÔN PHÒNG<small>HỆ ĐIỀU HÀNH</small></span><span class="module-action"><b id="countOs2">3.000 câu</b><span class="module-go">Chọn</span></span></span>
+          <span class="module-card-foot"><b id="countOs2">3.000 câu</b><span class="module-go">Chọn</span></span>
         </button>
       </div>
       <p class="draft-footnote" id="draftFootnote">* Thời lượng và tên chủ đề theo dự thảo, không phải khẳng định về chương trình đang áp dụng.</p>
 
       <div class="practice-controls">
         <div class="control-block">
-          <div class="control-label"><span class="control-icon" aria-hidden="true">◷</span><span><b>Độ dài lượt ôn</b><small>Chọn nhịp học phù hợp với bạn</small></span></div>
+          <div class="control-label"><svg class="control-icon" viewBox="0 0 34 27" aria-hidden="true" focusable="false"><use href="#glyph-a"/></svg><span><b>Độ dài lượt ôn</b><small>Chọn nhịp học phù hợp với bạn</small></span></div>
           <div class="mode-options" role="group" aria-label="Số câu trong lượt ôn">
             <button class="mode-option" type="button" data-count="30" aria-pressed="false"><b>30</b><small>gọn</small></button>
             <button class="mode-option is-active" type="button" data-count="50" aria-pressed="true"><b>50</b><small>vừa đủ</small></button>
@@ -169,9 +181,10 @@
         <div class="setup-actions">
           <p class="selection-summary" id="selectionSummary">Hãy chọn môn trước khi ôn</p>
           <button class="button button-dark start-button" id="startExam" type="button" disabled aria-busy="true">Chọn môn để bắt đầu</button>
-          <p class="setup-note" id="setupNote">Mỗi câu có đáp án, giải thích và nguồn</p>
+          <button class="button button-outline resume-button" id="resumeBtn" type="button" hidden>Tiếp tục lượt đang làm</button>
         </div>
       </div>
+      <p class="setup-note" id="setupNote">Mỗi câu có đáp án, giải thích và nguồn</p>
       <p class="setup-error" id="setupError" role="alert" hidden></p>
     </section>
 
@@ -181,55 +194,60 @@
         <details class="topic-picker">
           <summary>
             <span class="topic-summary-copy"><strong id="topicSummaryTitle">Danh sách 17 chủ đề</strong><small id="topicSummarySubtitle">Tìm hoặc chọn nội dung bạn cần</small></span>
-            <span class="topic-summary-icon" aria-hidden="true">⌕</span>
+            <span class="topic-summary-icon" aria-hidden="true"></span>
           </summary>
           <div class="topic-picker-content">
             <div class="topic-filter-row">
-              <div class="topic-toolbar"><span id="topicResultCount">0 chủ đề</span><button id="clearTopic" type="button" class="text-button" hidden>Xóa chọn chủ đề ×</button></div>
-              <label class="search-field"><span class="sr-only">Tìm chủ đề</span><span aria-hidden="true">⌕</span><input id="topicSearch" type="search" placeholder="Tìm theo tên chủ đề…" autocomplete="off"></label>
+              <label class="search-field"><span class="sr-only">Tìm chủ đề</span><span aria-hidden="true">⌕</span><input id="topicSearch" type="search" placeholder="Tìm chủ đề, có dấu hoặc không dấu…" autocomplete="off"></label>
+              <div class="topic-toolbar"><span id="topicResultCount" role="status">0 chủ đề</span><button id="clearTopic" type="button" class="text-button" hidden>Xóa chọn chủ đề ×</button></div>
             </div>
-            <div class="topic-grid" id="topicGrid" aria-live="polite"></div>
+            <div class="topic-grid" id="topicGrid"></div>
+            <div class="topic-empty" id="topicEmpty" hidden><p>Không có chủ đề khớp với từ khóa.</p><button class="button button-outline" id="clearSearch" type="button">Xóa tìm kiếm</button></div>
             <p class="curriculum-note" id="curriculumNote"><span aria-hidden="true">i</span> Map 10+7 theo dự thảo MOET 11/2026; không dùng làm quy định đang hiệu lực. <a href="docs/RESEARCH_NOTES.md">Xem ghi chú nguồn</a>.</p>
           </div>
         </details>
       </div>
     </section>
 
-    <section class="quiz-section" id="quiz" aria-labelledby="quizTitle" hidden>
+    <section class="quiz-section page-section" id="quiz" aria-labelledby="quizTitle" hidden>
       <div class="quiz-heading">
         <button class="back-to-setup" id="changeMode" type="button"><span aria-hidden="true">←</span> Cài đặt lượt ôn</button>
-        <div class="quiz-heading-copy"><p class="section-kicker">PHÒNG ÔN</p><h2 id="quizTitle">Cùng bắt đầu nhé!</h2><p id="quizSubtitle">Đọc câu hỏi, chọn đáp án, rồi xem phần giải thích và nguồn.</p></div>
-        <div class="progress-widget" aria-label="Tiến độ lượt ôn"><div class="progress-ring" id="progressRing"><span id="progressPct">0%</span></div><small>TIẾN ĐỘ</small></div>
+        <div class="quiz-heading-copy"><p class="section-kicker">PHÒNG ÔN</p><h1 id="quizTitle">Cùng bắt đầu nhé!</h1><p id="quizSubtitle">Đọc câu hỏi, chọn đáp án, rồi xem phần giải thích và nguồn.</p></div>
+        <div class="progress-widget" role="group" aria-label="Tiến độ lượt ôn"><div class="progress-ring" id="progressRing"><span id="progressPct">0%</span></div><small>TIẾN ĐỘ</small></div>
       </div>
       <div class="quiz-layout" id="quizLayout">
-        <article class="quiz-panel">
+        <article class="quiz-panel" id="quizPanel">
           <div class="quiz-meta"><div class="quiz-tags"><span class="quiz-tag" id="quizModule">HỌC PHẦN I</span><span class="quiz-tag tag-muted" id="quizTopic">CHỦ ĐỀ 01</span></div><div class="question-counter" id="questionNumber">CÂU 01 / 50</div></div>
           <div class="quiz-progress-track" aria-hidden="true"><span id="trackFill"></span></div>
           <div class="question-type-row"><span class="question-type" id="questionType">GHI NHỚ</span><span class="question-type question-difficulty" id="questionDifficulty"></span><span class="source-note" id="sourceNote"></span></div>
-          <h3 id="questionText" tabindex="-1">Đang chuẩn bị câu hỏi…</h3>
+          <h2 id="questionText" tabindex="-1">Đang chuẩn bị câu hỏi…</h2>
           <div class="answers" id="answers" role="group" aria-label="Các phương án trả lời"></div>
-          <div class="explanation" id="explanation" role="status" aria-live="polite" hidden></div>
+          <div class="explanation" id="explanation" role="status" aria-live="polite"></div>
           <div class="quiz-footer"><button class="text-button skip-button" id="skipBtn" type="button">Bỏ qua câu này <span aria-hidden="true">↷</span></button><button class="button button-dark next-button" id="nextBtn" type="button" disabled>Chọn một đáp án <span aria-hidden="true">→</span></button></div>
         </article>
-        <aside class="quiz-side-note"><span class="side-note-mark" aria-hidden="true">✦</span><b>Đừng vội đoán.</b><p>Thử nhớ lại ý chính trước, rồi đọc giải thích và đối chiếu nguồn.</p><div class="side-note-counter"><span id="sideQuestionCount">50 câu trong lượt</span></div></aside>
+        <aside class="quiz-side-note"><svg class="side-note-mark" viewBox="0 0 34 27" aria-hidden="true" focusable="false"><use href="#glyph-b"/></svg><b>Đừng vội đoán.</b><p>Thử nhớ lại ý chính trước, rồi đọc giải thích và đối chiếu nguồn.</p><p class="live-score" id="liveScore">Đúng 0 · Sai 0 · Bỏ qua 0</p><div class="side-note-counter"><span id="sideQuestionCount">50 câu trong lượt</span></div><p class="kbd-hint">Phím <kbd>1</kbd>–<kbd>4</kbd> hoặc <kbd>A</kbd>–<kbd>D</kbd> để chọn, <kbd>Enter</kbd> để sang câu.</p></aside>
       </div>
-      <article class="result-panel" id="resultPanel" hidden aria-live="polite" tabindex="-1">
-        <div class="result-mark" aria-hidden="true">✓</div>
-        <p class="section-kicker">LƯỢT ÔN ĐÃ HOÀN TẤT</p><h3 id="resultTitle">Làm tốt lắm!</h3><p id="resultCopy"></p>
-        <div class="result-stats"><div><b id="resultPercent">0%</b><small>ĐIỂM ĐÚNG</small></div><div><b id="resultCorrect">0/0</b><small>TRẢ LỜI ĐÚNG</small></div><div><b id="resultSkipped">0</b><small>ĐÃ BỎ QUA</small></div></div>
-        <div class="result-actions"><button class="button button-dark" id="again" type="button">Làm lượt mới <span aria-hidden="true">↻</span></button><button class="button button-outline" id="reviewSetup" type="button">Đổi chủ đề</button></div>
+      <article class="result-panel" id="resultPanel" hidden tabindex="-1" aria-labelledby="resultTitle" aria-describedby="resultCopy">
+        <div class="result-art" aria-hidden="true"><svg class="pixel-art" viewBox="0 0 6 5" preserveAspectRatio="xMinYMin slice" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#C8F401" d="M4 0h2v1h-2zM2 1h2v1h-2zM0 2h2v1h-2zM0 3h1v1h-1zM4 3h2v1h-2zM0 4h6v1h-6z"/></svg><svg class="pixel-art" viewBox="0 0 4 4" preserveAspectRatio="xMinYMin slice" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="url(#violet-fade)" d="M0 0h1v1h-1zM3 0h1v1h-1zM1 1h1v1h-1zM0 2h4v1h-4zM0 3h4v1h-4z"/></svg><svg class="pixel-art" viewBox="0 0 6 4" preserveAspectRatio="xMinYMin slice" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#FFFF01" d="M1 0h2v1h-2zM5 0h1v1h-1zM0 1h2v1h-2zM5 1h1v1h-1zM0 2h1v1h-1zM4 2h1v1h-1zM0 3h6v1h-6z"/></svg></div>
+        <div class="result-body">
+          <p class="section-kicker">LƯỢT ÔN ĐÃ HOÀN TẤT</p><h2 id="resultTitle">Làm tốt lắm!</h2><p id="resultCopy"></p>
+          <div class="result-stats"><div><b id="resultPercent">0%</b><small>ĐIỂM ĐÚNG</small></div><div><b id="resultCorrect">0/0</b><small>TRẢ LỜI ĐÚNG</small></div><div><b id="resultSkipped">0</b><small>ĐÃ BỎ QUA</small></div></div>
+          <div class="result-actions"><button class="button button-dark" id="again" type="button">Làm lượt mới <span aria-hidden="true">↻</span></button><button class="button button-outline" id="retryWrong" type="button" hidden>Ôn lại câu sai</button><button class="button button-outline" id="reviewSetup" type="button">Đổi chủ đề</button></div>
+          <div class="review" id="reviewBlock" hidden><h3>Xem lại câu sai và câu bỏ qua</h3><div id="reviewList"></div></div>
+        </div>
       </article>
     </section>
   </main>
 
   <footer class="site-footer page-section">
-    <a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">✦</span><span class="brand-name">ÔN PHÒNG<small>HỌC VUI · NHỚ DAI</small></span></a>
+    <a class="brand footer-brand" href="#home"><svg class="brand-mark" viewBox="0 0 34 27" aria-hidden="true" focusable="false"><use href="#glyph-a"/></svg><span class="brand-name">ÔN PHÒNG<small>HỌC VUI · NHỚ DAI</small></span></a>
     <p>Chọn môn → chọn phần → trả lời → đọc giải thích và nguồn.<br>Học liệu ôn tập, hãy đối chiếu với đề cương của trường.</p>
     <a href="#home" class="to-top">Lên đầu trang ↑</a>
   </footer>
+  <div class="footer-glow" aria-hidden="true"><svg class="glow-blocks glow-left" viewBox="0 0 6 4" preserveAspectRatio="xMinYMin slice" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#FFFF01" d="M1 0h2v1h-2zM5 0h1v1h-1zM0 1h2v1h-2zM5 1h1v1h-1zM0 2h1v1h-1zM4 2h1v1h-1zM0 3h6v1h-6z"/></svg><svg class="glow-blocks glow-right" viewBox="0 0 4 4" preserveAspectRatio="xMinYMin slice" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="url(#violet-fade)" d="M0 0h1v1h-1zM3 0h1v1h-1zM1 1h1v1h-1zM0 2h4v1h-4zM0 3h4v1h-4z"/></svg></div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=navy-diner-1" defer></script>
+  <script src="app.js?v=pixel-grid-1" defer></script>
 </body>
 </html>

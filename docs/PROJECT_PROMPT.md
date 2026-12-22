@@ -53,17 +53,17 @@ Map chính xác phải lấy từ PDF dự thảo, Điều 8:
 
 ### 4. Phân tích ảnh và thiết kế một theme thống nhất
 
-Đọc `[REF_IMAGE]` trước khi thiết kế. Ảnh tham chiếu dùng trong dự án này có nền trắng với lưới navy, checkerboard navy–trắng, typography navy đậm và minh họa nét mực retro. Chỉ chuyển tinh thần thị giác: bảng màu navy–trắng, lưới giấy, viền in cứng và minh họa tay vẽ local. Không sao chép logo, chữ hoặc nhận diện thương hiệu chính xác.
+Đọc `[REF_IMAGE]` trước khi thiết kế. Ảnh tham chiếu dùng trong dự án này có nền đen, poster chia ô lưới 1px, pixel art khối lớn, chữ pixel/dot-matrix và màu nhấn neon (lime, tím, vàng). Chỉ chuyển các đặc điểm trừu tượng đó; không sao chép logo, chữ hoặc nhận diện thương hiệu.
 
-Gộp mọi theme thành **một theme Navy Diner duy nhất**, không tạo settings **Giao diện** và không lưu lựa chọn layout:
+Gộp mọi theme thành **một theme Lưới pixel duy nhất**, không tạo settings **Giao diện** và không lưu lựa chọn layout:
 
-- Nền trắng với lưới navy và checkerboard, chữ navy lớn, card/viền in cứng và các chi tiết hình khối.
-- Minh họa burger–fries–đồ uống, mạng, khiên–sách và sơ đồ kernel/tiến trình OS nguyên bản; ảnh rộng cho card/module, ảnh riêng cho hero; CTA dẫn thẳng tới phần luyện tập.
-- Subject gate, hero, setup, topics, quiz, kết quả và footer dùng chung ngôn ngữ thị giác; hero chuyển một cột ở tablet khi cần để không cắt minh họa.
+- Nền đen, ô lưới 1px, card/nút vuông góc (radius 0), mỗi môn một màu nhấn: mạng lime, GDQP-AN tím, hệ điều hành vàng.
+- Pixel art và dấu chấm vẽ bằng SVG inline; font tiêu đề Handjet, font chữ Be Vietnam Pro, tự host (subset Việt + Latin).
+- Subject gate, hero, setup, topics, quiz, kết quả và footer dùng chung ngôn ngữ thị giác; token và quy cách component theo `audit/07B_DESIGN_SYSTEM.md`.
 
 Yêu cầu kỹ thuật:
 
-- Giữ mã định danh `data-theme="poster"` cố định trên `html` để tương thích; theme thị giác hiện tại là Navy Diner. Không đọc/ghi `onphong.layout` và không tạo dialog chọn theme.
+- Giữ mã định danh `data-theme="poster"` cố định trên `html` để tương thích; theme thị giác hiện tại là Lưới pixel. Không đọc/ghi `onphong.layout` và không tạo dialog chọn theme.
 - Chỉ nạp một stylesheet chính; không tải đồng loạt các CSS thực nghiệm gây xung đột cascade.
 - Giữ focus bàn phím, nhãn đúng/sai bằng chữ, responsive 320/360px, reduced motion và tương phản trong theme thống nhất.
 - Dùng ảnh/font local nếu có; không phụ thuộc dịch vụ ngoài khi không cần.
@@ -124,7 +124,7 @@ Validator phải kiểm tra tổng câu, ID, map 10+7, 300×20, bốn option kh�
 - App tải/parse đúng 6.000 item GDQP, 3.000 item mạng và 6.000 item OS; mỗi item có giải thích, nguồn và trạng thái nguồn.
 - Hai học phần GDQP và đủ 17 chủ đề, cùng hai module mạng/hai module OS và đủ 10 chủ đề mỗi môn, có thể lọc; HP I 3.600/HP II 2.400; map khớp nguồn; mạng giữ 200/800/2.000 và OS giữ 400/2.000/3.600 theo độ khó.
 - Lượt ôn không lặp question ID; xử lý pool nhỏ hơn số câu đã chọn.
-- Một theme Navy Diner cố định được dùng xuyên suốt; không có bộ chọn theme hoặc layout preference.
+- Một theme Lưới pixel cố định được dùng xuyên suốt; không có bộ chọn theme hoặc layout preference.
 - Kiểm tra tải thành công/lỗi/retry, chọn đúng/sai, bỏ qua câu cuối, kết quả, lượt mới và storage lỗi.
 - Dùng được ở 320/360px/desktop, bàn phím, focus, thông báo màn hình và reduced motion.
 - Chạy `node --check app.js`, `node --test tests/app.test.js`, Python unittest discovery, và cả ba lệnh `python3 scripts/build_question_bank.py --check`, `python3 scripts/build_network_question_bank.py --check`, `python3 scripts/build_os_question_bank.py --check`.
@@ -135,7 +135,7 @@ Validator phải kiểm tra tổng câu, ID, map 10+7, 300×20, bốn option kh�
 1. Sửa trực tiếp repo trên nhánh hiện tại.
 2. `src/facts.tsv`, `src/network-facts.tsv`, `src/os-facts.tsv` và các Markdown tương ứng có schema ổn định, giải thích/nguồn/status.
 3. Ba generator/validator tái lập được và tests.
-4. Một theme Navy Diner thống nhất, không có settings chọn theme.
+4. Một theme Lưới pixel thống nhất, không có settings chọn theme.
 5. `docs/PROJECT_PROMPT.md` tái sử dụng, `docs/RESEARCH_NOTES.md`, `docs/CONTENT_AUDIT.md`, README/design notes.
 6. Báo cáo ngắn kết quả kiểm tra và giới hạn cần giảng viên rà soát; không tuyên bố đã xác nhận toàn bộ nếu chưa làm.
 

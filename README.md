@@ -102,15 +102,20 @@ Each source anchor carries one of four statuses:
 
 This distinction is intentional. The repository does **not** claim that all 300 anchors have been independently certified by a subject-matter expert. See [`docs/CONTENT_AUDIT.md`](docs/CONTENT_AUDIT.md) for the reverse audit and remaining review work.
 
-## One unified Navy Diner theme
+## One unified theme: Lưới pixel
 
 The app has **one fixed theme**, not a theme or layout picker. On the initial screen the header's **Bắt đầu ôn** action leads to the required subject gate; after a subject is chosen it leads to practice setup. There is no `Giao diện` dialog and no `onphong.layout` preference.
 
-The unified **Navy Diner** theme uses white paper, a navy grid and checkerboard rails, bold navy typography, hard-edged print borders and original local hand-drawn line illustrations: diner food, networking equipment, shield/book artwork, and an OS kernel/process diagram. The three-subject entry uses landscape artwork for cards and dedicated artwork for the hero; the quiz uses a focused card layout with clear answer states. The same visual language continues through setup, topics, the quiz and result screens, with single-column mobile and tablet adaptations where needed.
+**Lưới pixel** (pixel grid) is a black poster built from 1px grid cells, blocky pixel art, dot-matrix marks and square components, with one accent per subject (lime: Network, violet: GDQP-AN, yellow: Operating Systems). All artwork is inline SVG; no raster images are loaded. Two fonts are self-hosted in `assets/fonts/` with their SIL OFL licences: Handjet for display text and Be Vietnam Pro for body text (Vietnamese and Latin subsets). Tokens and component rules come from [`audit/07B_DESIGN_SYSTEM.md`](audit/07B_DESIGN_SYSTEM.md). The supplied reference image informed only abstract features; its logo, wording and identity are not copied.
 
-Only `styles/sky-study-poster.css` is loaded by `index.html`; the other root CSS files are unreferenced experiments and must not be loaded together. The theme retains keyboard focus, text labels for correct/incorrect states, responsive rules, and `prefers-reduced-motion` support. No additional stylesheet, external font or theme/layout picker is introduced.
+Interaction notes:
 
-The supplied reference image informed the navy-and-white checkerboard, grid-lined paper, bold retro typography and hand-drawn diner composition. The app does not copy the reference's logo, wording or brand identity; all bundled illustrations are original local artwork created for this project.
+- Keys 1–4 or A–D answer; Enter continues. Focus moves to the next control after each answer.
+- Browser Back/Forward move between the subject gate, setup and quiz; an unfinished round can be resumed (not after a page reload).
+- The result screen lists wrong and skipped questions and can replay just those. Replays do not change saved statistics.
+- Topic search ignores Vietnamese diacritics.
+
+Only `styles/sky-study-poster.css` (historical file name) is loaded by `index.html`; the other root CSS files are unreferenced experiments and must not be loaded together. The page requests no external fonts or stylesheets.
 
 ## Tests and checks
 
@@ -123,9 +128,9 @@ python3 scripts/build_network_question_bank.py --check
 python3 scripts/build_os_question_bank.py --check
 ```
 
-The tests cover all three banks: the GDQP 6,000-item parse and 300×20 grouping; the network 3,000-item parse with exact 200/800/2,000 difficulty totals and 100×30 grouping; and the OS 6,000-item parse with exact 400/2,000/3,600 difficulty totals and 200×30 grouping. They also cover all topic maps, distinct options, source statuses, explicit application pairs, sampler uniqueness, malformed-input rejection, the initial three-subject gate, and the single fixed theme. Current results are **10/10 Node tests** and **16/16 Python tests**, with all three generator reproducibility checks passing.
+The tests cover all three banks: the GDQP 6,000-item parse and 300×20 grouping; the network 3,000-item parse with exact 200/800/2,000 difficulty totals and 100×30 grouping; and the OS 6,000-item parse with exact 400/2,000/3,600 difficulty totals and 200×30 grouping. They also cover all topic maps, distinct options, source statuses, explicit application pairs, sampler uniqueness, malformed-input rejection, the initial three-subject gate, and the single fixed theme. Current results are **12/12 Node tests** and **16/16 Python tests**, with all three generator reproducibility checks passing.
 
-Headless Chromium checks for Navy Diner covered the three-subject gate at 320, 390, 640, 768, 1280 and 1440px, OS setup at 390/1440px and OS quiz/feedback at 390px: no horizontal overflow, local JPG/SVG artwork loaded, answer/result states worked, subject switching and reduced-motion mode passed without runtime/request errors. A 30-question keyboard-only OS quiz reached the result screen. The 640px reflow viewport (the CSS viewport equivalent of a 1280px desktop at 200% zoom) also passed overflow and axe checks. Axe-core WCAG A/AA reported zero violations in the audited gate/setup/quiz states at 390/1440px and gate/setup/quiz at 640px. Short gate viewports at 1280×720, 1366×768 and 768×720 keep the subject CTA and gate note within the first screen. Structural validation is not proof of academic truth; the remaining content audit still requires subject-matter review, including the 200 OS study anchors.
+Headless Chromium checks for the pixel-grid theme covered: no horizontal overflow at 320, 360, 390, 640, 768, 1024 and 1440px on gate, setup, quiz and feedback for all three subjects; the gate's subject buttons and note fit the first screen at 1440×900, 1366×768, 1280×720, 768×720 and 390×844; keyboard, Back/Forward, resume, replay and reduced-motion flows without runtime errors; and no axe-core violations (WCAG 2.2 A/AA and best practices) on gate, setup, quiz and feedback at 390/1440px and on the result screen at 1280px. These checks do not replace testing with screen readers and real devices. Structural validation is not proof of academic truth; the remaining content audit still requires subject-matter review, including the 200 OS study anchors.
 
 ## Reusable prompt and design notes
 
