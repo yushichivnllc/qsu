@@ -4,6 +4,8 @@ Mục tiêu của audit không phải chỉ kiểm tra Markdown parse được. 
 
 ## 1. Các lỗi đã tìm và cách khắc phục
 
+> Bảng là nhật ký cộng dồn. Các dòng về map HP II, phòng thủ dân sự, tiềm lực địa phương và Luật 116 mô tả lần dựng HP II theo dự thảo; ngày 22/12/2026 HP II đã được dựng lại theo đề cương ôn tập (dòng “HP II soạn theo dự thảo…”).
+
 | Rủi ro | Bằng chứng tìm thấy | Khắc phục trong repo | Kiểm tra còn lại |
 |---|---|---|---|
 | Map cũ không khớp lựa chọn dự thảo | HP I cũ có 11 bài; HP II cũ có môi trường/giao thông | Đổi map sang 10+7 theo Điều 8 dự thảo; loại `hp1-11` khỏi `TOPICS` | Kiểm tra thông tư ban hành trước khi dùng chính thức |
@@ -16,6 +18,9 @@ Mục tiêu của audit không phải chỉ kiểm tra Markdown parse được. 
 | Đảo chiều không một–một | Nhãn cũ có thể trùng hoặc mô tả quá rộng | Nhãn trong từng chủ đề được validator yêu cầu duy nhất; reverse options lấy từ cùng chủ đề | Kiểm tra thủ công các định nghĩa chuyên ngành |
 | Biến thể chỉ đổi lời dẫn | Template cũ lặp | Giữ mô hình 300×20 nhưng công khai rõ; thêm kiểm tra trùng stem, đủ bốn option, đủ 20 biến thể/ý nền | Đây vẫn là biến thể luyện tập, không phải 6.000 sự kiện độc lập |
 | OS trùng stem do dùng lại scenario/nhãn | Validator phát hiện các stem trùng giữa *Aging*/*Starvation* và hai nhãn *Contiguous allocation* | Tách scenario của *Aging*, đổi nhãn file allocation thành *Contiguous file allocation*, sinh lại và kiểm tra đủ 6.000 stem riêng | Giảng viên OS rà soát ngữ nghĩa 200 ý nền và tính không mơ hồ của các biến thể |
+| HP II soạn theo dự thảo không khớp đề cương người học | Đề cương 7 bài theo TT 05/2020, bài 3–4 là môi trường và giao thông | Thay 120 ý HP II bằng 296 ý, mỗi ý một dòng đề cương; trạng thái `syllabus` | Xác nhận trường dùng đề cương này; đối chiếu văn bản gốc |
+| Phương án nhiễu cũng đúng | Vài dòng đề cương trong cùng bài gần nghĩa nhau (ví dụ xử lý cuộc gọi giả danh và kiểm chứng trước khi chuyển tiền) | `CONFUSABLE_LABELS`: không đặt các cặp này làm nhiễu cho nhau | Rà thủ công, chưa chứng minh đã hết |
+| Đề cương dẫn văn bản đã thay | Trang 11 dẫn NĐ 15/2020 | Giải thích và nguồn ghi thêm NĐ 174/2026 | Kiểm tra các dẫn chiếu khác |
 | Nhiều theme làm giao diện phân mảnh | Settings cũ có nhiều palette/layout | Gộp thành một theme Lưới pixel thống nhất (nền đen, ô lưới, pixel art SVG, font tự host) và structural CSS | Đã kiểm tra bằng Chromium headless 320–1440px gồm reflow 640px, bàn phím, reduced motion và axe-core; còn đối chiếu nội dung học thuật |
 
 ## 2. Reverse audit cho từng dạng câu
@@ -48,10 +53,10 @@ Mục tiêu của audit không phải chỉ kiểm tra Markdown parse được. 
 
 `scripts/build_question_bank.py --check` kiểm tra:
 
-- đúng 6.000 block và ID liên tục;
-- đúng 300 nhóm ý nền × 20;
-- đúng 17 chủ đề theo map 10+7 và phân bổ HP I 3.600/HP II 2.400;
-- đúng 1.200 câu mỗi dạng;
+- đúng 9.520 block và ID liên tục;
+- đúng 476 nhóm ý nền × 20;
+- đúng 17 chủ đề theo map 10+7 và phân bổ HP I 3.600/HP II 5.920;
+- đúng 1.904 câu mỗi dạng;
 - bốn lựa chọn theo đúng thứ tự A–D, không trùng, đáp án hợp lệ;
 - giải thích, reference và `source_status` không rỗng;
 - stem không trùng nguyên văn;
@@ -62,11 +67,11 @@ Mục tiêu của audit không phải chỉ kiểm tra Markdown parse được. 
 
 **Validator không thể chứng minh:** đáp án học thuật đúng, nguồn có còn hiệu lực, một tình huống chỉ có một cách hiểu, hoặc một câu không có hai đáp án hợp lý. Những hạn chế này được ghi rõ trong UI/README thay vì che đi.
 
-Kiểm thử tự động hiện tại gồm **16/16 Node**, **16/16 Python** và ba generator `--check`. Chromium đã kiểm tra cả ba môn trên mọi màn (chọn môn, giới thiệu, Học, Flashcard, cài đặt, phản hồi, kết quả) từ 320 đến 1440px: không tràn ngang, axe-core báo 0 vi phạm tại 390 và 1440px; luồng bàn phím, Back/Forward, reduced motion, lưu trữ bị chặn và tải lỗi rồi thử lại đều đạt. Đây là kiểm thử tự động, không thay thế rà soát học thuật hay kiểm tra trực quan thủ công.
+Kiểm thử tự động hiện tại gồm **17/17 Node**, **19/19 Python** và ba generator `--check`. Chromium đã kiểm tra cả ba môn trên mọi màn (chọn môn, giới thiệu, Học, Flashcard, cài đặt, phản hồi, kết quả) từ 320 đến 1440px: không tràn ngang, axe-core báo 0 vi phạm tại 390 và 1440px; luồng bàn phím, Back/Forward, reduced motion, lưu trữ bị chặn và tải lỗi rồi thử lại đều đạt. Đây là kiểm thử tự động, không thay thế rà soát học thuật hay kiểm tra trực quan thủ công.
 
 ## 4. Công việc còn cần trước khi dùng làm đề thi chính thức
 
-1. Giảng viên/người biên soạn GDQP-AN rà soát toàn bộ **239 ý nền `review`**, ưu tiên các câu về đường lối, lịch sử, biển đảo, dân tộc/tôn giáo và danh dự nhân phẩm.
+1. Giảng viên/người biên soạn GDQP-AN rà soát **166 ý nền `review`** (HP I, ưu tiên đường lối, lịch sử, biển đảo) và **296 ý `syllabus`** (HP II, ưu tiên số liệu, dẫn chiếu luật, giải thích và tình huống).
 2. Đối chiếu bản hợp nhất hiện hành của Hiến pháp, các luật được nhắc trong reference cũ; không suy ra hiệu lực từ snippet tìm kiếm.
 3. Đọc lại PDF Luật 116 bằng bản in/scan rõ hơn trước khi trích nguyên văn các đoạn OCR chưa rõ.
 4. Kiểm tra thông tư MOET cuối cùng và đề cương của từng cơ sở đào tạo; cập nhật map nếu văn bản ban hành khác dự thảo.

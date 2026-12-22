@@ -1,6 +1,6 @@
 # Ghi chú nghiên cứu — Ôn Phòng / GDQP-AN
 
-**Mốc nghiên cứu:** 18/12/2026 (UTC). Tài liệu này ghi lại những gì nguồn đã đọc hỗ trợ; không phải ý kiến pháp lý và không thay đề cương của cơ sở đào tạo.
+**Mốc nghiên cứu:** 18/12/2026 (UTC); Học phần II dựng lại ngày 22/12/2026 (mục 3.3). Tài liệu này ghi lại những gì nguồn đã đọc hỗ trợ; không phải ý kiến pháp lý và không thay đề cương của cơ sở đào tạo.
 
 ## 1. Ảnh tham chiếu và hướng thị giác
 
@@ -16,9 +16,9 @@ Trước thay đổi, app là static HTML/CSS/JS, map cũ có 18 bài (HP I 11 b
 
 Sau thay đổi:
 
-- Map là **10 chủ đề HP I + 7 chủ đề HP II**, đúng bảng Điều 8 của dự thảo.
-- `courses/gdqp/facts.tsv` có 300 dòng nguồn, 7 cột, gồm reference và `source_status`.
-- `courses/gdqp/ques.md` được sinh lại: 6.000 biến thể, 300 nhóm × 20, HP I 3.600/HP II 2.400.
+- Map là **10 chủ đề HP I** theo bảng Điều 8 của dự thảo và **7 bài HP II** theo TT 05/2020 (mục 3.3).
+- `courses/gdqp/facts.tsv` có 476 dòng nguồn (HP I 180, HP II 296), 7 cột, gồm reference và `source_status`.
+- `courses/gdqp/ques.md` được sinh lại: 9.520 biến thể, 476 nhóm × 20, HP I 3.600/HP II 5.920.
 - Parser của app kiểm tra đủ 17 chủ đề, trạng thái nguồn, bốn lựa chọn và phân bổ câu.
 - `data-theme="poster"` được giữ cố định; không đọc/ghi `onphong.layout` và không có settings chọn theme.
 - Câu liên hệ dùng cặp `nhãn — nội dung` để giảm trường hợp nhiều nguyên tắc đúng cùng lúc; validator kiểm tra định dạng này.
@@ -42,7 +42,7 @@ Kết luận từ PDF dự thảo, đã đối chiếu các chunk Điều 2–8:
 
 ### 3.2 Map 10+7 dùng trong app
 
-| HP | Mục | Nội dung theo dự thảo | Giờ nội dung* | Ý nền | Biến thể |
+| HP | Mục | Nội dung (HP I: dự thảo; HP II: TT 05/2020) | Giờ/tiết* | Ý nền | Biến thể |
 |---|---:|---|---:|---:|---:|
 | I | 1 | Đối tượng, nhiệm vụ, phương pháp nghiên cứu môn học | 2 | 19 | 380 |
 | I | 2 | Quan điểm cơ bản của chủ nghĩa Mác – Lênin, tư tưởng Hồ Chí Minh về chiến tranh, quân đội và bảo vệ Tổ quốc | 5 | 17 | 340 |
@@ -54,15 +54,30 @@ Kết luận từ PDF dự thảo, đã đối chiếu các chunk Điều 2–8:
 | I | 8 | Xây dựng và bảo vệ chủ quyền biển, đảo, biên giới quốc gia trong tình hình mới | 5 | 16 | 320 |
 | I | 9 | Xây dựng lực lượng dân quân tự vệ, lực lượng dự bị động viên và động viên quốc phòng, an ninh | 4 | 16 | 320 |
 | I | 10 | Xây dựng phong trào toàn dân bảo vệ an ninh Tổ quốc | 4 | 22 | 440 |
-| II | 1 | Phòng, chống chiến lược “diễn biến hòa bình”, bạo loạn lật đổ của các thế lực thù địch đối với cách mạng Việt Nam | 6 | 18 | 360 |
-| II | 2 | Đấu tranh phòng, chống các thế lực thù địch lợi dụng vấn đề dân tộc, tôn giáo chống phá cách mạng Việt Nam | 4 | 17 | 340 |
-| II | 3 | Một số nội dung cơ bản của Luật Phòng thủ dân sự và kỹ năng thiết yếu trước các tình huống khẩn cấp | 4 | 18 | 360 |
-| II | 4 | Xây dựng tiềm lực chính trị, tinh thần, kinh tế – xã hội trong khu vực phòng thủ địa phương | 4 | 16 | 320 |
-| II | 5 | Phòng, chống một số loại tội phạm xâm hại danh dự, nhân phẩm của người khác | 4 | 17 | 340 |
-| II | 6 | An toàn thông tin và phòng, chống vi phạm pháp luật trên không gian mạng | 4 | 17 | 340 |
-| II | 7 | An ninh phi truyền thống và các mối đe dọa an ninh phi truyền thống ở Việt Nam | 4 | 17 | 340 |
+| II | 1 | Phòng, chống chiến lược “diễn biến hòa bình”, bạo loạn lật đổ của các thế lực thù địch đối với cách mạng Việt Nam | 4 | 30 | 600 |
+| II | 2 | Một số nội dung cơ bản về dân tộc, tôn giáo, đấu tranh phòng chống các thế lực thù địch lợi dụng vấn đề dân tộc, tôn giáo chống phá cách mạng Việt Nam | 6 | 41 | 820 |
+| II | 3 | Phòng, chống vi phạm pháp luật về bảo vệ môi trường | 4 | 47 | 940 |
+| II | 4 | Phòng, chống vi phạm pháp luật về bảo đảm trật tự an toàn giao thông | 4 | 47 | 940 |
+| II | 5 | Phòng, chống một số loại tội phạm xâm hại danh dự, nhân phẩm của người khác | 4 | 40 | 800 |
+| II | 6 | An toàn thông tin và phòng, chống vi phạm pháp luật trên không gian mạng | 4 | 51 | 1020 |
+| II | 7 | An ninh phi truyền thống và các mối đe dọa an ninh phi truyền thống ở Việt Nam | 4 | 40 | 800 |
 
-\* Các dòng chủ đề nội dung cộng HP I 45 giờ, HP II 30 giờ. Dòng **Cộng** của bảng đã đưa 3 giờ thi/kiểm tra vào cột Lý thuyết: HP I 38 lý thuyết (gồm 3 giờ thi) + 10 thảo luận = 48; HP II 25 lý thuyết (gồm 3 giờ thi) + 8 thảo luận = 33. HP III/IV nằm ngoài phạm vi được yêu cầu và không xuất hiện trong map app.
+\* HP I: giờ theo dự thảo, các dòng nội dung cộng 45 giờ (dòng **Cộng** của bảng đã đưa 3 giờ thi/kiểm tra vào cột Lý thuyết: 38 lý thuyết + 10 thảo luận = 48). HP II: tiết theo TT 05/2020, cộng 30. HP III/IV nằm ngoài phạm vi được yêu cầu và không xuất hiện trong map app.
+
+### 3.3 Học phần II theo đề cương ôn tập (22/12/2026)
+
+Người dùng gửi 18 ảnh đề cương giấy (14 trang, 4 ảnh chụp trùng). Bản chép ở [`sources/gdqp-hp2-de-cuong.md`](sources/gdqp-hp2-de-cuong.md), đã soát lại với ảnh; ảnh gốc không đưa vào repo. Mỗi gạch đầu dòng là một ý nền: 30 + 41 + 47 + 47 + 40 + 51 + 40 = 296.
+
+Giả định (nên xác nhận với trường):
+
+- Trường đang dạy HP II theo đề cương này. 7 bài khớp bảng HP II của TT 05/2020 (đối chiếu bản đăng lại tại <https://gdqpantt.udn.vn/chuong-trinh-dao-tao-giao-duc-quoc-phong-an-ninh/>), không khớp HP II của dự thảo, nên 120 ý nền HP II soạn theo dự thảo được thay toàn bộ; bài 3 và 4 là môi trường và giao thông thay cho phòng thủ dân sự và tiềm lực khu vực phòng thủ. HP I giữ nguyên.
+- Đáp án theo đúng câu chữ đề cương; viết tắt được viết đầy đủ và lỗi đánh máy được sửa trong `facts.tsv`, còn bản chép giữ nguyên và đánh dấu `[sic]`.
+- `source_status=syllabus` nghĩa là theo đề cương, **chưa** đối chiếu từng ý với văn bản gốc. Giải thích và tình huống là phần biên soạn thêm, cũng cần rà soát.
+
+Điểm cần lưu ý khi đối chiếu:
+
+- Đề cương (trang 11) dẫn Nghị định 15/2020/NĐ-CP. Nghị định 174/2026/NĐ-CP đã thay từ 01/07/2026; quy tắc cá nhân chịu một phần hai mức phạt của tổ chức vẫn giữ (khoản 3 Điều 4). Nguồn đã đọc: <https://nhandan.vn/tang-muc-xu-phat-hang-loat-thu-doan-lua-dao-cong-nghe-cao-post973806.html> (bài báo, chưa đọc bản ký).
+- Đề cương viết Viện kiểm sát “kiểm sát việc tuân theo pháp luật, giữ quyền công tố”; Hiến pháp 2013 (Điều 107) viết “thực hành quyền công tố, kiểm sát hoạt động tư pháp”.
 
 ## 4. Nguồn pháp luật đã đọc
 
@@ -72,7 +87,7 @@ Kết luận từ PDF dự thảo, đã đối chiếu các chunk Điều 2–8:
 - PDF: <https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/luat116-2025.pdf>
 - Metadata đã xác nhận: ban hành 10/12/2025, hiệu lực 01/07/2026, người ký Trần Thanh Mẫn.
 - Đã đọc các phần Điều 2, Điều 7–10 và các phần liên quan; OCR của PDF có lỗi, nên chỉ dùng các đoạn đã đối chiếu được. Không dùng các đoạn OCR mơ hồ về lưu trữ/chi nhánh để chốt câu chữ.
-- Các ý nền mới ở `hp2-06` dẫn khoản 1–6 Điều 2, khoản 1 điểm c và khoản 2 điểm g Điều 7, Điều 8–10. Câu về email/mật khẩu/OTP được gắn `practice`, không giả vờ là trích luật.
+- Luật này từng là nguồn của các ý `hp2-06` soạn theo dự thảo; các ý đó đã được thay bằng đề cương (mục 3.3).
 
 ### 4.2 VBHN 132/2026/VBHN-LQ-VPQH — Luật Phòng thủ dân sự
 
@@ -80,6 +95,7 @@ Kết luận từ PDF dự thảo, đã đối chiếu các chunk Điều 2–8:
 - PDF hợp nhất: <https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/9/132-vbhn-vpqh.signed.pdf>
 - Landing xác nhận ngày 18/09/2026, cơ quan Văn phòng Quốc hội, người ký Lê Quang Mạnh. Bản hợp nhất gồm Luật 18/2023/QH15 và các luật sửa đổi 98/2025, 116/2025, 145/2025, 14/2026.
 - Đã đọc các điều liên quan: Điều 1–3 (phạm vi, định nghĩa, nguyên tắc), Điều 6–7 (thông tin, cấp độ), Điều 10 (hành vi bị nghiêm cấm), Điều 12 (kế hoạch), Điều 18–20 (biện pháp, chuẩn bị, thẩm quyền), Điều 32–36 (chỉ đạo, lực lượng, quyền/nghĩa vụ).
+- Không còn ý nền nào dùng nguồn này sau khi HP II được dựng lại.
 - Lưu ý footnote tại Điều 23: cụm “an toàn thông tin,” bị bãi bỏ theo khoản 15 Điều 43 Luật 116/2025 từ 01/07/2026, để lại biện pháp bảo đảm an ninh mạng. Không trích cụm cũ khi viết câu.
 
 ### 4.3 Các nguồn khác
@@ -90,14 +106,16 @@ TT05/2020, Hiến pháp 2013, Luật An ninh quốc gia 2004, Luật Biển Vi�
 
 | Mệnh đề | Nguồn | Trạng thái | Độ chắc chắn | Hành động |
 |---|---|---|---|---|
-| HP I 48 giờ, 10 chủ đề; HP II 33 giờ, 7 chủ đề | PDF dự thảo MOET, Điều 8 | `draft` | Cao với nội dung dự thảo; thấp nếu dùng như quy định hiệu lực | Giữ nhãn dự thảo; kiểm tra thông tư cuối |
+| HP I 48 giờ, 10 chủ đề | PDF dự thảo MOET, Điều 8 | `draft` | Cao với nội dung dự thảo; thấp nếu dùng như quy định hiệu lực | Giữ nhãn dự thảo; kiểm tra thông tư cuối |
 | 177 giờ, một giờ = 50 phút | PDF + thuyết minh dự thảo | `draft` | Cao với dự thảo | Không trình bày là thời lượng đang áp dụng |
-| Định nghĩa/cấp độ phòng thủ dân sự, thẩm quyền cấp 1–3 | VBHN 132, Điều 2, 7, 20 | `law` | Cao với bản đã đọc | Dẫn đúng điều/khoản; kiểm tra bản hợp nhất mới |
-| Khái niệm an ninh mạng, an ninh thông tin mạng, an ninh dữ liệu | Luật 116, Điều 2 | `law` | Cao với phần PDF đã đọc | Đối chiếu OCR trước khi trích nguyên văn |
+| HP II 7 bài, 30 tiết | Bảng HP II của TT 05/2020 (bản đăng lại) và đề cương ôn tập | `syllabus` | Cao về cấu trúc | Đối chiếu đề cương của trường |
+| Nội dung 296 ý HP II | Đề cương ôn tập bản chụp | `syllabus` | Cao về câu chữ đề cương; chưa đối chiếu độc lập về luật | Giảng viên rà soát |
 | Nội dung học thuật/lich sử/đường lối | Giáo trình và đề cương cơ sở | `review` | Chưa đủ để chứng nhận độc lập | Giảng viên rà soát; không tự bịa nguồn |
-| Email lừa đảo, mật khẩu, OTP, ứng phó tài khoản | Khuyến nghị thực hành | `practice` | Hướng dẫn chung | Đối chiếu tài liệu chuyên môn hiện hành |
+| Khuyến nghị thực hành trong HP I | Kinh nghiệm chung | `practice` | Hướng dẫn chung | Đối chiếu tài liệu chuyên môn hiện hành |
 
 ## 6. Tư duy ngược đã áp dụng
+
+(Mục 1–2 và 6 mô tả lần dựng HP II theo dự thảo; phần HP II đó đã được thay theo mục 3.3.)
 
 1. **Câu sai đáp án:** thay map cũ, bỏ HP I bài 11 và hai chủ đề môi trường/giao thông không còn trong map dự thảo; thay cụm pháp luật mạng cũ bằng Luật 116 và các điều đã đọc.
 2. **Thiếu ý:** bổ sung các ý nền riêng cho phòng thủ dân sự và tiềm lực khu vực phòng thủ địa phương; giữ đủ 17 chủ đề.
@@ -107,7 +125,7 @@ TT05/2020, Hiến pháp 2013, Luật An ninh quốc gia 2004, Luật Biển Vi�
 6. **Ý nền siêu dữ liệu/lệch chủ đề:** thay các câu hỏi lại tên chủ đề bằng nội dung đối tượng, phương pháp, nguyên tắc và điều khoản liên quan; rút các ý an ninh quốc gia khỏi chủ đề nền QP-AN khi không còn bài riêng trong map dự thảo.
 7. **Style chỉ đổi màu:** dùng một bộ token và component stylesheet chung cho toàn bộ setup, quiz và kết quả; kiểm tra `data-theme="poster"` và không tạo preset phụ.
 
-Sau rà soát, `facts.tsv` có **239 `review`, 41 `law`, 13 `draft`, 7 `practice`**. Con số này không phải chứng nhận học thuật; các ý `review` vẫn cần giảng viên/đề cương xác nhận.
+Sau khi dựng lại HP II, `facts.tsv` có **296 `syllabus`** (HP II) và **166 `review`, 12 `draft`, 2 `practice`** (HP I). Con số này không phải chứng nhận học thuật; các ý `review` và `syllabus` vẫn cần giảng viên/đề cương xác nhận.
 
 Chi tiết còn lại và giới hạn được ghi tại [`CONTENT_AUDIT.md`](CONTENT_AUDIT.md).
 
@@ -126,4 +144,4 @@ node --test tests/app.test.js
 python3 -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
-Kết quả cục bộ: validator 6.000 câu GDQP/300 ý nền/17 chủ đề, 3.000 câu mạng/100 ý nền/10 chủ đề và 6.000 câu OS/200 ý nền/10 chủ đề khớp bản tái tạo; **10/10 test Node, 16/16 test Python** và ba generator `--check` đạt. Chromium đã kiểm tra cổng ba môn tại 320/390/640/768/1280/1440px, setup OS tại 390/1440px và quiz/feedback OS tại 390px: không tràn ngang, ảnh JPG/SVG tải đủ, đúng/sai và kết quả hiển thị; chuyển môn OS → mạng → GDQP và reduced motion đạt, không có lỗi runtime/request. Luồng OS 30 câu hoàn toàn bằng bàn phím đã hoàn tất. Reflow 640px tương đương viewport CSS của desktop 1280px ở zoom 200% không tràn ngang và đạt axe. Axe-core WCAG A/AA báo 0 vi phạm ở gate/setup/quiz tại 390/1440px và gate/setup/quiz tại 640px. Ở 1280×720, 1366×768 và 768×720, CTA và ghi chú cổng chọn môn nằm trong màn hình đầu. Vẫn cần rà soát của giảng viên độc lập cho toàn bộ 239 ý nền GDQP `review` và 200 ý nền OS.
+Kết quả cục bộ (lần đầu, trước khi dựng lại HP II): validator 6.000 câu GDQP/300 ý nền/17 chủ đề, 3.000 câu mạng/100 ý nền/10 chủ đề và 6.000 câu OS/200 ý nền/10 chủ đề khớp bản tái tạo; **10/10 test Node, 16/16 test Python** và ba generator `--check` đạt. Chromium đã kiểm tra cổng ba môn tại 320/390/640/768/1280/1440px, setup OS tại 390/1440px và quiz/feedback OS tại 390px: không tràn ngang, ảnh JPG/SVG tải đủ, đúng/sai và kết quả hiển thị; chuyển môn OS → mạng → GDQP và reduced motion đạt, không có lỗi runtime/request. Luồng OS 30 câu hoàn toàn bằng bàn phím đã hoàn tất. Reflow 640px tương đương viewport CSS của desktop 1280px ở zoom 200% không tràn ngang và đạt axe. Axe-core WCAG A/AA báo 0 vi phạm ở gate/setup/quiz tại 390/1440px và gate/setup/quiz tại 640px. Ở 1280×720, 1366×768 và 768×720, CTA và ghi chú cổng chọn môn nằm trong màn hình đầu. Ngày 22/12/2026, sau khi dựng lại HP II: validator GDQP 9.520 câu/476 ý nền/17 chủ đề khớp bản tái tạo; 17/17 test Node và 19/19 test Python đạt; Chromium không thấy tràn ngang hay vi phạm axe ở 320–1440px. Vẫn cần rà soát của giảng viên độc lập cho 166 ý nền HP I `review`, 296 ý `syllabus` và 200 ý nền OS.

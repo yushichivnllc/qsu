@@ -16,11 +16,11 @@ const TOPICS = GDQP_TOPICS;
 const ALL_TOPICS = [...GDQP_TOPICS, ...NETWORK_TOPICS, ...OS_TOPICS];
 
 const THEME_ID = 'poster';
-const STATUS_SHORT = { draft: 'Dự thảo', law: 'Nguồn luật đã đối chiếu', review: 'Cần đề cương xác nhận', practice: 'Hướng dẫn thực hành', study: 'Nội dung ôn tập' };
+const STATUS_SHORT = { draft: 'Dự thảo', law: 'Nguồn luật đã đối chiếu', review: 'Cần đề cương xác nhận', practice: 'Hướng dẫn thực hành', syllabus: 'Theo đề cương ôn tập', study: 'Nội dung ôn tập' };
 const TYPE_ROTATION = ['Ghi nhớ', 'Nhận diện', 'Đảo chiều', 'Liên hệ', 'Ghép nối'];
 const DIFFICULTIES = ['Dễ', 'Trung bình', 'Nâng cao', 'Khó'];
-const EXPECTED_QUESTION_COUNT = 6000;
-const EXPECTED_ANCHOR_COUNT = 300;
+const EXPECTED_QUESTION_COUNT = 9520;
+const EXPECTED_ANCHOR_COUNT = 476;
 const FETCH_TIMEOUT_MS = 60000;
 const REVIEW_MARKER = ' Rà soát từng phương án sai: ';
 const DECK_SIZE = 3000;
@@ -375,7 +375,8 @@ function createTopicCards() {
     top.className = 'topic-card-top';
     const lesson = document.createElement('span');
     lesson.className = 'topic-lesson';
-    lesson.textContent = topic.hours ? `${moduleFor(topic.module).short.toUpperCase()} · CHỦ ĐỀ ${String(topic.lesson).padStart(2, '0')} · ${topic.hours} GIỜ (DỰ THẢO)` : `${moduleFor(topic.module).short.toUpperCase()} · CHỦ ĐỀ ${String(topic.lesson).padStart(2, '0')}`;
+    const owner = moduleFor(topic.module);
+    lesson.textContent = `${owner.short.toUpperCase()} · CHỦ ĐỀ ${String(topic.lesson).padStart(2, '0')}${topic.hours ? ` · ${topic.hours} ${owner.hourUnit.toUpperCase()}` : ''}`;
     top.append(lesson);
 
     const title = document.createElement('strong');
@@ -607,7 +608,7 @@ function chooseAnswer(index) {
   });
 
   const explanation = $('explanation');
-  const heading = textElement('strong', '', isCorrect ? 'Chính xác!' : `Chưa chính xác. Đáp án đúng là ${'ABCD'[question.correct]}) ${question.answers[question.correct]}.`);
+  const heading = textElement('strong', '', isCorrect ? 'Chính xác!' : `Chưa chính xác. Đáp án đúng là ${'ABCD'[question.correct]}) ${question.answers[question.correct].replace(/\.$/, '')}.`);
   explanation.classList.toggle('is-wrong', !isCorrect);
   explanation.replaceChildren(heading, ...explanationNodes(question), referenceNode(question.reference));
   $('quizPanel').classList.add('is-answered');
@@ -715,7 +716,8 @@ async function fetchText(url) {
   const controller = new AbortController();
   const timeout = window.setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
   try {
-    const response = await fetch(url, { signal: controller.signal });
+    // Revalidate: a cached data file from before a deploy would fail the new code's counts.
+    const response = await fetch(url, { signal: controller.signal, cache: 'no-cache' });
     if (!response.ok) throw new Error(`Không tải được ${url} (${response.status}).`);
     return await response.text();
   } catch (error) {
@@ -779,13 +781,17 @@ function buildDeck(questions, size = DECK_SIZE) {
   });
   const groups = [...anchors.values()];
   if (!groups.length) return [];
-  const perType = Math.max(1, Math.floor(size / (groups.length * TYPE_ROTATION.length)));
   const deck = [];
-  for (let pass = 0; pass < perType * TYPE_ROTATION.length; pass++) {
-    groups.forEach((byType, anchorIndex) => {
-      const question = byType[(anchorIndex + pass) % TYPE_ROTATION.length][Math.floor(pass / TYPE_ROTATION.length)];
+  for (let pass = 0; deck.length < size; pass++) {
+    const before = deck.length;
+    // The last round may be short: spread its cards across the whole list, not just the first topics.
+    const count = Math.min(size - deck.length, groups.length);
+    for (let slot = 0; slot < count; slot++) {
+      const anchorIndex = Math.floor((slot * groups.length) / count);
+      const question = groups[anchorIndex][(anchorIndex + pass) % TYPE_ROTATION.length][Math.floor(pass / TYPE_ROTATION.length)];
       if (question) deck.push({ question, round: pass + 1 });
-    });
+    }
+    if (deck.length === before) break;
   }
   return deck;
 }
@@ -809,20 +815,33 @@ function writeStore(key, value) {
   }
 }
 
+// Progress saved before a course rebuilt part of its content must not mark the new items as learned.
 function readProgress(kind, subjectId, field) {
   const saved = readStore(`onphong.${kind}.${subjectId}`);
-  return { [field]: new Set(Array.isArray(saved[field]) ? saved[field] : []), last: typeof saved.last === 'string' ? saved.last : null };
+  let items = Array.isArray(saved[field]) ? saved[field] : [];
+  let last = typeof saved.last === 'string' ? saved.last : null;
+  const revision = SUBJECTS[subjectId] && SUBJECTS[subjectId].progressRevision;
+  if (revision && saved.revision !== revision.id) {
+    const unchanged = kind === 'cards'
+      ? (id) => id <= revision.lastKeptQuestion
+      : (id) => !String(id).startsWith(revision.changedTopicPrefix);
+    items = items.filter(unchanged);
+    if (last && !unchanged(last)) last = null;
+  }
+  return { [field]: new Set(items), last };
 }
+
+const revisionId = (subjectId) => SUBJECTS[subjectId].progressRevision && SUBJECTS[subjectId].progressRevision.id;
 
 const readStudyProgress = (subjectId) => readProgress('study', subjectId, 'done');
 const readCardProgress = (subjectId) => readProgress('cards', subjectId, 'known');
 
 function saveStudyProgress(done, last) {
-  writeStore(`onphong.study.${activeSubject}`, { done: [...done], last });
+  writeStore(`onphong.study.${activeSubject}`, { done: [...done], last, revision: revisionId(activeSubject) });
 }
 
 function saveCardProgress() {
-  writeStore(`onphong.cards.${activeSubject}`, { known: [...cardProgress.known], last: cardProgress.last });
+  writeStore(`onphong.cards.${activeSubject}`, { known: [...cardProgress.known], last: cardProgress.last, revision: revisionId(activeSubject) });
 }
 
 // ---------- Screens ----------
@@ -973,7 +992,7 @@ function renderCourse() {
       row.append(button);
       list.append(row);
     });
-    block.append(textElement('p', 'syllabus-kicker', item.hours ? `${item.short} · ${item.hours} giờ (dự thảo)` : item.short), textElement('h4', '', item.name), list);
+    block.append(textElement('p', 'syllabus-kicker', item.hours ? `${item.short} · ${item.hours} ${item.hourUnit}` : item.short), textElement('h4', '', item.name), list);
     return block;
   }));
 }
@@ -1210,7 +1229,11 @@ async function prepareCards() {
   const subjectId = activeSubject;
   const subject = SUBJECTS[subjectId];
   $('cardsSubject').textContent = subject.short;
-  $('cardsLede').textContent = `${formatNumber(DECK_SIZE)} thẻ = ${formatNumber(subject.anchorCount)} ý kiến thức × ${DECK_SIZE / subject.anchorCount} cách hỏi. Vòng 1 đi qua mọi ý một lần, các vòng sau hỏi lại theo cách khác.`;
+  const forms = DECK_SIZE / subject.anchorCount;
+  const mix = Number.isInteger(forms)
+    ? `${formatNumber(DECK_SIZE)} thẻ = ${formatNumber(subject.anchorCount)} ý kiến thức × ${forms} cách hỏi.`
+    : `${formatNumber(DECK_SIZE)} thẻ từ ${formatNumber(subject.anchorCount)} ý kiến thức, mỗi ý ${Math.floor(forms)}–${Math.ceil(forms)} cách hỏi.`;
+  $('cardsLede').textContent = `${mix} Vòng 1 đi qua mọi ý một lần, các vòng sau hỏi lại theo cách khác.`;
   if (!deckCache.has(subjectId)) {
     setModeStatus('cards', `Đang tạo bộ ${formatNumber(DECK_SIZE)} thẻ…`);
     try {
@@ -1470,6 +1493,6 @@ function initialize() {
 // Export pure parser/sampler functions for the repository's Node tests. The
 // browser initializes only when a document exists.
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { MODULES, TOPICS, GDQP_TOPICS, NETWORK_TOPICS, OS_TOPICS, ALL_TOPICS, SUBJECTS, THEME_ID, DECK_SIZE, parseQuestionBank, validateBank, chooseRoundQuestions, parseFacts, buildDeck, foldText, trimLead, splitExplanation };
+  module.exports = { MODULES, TOPICS, GDQP_TOPICS, NETWORK_TOPICS, OS_TOPICS, ALL_TOPICS, SUBJECTS, THEME_ID, DECK_SIZE, parseQuestionBank, validateBank, chooseRoundQuestions, parseFacts, buildDeck, foldText, trimLead, splitExplanation, readCardProgress, readStudyProgress };
 }
 if (typeof document !== 'undefined') initialize();

@@ -49,3 +49,16 @@ Trạng thái: **ASSUMED** = tôi tự quyết, bạn nên xác nhận · **CHƯ
 | A21 | Handjet và Be Vietnam Pro thay cho font không nhận diện được trong ảnh | ASSUMED |
 | A22 | Thêm màu surface, border, muted, error để đạt tương phản | ASSUMED |
 | A23 | 07B là đề xuất; giao diện thật chưa đổi | ĐÃ KIỂM |
+
+## Học phần II dựng lại theo đề cương (22/12/2026)
+
+Các mục này thay phần liên quan đến HP II ở A04 và A13; các tài liệu `00`–`08` mô tả trạng thái trước khi dựng lại.
+
+| # | Giả định | Trạng thái | Nếu sai thì |
+|---|---|---|---|
+| A24 | Trường dạy HP II theo đề cương đã gửi ảnh (7 bài như TT 05/2020), nên nó thay HP II 7 chủ đề của dự thảo đã chọn trước đó; HP I giữ dự thảo | ASSUMED; hãy xác nhận | Lấy lại HP II cũ từ commit `5309b8a` |
+| A25 | Đáp án HP II đúng khi theo câu chữ đề cương; viết tắt được viết đầy đủ, lỗi đánh máy được sửa | CHƯA XÁC MINH độc lập 296 ý | Giảng viên rà soát, sửa `facts.tsv` rồi sinh lại |
+| A26 | Giải thích, tình huống và tên ý nền HP II do tôi biên soạn; một số giải thích thêm dữ kiện ngoài đề cương | ĐÃ KIỂM qua web các ý về hiệu lực hai luật giao thông 2024, đầu mối Bộ Công an, phân công Bộ Xây dựng và số người được chở trên xe máy; các dữ kiện thêm khác CHƯA XÁC MINH bằng nguồn | Sửa phần giải thích |
+| A27 | NĐ 174/2026/NĐ-CP đã thay NĐ 15/2020 (đề cương trang 11 còn dẫn) từ 01/07/2026 | ĐÃ KIỂM qua báo Nhân Dân; chưa đọc bản ký | Sửa giải thích và nguồn của `hp2-l06` liên quan |
+| A28 | Được phép công bố nội dung đề cương trong repo công khai; ảnh gốc không đưa vào repo | ASSUMED; hãy xác nhận | Gỡ `docs/sources/` và nội dung HP II |
+| A29 | Được xoá tiến độ HP II đã lưu trên thiết bị (thẻ và chủ đề đã đánh dấu), vì nội dung đã đổi hẳn; giữ tiến độ HP I | ASSUMED | Không khôi phục được cho người đã mở bản mới |

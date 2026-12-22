@@ -3,7 +3,7 @@
 A static Vietnamese study app with three courses:
 
 - **Mạng máy tính tổng (môn 01)**: 10 chủ đề từ mô hình mạng, địa chỉ IP, định tuyến đến DNS, HTTP, bảo mật và khắc phục sự cố.
-- **Giáo dục quốc phòng và an ninh (GDQP-AN, môn 02)**: Học phần I — Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam; Học phần II — Công tác quốc phòng và an ninh.
+- **Giáo dục quốc phòng và an ninh (GDQP-AN, môn 02)**: Học phần I — Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam; Học phần II — Công tác quốc phòng và an ninh. Học phần I theo dự thảo chương trình 2026; Học phần II theo đề cương ôn tập (7 bài như TT 05/2020).
 - **Nguyên lý hệ điều hành (môn 03)**: 10 chủ đề từ tiến trình, luồng, lập lịch CPU và bộ nhớ ảo đến file system, I/O, bảo mật, hệ phân tán, ảo hóa và kiến trúc kernel.
 
 Choosing a course opens its introduction (what you will learn and the topic map) with three ways to study it:
@@ -16,7 +16,7 @@ Choosing a course opens its introduction (what you will learn and the topic map)
 
 The initial screen is the course gate. Neither the gate nor the introduction fetches course data; a mode loads only the chosen course's file when it needs it. Study progress is kept in the browser (`localStorage`). There is no external font or runtime dependency.
 
-The 3,000 cards are question-bank variants, not 3,000 independent facts: 100 anchors × 30 forms (network), 300 × 10 (GDQP-AN) and 200 × 15 (OS). The deck goes through every anchor once before it asks any of them another way.
+The 3,000 cards are question-bank variants, not 3,000 independent facts: 100 anchors × 30 forms (network), 476 anchors × 6–7 (GDQP-AN) and 200 × 15 (OS). The deck goes through every anchor once before it asks any of them another way.
 
 ## One folder per course
 
@@ -47,15 +47,16 @@ Open the preview served on port `8000`. The server must be reached through the p
 
 ### GDQP-AN
 
-[`courses/gdqp/ques.md`](courses/gdqp/ques.md) contains **6,000 Markdown multiple-choice variants**. Every item has four distinct options, a keyed answer, an explanation, a knowledge-anchor ID, a source-status label, and a reference.
+[`courses/gdqp/ques.md`](courses/gdqp/ques.md) contains **9,520 Markdown multiple-choice variants**. Every item has four distinct options, a keyed answer, an explanation, a knowledge-anchor ID, a source-status label, and a reference.
 
 The count model is deliberately explicit:
 
-- **300 study anchors × 20 assessment forms = 6,000 items**.
+- **476 study anchors × 20 assessment forms = 9,520 items**.
 - **HP I:** 180 anchors → 3,600 items across **10 topics**.
-- **HP II:** 120 anchors → 2,400 items across **7 topics**.
-- Five families, balanced at 1,200 items each: *Ghi nhớ*, *Nhận diện*, *Đảo chiều*, *Liên hệ*, *Ghép nối*.
-- These are variants of study anchors, **not 6,000 independent facts**.
+- **HP II:** 296 anchors → 5,920 items across **7 lessons**, one anchor per line of the study outline transcribed in [`docs/sources/gdqp-hp2-de-cuong.md`](docs/sources/gdqp-hp2-de-cuong.md).
+- Five families, balanced at 1,904 items each: *Ghi nhớ*, *Nhận diện*, *Đảo chiều*, *Liên hệ*, *Ghép nối*.
+- Rows whose answer could also fit another row's question are never offered as its distractors (`CONFUSABLE_LABELS` in the generator).
+- These are variants of study anchors, **not 9,520 independent facts**.
 
 The editable GDQP source is [`courses/gdqp/facts.tsv`](courses/gdqp/facts.tsv). Rebuild or validate it with:
 
@@ -107,15 +108,15 @@ All three `--check` commands rebuild the expected Markdown in memory and verify 
 
 ## GDQP-AN curriculum status — read before using answers
 
-The selected map is the **MOET draft published for consultation in November 2026**, not a representation that a final replacement is in force:
+The two modules come from different sources:
 
-- HP I: **48 hours**, 10 listed topics = 38 theory hours (including 3 hours of examination) + 10 discussion hours; the topic rows total 45 hours.
-- HP II: **33 hours**, 7 listed topics = 25 theory hours (including 3 hours of examination) + 8 discussion hours; the topic rows total 30 hours.
-- College/university total in the draft: **177 hours**, with one hour defined as 50 minutes.
+- **HP I** follows the **MOET draft published for consultation in November 2026**, not a representation that a final replacement is in force: **48 hours**, 10 listed topics = 38 theory hours (including 3 hours of examination) + 10 discussion hours; the topic rows total 45 hours.
+- **HP II** follows the **7 lessons of Thông tư 05/2020/TT-BGDĐT** (30 periods = 22 theory + 8 discussion). Its content is the study outline the owner supplied as photos of a printed handout, which has printed errors (marked `[sic]` in the transcription) and at least one replaced decree (NĐ 15/2020, replaced by NĐ 174/2026 from 1 July 2026).
+- The draft's college/university total is **177 hours**, with one hour defined as 50 minutes. Its own HP II (33 hours) is not used.
 
 The draft PDF and thuyết minh are linked in [`docs/RESEARCH_NOTES.md`](docs/RESEARCH_NOTES.md). A draft does not automatically replace **Thông tư 05/2020/TT-BGDĐT** or the syllabus assigned by a school. Research was performed on **18 December 2026 (UTC)**; no final replacement was confirmed in the sources reviewed, which is not proof that none exists. Check the final official instrument and the institution's current outline before using this bank for an official examination.
 
-Each source anchor carries one of four statuses:
+Each source anchor carries a status:
 
 | Status | Meaning |
 | --- | --- |
@@ -123,9 +124,10 @@ Each source anchor carries one of four statuses:
 | `law` | The cited official legal text was checked; recheck the consolidated version before publication. |
 | `review` | Needs instructor/syllabus and subject-matter confirmation. |
 | `practice` | General safety guidance, not a quotation of a legal clause. |
+| `syllabus` | A line of the GDQP-AN HP II study outline; not checked one by one against the original texts. |
 | `study` | Network or Operating Systems study material, not a quotation of a legal clause. Used only by those two banks. |
 
-This distinction is intentional. The repository does **not** claim that all 300 anchors have been independently certified by a subject-matter expert. See [`docs/CONTENT_AUDIT.md`](docs/CONTENT_AUDIT.md) for the reverse audit and remaining review work.
+This distinction is intentional. The repository does **not** claim that all 476 anchors have been independently certified by a subject-matter expert. See [`docs/CONTENT_AUDIT.md`](docs/CONTENT_AUDIT.md) for the reverse audit and remaining review work.
 
 ## One unified theme: Lưới pixel
 
@@ -155,7 +157,7 @@ python3 scripts/build_network_question_bank.py --check
 python3 scripts/build_os_question_bank.py --check
 ```
 
-The tests cover the course folders, the Học data, the 3,000-card decks and all three banks: the GDQP 6,000-item parse and 300×20 grouping; the network 3,000-item parse with exact 200/800/2,000 difficulty totals and 100×30 grouping; and the OS 6,000-item parse with exact 400/2,000/3,600 difficulty totals and 200×30 grouping. They also cover all topic maps, distinct options, source statuses, explicit application pairs, sampler uniqueness, malformed-input rejection, the initial three-course gate, the three study modes, and the single fixed theme. Current results are **16/16 Node tests** and **16/16 Python tests**, with all three generator reproducibility checks passing.
+The tests cover the course folders, the Học data, the 3,000-card decks and all three banks: the GDQP 9,520-item parse, 476×20 grouping and one HP II anchor per outline line; the network 3,000-item parse with exact 200/800/2,000 difficulty totals and 100×30 grouping; and the OS 6,000-item parse with exact 400/2,000/3,600 difficulty totals and 200×30 grouping. They also cover all topic maps, distinct options, source statuses, explicit application pairs, sampler uniqueness, malformed-input rejection, the initial three-course gate, the three study modes, and the single fixed theme. Current results are **17/17 Node tests** and **19/19 Python tests**, with all three generator reproducibility checks passing.
 
 Headless Chromium checks covered all three courses on the gate, introduction, Học, Flashcard (front and back), setup, feedback and result screens: no horizontal overflow at 320, 360, 390, 599, 640, 768, 899, 900, 1024, 1280 and 1440px, and no axe-core violations (WCAG 2.2 A/AA and best practices) at 390 and 1440px. The gate's course buttons and note fit the first screen at 1440×900, 1366×768, 1280×720, 768×720 and 390×844. Keyboard, Back/Forward, resume, replay, reduced motion, blocked or corrupt storage, and failed-load-then-retry flows ran without unexpected errors. These checks do not replace testing with screen readers and real devices. Structural validation is not proof of academic truth; the remaining content audit still requires subject-matter review, including the 200 OS study anchors.
 
@@ -163,5 +165,6 @@ Headless Chromium checks covered all three courses on the gate, introduction, H�
 
 - [`docs/PROJECT_PROMPT.md`](docs/PROJECT_PROMPT.md) — reusable prompt for future research/design/content implementation.
 - [`docs/RESEARCH_NOTES.md`](docs/RESEARCH_NOTES.md) — source register, curriculum map, and currency notes.
+- [`docs/sources/gdqp-hp2-de-cuong.md`](docs/sources/gdqp-hp2-de-cuong.md) — the HP II study outline, transcribed from the owner's photos.
 - [`docs/CONTENT_AUDIT.md`](docs/CONTENT_AUDIT.md) — reverse quality analysis and known limitations.
 - [`PROJECT_DESIGN.md`](PROJECT_DESIGN.md) — product/state/design notes.

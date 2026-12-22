@@ -19,22 +19,22 @@ Mục tiêu:
    - Mạng máy tính tổng: 10 chủ đề từ nền tảng mạng đến dịch vụ, bảo mật và khắc phục sự cố.
    - Nguyên lý hệ điều hành: 10 chủ đề từ tiến trình, lập lịch và bộ nhớ ảo đến file system, I/O, bảo mật, ảo hóa và kernel.
 3. Triển khai trực tiếp trên repo và bàn giao thêm một prompt tái sử dụng.
-4. Duy trì **6.000 câu GDQP**, **3.000 câu mạng** và **6.000 câu OS Markdown**, mỗi câu có giải thích và nguồn; công khai nếu đây là biến thể của một tập ý nền chứ không phải các sự kiện độc lập.
+4. Duy trì **9.520 câu GDQP**, **3.000 câu mạng** và **6.000 câu OS Markdown**, mỗi câu có giải thích và nguồn; công khai nếu đây là biến thể của một tập ý nền chứ không phải các sự kiện độc lập.
 5. Áp dụng tư duy ngược: tìm câu sai đáp án, thiếu ý, mơ hồ, câu liên hệ/đảo chiều lỗi và đề xuất/khắc phục thay vì chỉ viết lại yêu cầu.
 
 ### 2. Quyết định nội dung bắt buộc
 
-Người dùng đã chọn khung **dự thảo MOET 11/2026** cho hai học phần:
+Người dùng đã chọn khung **dự thảo MOET 11/2026** cho HP I. HP II theo **đề cương ôn tập người dùng cung cấp** (7 bài của TT 05/2020), chép tại `docs/sources/gdqp-hp2-de-cuong.md`:
 
 - HP I: **48 giờ, 10 chủ đề** = 38 giờ lý thuyết (gồm 3 giờ thi/kiểm tra) + 10 giờ thảo luận; các dòng nội dung cộng 45 giờ.
-- HP II: **33 giờ, 7 chủ đề** = 25 giờ lý thuyết (gồm 3 giờ thi/kiểm tra) + 8 giờ thảo luận; các dòng nội dung cộng 30 giờ.
+- HP II: **7 bài, 30 tiết** theo TT 05/2020 (22 lý thuyết + 8 thảo luận). Không dùng HP II 33 giờ của dự thảo.
 - Trình độ cao đẳng, đại học trong dự thảo: tổng **177 giờ**, một giờ = 50 phút.
 - HP III/IV nằm ngoài phạm vi; không trộn kỹ thuật chiến đấu/quân sự chung vào bộ câu hỏi này.
 
-Map chính xác phải lấy từ PDF dự thảo, Điều 8:
+Map HP I phải lấy từ PDF dự thảo, Điều 8; map HP II theo đề cương:
 
 - HP I: đối tượng/nhiệm vụ/phương pháp; Mác–Lênin và tư tưởng Hồ Chí Minh; nền QP toàn dân/AN nhân dân và hai thế trận; chiến tranh nhân dân; QĐND và CAND cách mạng, chính quy, tinh nhuệ, hiện đại; kết hợp kinh tế–xã hội với QP-AN và đối ngoại; lịch sử nghệ thuật quân sự; biển đảo/biên giới; DQTV, DBĐV và động viên QP-AN; phong trào toàn dân bảo vệ ANTQ.
-- HP II: phòng chống diễn biến hòa bình/bạo loạn lật đổ; dân tộc/tôn giáo; Luật Phòng thủ dân sự và kỹ năng khẩn cấp; tiềm lực chính trị, tinh thần, kinh tế–xã hội khu vực phòng thủ địa phương; tội phạm xâm hại danh dự/nhân phẩm; an toàn thông tin/không gian mạng; an ninh phi truyền thống.
+- HP II: phòng chống diễn biến hòa bình/bạo loạn lật đổ; dân tộc/tôn giáo; vi phạm pháp luật về môi trường; vi phạm pháp luật về trật tự, an toàn giao thông; tội phạm xâm hại danh dự/nhân phẩm; an toàn thông tin/không gian mạng; an ninh phi truyền thống. Mỗi gạch đầu dòng của đề cương là một ý nền.
 
 **Không được trình bày dự thảo như quy định đang có hiệu lực.** Phải gắn nhãn `DỰ THẢO` ở landing, đầu Markdown, metadata câu và ghi chú nguồn. Phải cảnh báo đối chiếu thông tư ban hành, ngày hiệu lực và đề cương của cơ sở đào tạo. Không suy ra rằng một văn bản cuối cùng chưa tồn tại chỉ vì tìm kiếm chưa thấy.
 
@@ -48,6 +48,7 @@ Map chính xác phải lấy từ PDF dự thảo, Điều 8:
   - `law`: đã đối chiếu nguồn pháp luật được dẫn;
   - `review`: cần giảng viên/đề cương xác nhận;
   - `practice`: hướng dẫn thực hành chung, không phải trích luật;
+  - `syllabus`: một dòng của đề cương ôn tập HP II, chưa đối chiếu độc lập;
   - `study`: nội dung ôn tập mạng hoặc hệ điều hành, không phải trích luật.
 - Tạo bảng `mệnh đề | nguồn | trạng thái | độ chắc chắn | hành động` trước khi sinh hàng loạt câu.
 
@@ -83,7 +84,7 @@ Giữ hoặc xây dựng:
 
 ### 6. Sinh và audit bộ câu hỏi
 
-Có thể dùng mô hình **300 ý nền × 20 dạng = 6.000 biến thể GDQP**, nhưng phải công khai rõ trong README, UI và đầu `ques.md`. Mỗi ý nền có bốn dạng thuộc mỗi gia đình: Ghi nhớ, Nhận diện, Đảo chiều, Liên hệ, Ghép nối.
+Dùng mô hình **476 ý nền × 20 dạng = 9.520 biến thể GDQP** (HP I 180, HP II 296), nhưng phải công khai rõ trong README, UI và đầu `ques.md`. Mỗi ý nền có bốn dạng thuộc mỗi gia đình: Ghi nhớ, Nhận diện, Đảo chiều, Liên hệ, Ghép nối.
 
 Ngân hàng mạng dùng **100 ý nền × 30 dạng = 3.000 biến thể**, giữ nguyên phân bổ **200 Dễ / 800 Trung bình / 2.000 Nâng cao**. Ngân hàng OS dùng **200 ý nền × 30 dạng = 6.000 biến thể**, đúng **400 Dễ / 2.000 Trung bình / 3.600 Khó**, 20 ý nền và 600 câu mỗi chủ đề. Không thay số lượng hoặc phân bổ độ khó khi cập nhật giao diện.
 
@@ -94,7 +95,7 @@ Trước khi sinh, kiểm tra ngược:
 | Có phương án nhiễu nào cũng đúng theo stem? | Thu hẹp stem, dùng cặp `nhãn — nội dung`, thay distractor hoặc loại câu. |
 | Scenario có đủ dữ kiện để chọn một nguyên tắc? | Bổ sung dữ kiện; tránh yêu cầu đoán ý người ra đề hoặc suy đoán tội danh/danh tính. |
 | Đảo chiều có ánh xạ một–một không? | Nhãn trong chủ đề phải duy nhất; kiểm tra từng cặp. |
-| Có câu chỉ đổi từ ngữ? | Công khai mô hình biến thể; tăng độ phủ ý nền có nguồn thay vì giả vờ 6.000 sự kiện độc lập. |
+| Có câu chỉ đổi từ ngữ? | Công khai mô hình biến thể; tăng độ phủ ý nền có nguồn thay vì giả vờ 9.520 sự kiện độc lập. |
 | Luật/chương trình đã đổi? | Kiểm tra bản hợp nhất và mốc hiệu lực; đánh dấu `review` nếu chưa đủ nguồn. |
 | Theme thống nhất nhưng khó đọc trên từng màn hình? | Kiểm tra contrast, focus, zoom 200%, 360px, quiz và reduced motion. |
 | Fetch/storage làm app chết? | Có error/retry/fallback; storage không chặn kết quả. |
@@ -119,12 +120,12 @@ Markdown schema tối thiểu:
 **Nguồn tham khảo:** Tên văn bản/giáo trình, điều/khoản hoặc bài/trang, URL
 ```
 
-Validator phải kiểm tra tổng câu, ID, map 10+7, 300×20, bốn option không trùng, đáp án, giải thích/nguồn/status, phân bổ học phần/dạng và bản tái tạo. Validator cấu trúc **không** được quảng cáo là bằng chứng nội dung đúng.
+Validator phải kiểm tra tổng câu, ID, map 10+7, 476×20, bốn option không trùng, đáp án, giải thích/nguồn/status, phân bổ học phần/dạng và bản tái tạo. Validator cấu trúc **không** được quảng cáo là bằng chứng nội dung đúng.
 
 ### 7. Acceptance criteria
 
-- App tải/parse đúng 6.000 item GDQP, 3.000 item mạng và 6.000 item OS; mỗi item có giải thích, nguồn và trạng thái nguồn.
-- Hai học phần GDQP và đủ 17 chủ đề, cùng hai module mạng/hai module OS và đủ 10 chủ đề mỗi môn, có thể lọc; HP I 3.600/HP II 2.400; map khớp nguồn; mạng giữ 200/800/2.000 và OS giữ 400/2.000/3.600 theo độ khó.
+- App tải/parse đúng 9.520 item GDQP, 3.000 item mạng và 6.000 item OS; mỗi item có giải thích, nguồn và trạng thái nguồn.
+- Hai học phần GDQP và đủ 17 chủ đề, cùng hai module mạng/hai module OS và đủ 10 chủ đề mỗi môn, có thể lọc; HP I 3.600/HP II 5.920; map khớp nguồn; mạng giữ 200/800/2.000 và OS giữ 400/2.000/3.600 theo độ khó.
 - Lượt ôn không lặp question ID; xử lý pool nhỏ hơn số câu đã chọn.
 - Một theme Lưới pixel cố định được dùng xuyên suốt; không có bộ chọn theme hoặc layout preference.
 - Kiểm tra tải thành công/lỗi/retry, chọn đúng/sai, bỏ qua câu cuối, kết quả, lượt mới và storage lỗi.

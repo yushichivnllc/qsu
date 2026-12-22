@@ -16,7 +16,7 @@ The initial screen is a mandatory course gate. Neither the gate nor the introduc
 
 ## Content model and transparent count
 
-`courses/gdqp/facts.tsv` contains 300 study anchors across the selected **10+7 draft topics**. `scripts/build_question_bank.py` expands each anchor into 20 forms, producing 6,000 Markdown items in `courses/gdqp/ques.md`:
+`courses/gdqp/facts.tsv` contains 476 study anchors: the **10 draft topics** of HP I and the **7 lessons** of HP II (TT 05/2020), where each HP II anchor is one line of `docs/sources/gdqp-hp2-de-cuong.md`. `scripts/build_question_bank.py` expands each anchor into 20 forms, producing 9,520 Markdown items in `courses/gdqp/ques.md`:
 
 - 4 × Ghi nhớ
 - 4 × Nhận diện
@@ -24,27 +24,28 @@ The initial screen is a mandatory course gate. Neither the gate nor the introduc
 - 4 × Liên hệ tình huống
 - 4 × Ghép nối
 
-HP I has 180 anchors/3,600 items; HP II has 120 anchors/2,400 items. The bank explicitly says these are variants, not 6,000 independent facts. The sampler chooses distinct anchors first and only uses another form from an anchor when the selected pool requires it.
+HP I has 180 anchors/3,600 items; HP II has 296 anchors/5,920 items. The bank explicitly says these are variants, not 9,520 independent facts. Distractors come from the same topic, except rows listed in `CONFUSABLE_LABELS`, whose answers could both be right. The sampler chooses distinct anchors first and only uses another form from an anchor when the selected pool requires it.
 
 `courses/network/facts.tsv` and `scripts/build_network_question_bank.py` produce the separate **3,000-item network bank**: 100 anchors × 30 forms, with exactly **200 Dễ, 800 Trung bình and 2.000 Nâng cao**. Each topic has 300 items (20/80/200), and each anchor has 2 easy, 8 medium and 20 advanced forms. Every network item has four options, a key, a detailed explanation and a reference; its source status is `study`. These are variants of 100 study anchors, not 3,000 independent facts.
 
 `courses/os/facts.tsv` and `scripts/build_os_question_bank.py` produce the separate **6,000-item Operating Systems bank**: 200 anchors × 30 forms, with exactly **400 Dễ, 2.000 Trung bình and 3.600 Khó**. Each of 10 topics has 20 anchors and 600 items (40/200/360); os1 and os2 each contain 3,000 items. Each anchor has 2 easy, 10 medium and 18 hard forms, and each question family has 1,200 items. Every OS item has four options, a key, a detailed explanation and a reference; its source status is `study`. These are variants of 200 study anchors, not 6,000 independent facts.
 
-Each GDQP anchor has a reference and a status: `draft`, `law`, `review`, or `practice`; network and OS anchors use `study`. The status is rendered in Markdown and summarized in the quiz. Generators validate structure and reproducibility, not academic truth. See `docs/CONTENT_AUDIT.md` for the GDQP reverse audit and remaining instructor review; network and OS content still need normal textbook/technical review before official use.
+Each GDQP anchor has a reference and a status: `draft`, `law`, `review`, `practice`, or `syllabus` (a line of the HP II study outline); network and OS anchors use `study`. The status is rendered in Markdown and summarized in the quiz. Generators validate structure and reproducibility, not academic truth. See `docs/CONTENT_AUDIT.md` for the GDQP reverse audit and remaining instructor review; network and OS content still need normal textbook/technical review before official use.
 
 ## Flashcard deck
 
-The deck is built in the browser from the course bank: 3,000 distinct questions, 100 × 30 forms (network), 300 × 10 (GDQP) or 200 × 15 (OS). Round 1 asks about every anchor once, mixing the five question types; each later round asks every anchor again in another form. They are variants, not 3,000 independent facts.
+The deck is built in the browser from the course bank: 3,000 distinct questions, 100 × 30 forms (network), 476 × 6–7 (GDQP) or 200 × 15 (OS). Round 1 asks about every anchor once, mixing the five question types; each later round asks every anchor again in another form. When 3,000 is not a multiple of the anchor count, the last round is short and spread over all topics. They are variants, not 3,000 independent facts.
 
 ## Curriculum and freshness rule
 
-The selected baseline is the **MOET draft published for consultation in November 2026**:
+HP I follows the **MOET draft published for consultation in November 2026**:
 
 - HP I: 10 topics, 48 hours = 38 theory hours (including 3 hours of examination) + 10 discussion hours.
-- HP II: 7 topics, 33 hours = 25 theory hours (including 3 hours of examination) + 8 discussion hours.
 - College/university draft total: 177 hours; one hour is 50 minutes.
 
-This is a draft, not an effective replacement for TT05/2020 or a school's assigned syllabus. Research snapshot: 18 December 2026 UTC. No final replacement was confirmed in the reviewed sources; that is not proof that none exists. Check the final official instrument and the institution's outline before official use. Full sources are in `docs/RESEARCH_NOTES.md`.
+HP II follows the **7 lessons of TT 05/2020/TT-BGDĐT** (30 periods = 22 theory + 8 discussion), with content from the study outline transcribed in `docs/sources/gdqp-hp2-de-cuong.md`. The draft's own HP II (33 hours) is not used.
+
+The draft is not an effective replacement for TT05/2020 or a school's assigned syllabus, and the outline can cite replaced decrees. HP I research snapshot: 18 December 2026 UTC; no final replacement was confirmed in the reviewed sources, which is not proof that none exists. Check the final official instrument and the institution's outline before official use. Full sources are in `docs/RESEARCH_NOTES.md`.
 
 ## User journey
 
@@ -97,7 +98,7 @@ Important invariants:
 
 ## Acceptance checklist
 
-- GDQP: exactly 6,000 valid Markdown items, 3,600 HP I and 2,400 HP II; all 17 topics represented; 300 anchors × 20 forms.
+- GDQP: exactly 9,520 valid Markdown items, 3,600 HP I and 5,920 HP II; all 17 topics represented; 476 anchors × 20 forms.
 - Network: exactly 3,000 valid Markdown items, 1,500 per network module; all 10 topics represented; 100 anchors × 30 forms; exactly 200 Dễ, 800 Trung bình and 2.000 Nâng cao.
 - OS: exactly 6,000 valid Markdown items, 3,000 per OS module; all 10 topics represented; 200 anchors × 30 forms; exactly 400 Dễ, 2.000 Trung bình and 3.600 Khó.
 - Every question in all three banks has four unique options, one letter key, an explanation, a source and a source status; network and OS explanations meet the detailed-explanation check.
