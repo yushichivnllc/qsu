@@ -165773,7 +165773,7 @@
 **Câu hỏi:** Nhận định nào khớp với đề mục “Nhận thức mới về sức mạnh quân sự sau Chiến tranh Lạnh”?
 
 - A) Sức mạnh quân sự không còn là lợi thế duy nhất để duy trì sức mạnh quốc gia.
-- B) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- B) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - C) Biện chứng, đan xen, chuyển hóa lẫn nhau.
 - D) Cấp quốc gia cơ bản chủ động, nhưng một bộ phận dân cư còn khó tiếp cận lương thực.
 
@@ -165983,7 +165983,7 @@
 
 - A) Vị trí an ninh phi truyền thống theo Đảng, Nhà nước — Bộ phận ngày càng quan trọng của an ninh quốc gia, gắn bó chặt chẽ với an ninh truyền thống.
 - B) Điểm khác về hậu quả so với an ninh truyền thống — Khôn lường, có thể hủy hoại cuộc sống cộng đồng trên phạm vi khu vực, toàn cầu.
-- C) Nguyên nhân sâu xa gắn với mất an ninh năng lượng — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- C) Nguy cơ mất an ninh năng lượng trên thế giới — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - D) Nhận thức mới về sức mạnh quân sự sau Chiến tranh Lạnh — Sức mạnh quân sự không còn là lợi thế duy nhất để duy trì sức mạnh quốc gia.
 
 **Đáp án:** D
@@ -166611,7 +166611,7 @@
 - A) An ninh phi truyền thống nhìn dưới góc độ thời gian
 - B) Ví dụ các mối đe dọa an ninh phi truyền thống
 - C) Tính chất của an ninh phi truyền thống
-- D) Nguyên nhân sâu xa gắn với mất an ninh năng lượng
+- D) Nguy cơ mất an ninh năng lượng trên thế giới
 
 **Đáp án:** A
 **Giải thích:** Mô tả này gắn với ý nền “An ninh phi truyền thống nhìn dưới góc độ thời gian”. Cách này lấy mốc thời gian để phân biệt “mới” và “cũ”.
@@ -166741,7 +166741,7 @@
 **Trạng thái nguồn:** syllabus
 **Câu hỏi:** Khi liên hệ bài học với thực tiễn: Một tác giả phân loại mối đe dọa chỉ dựa vào mốc nó nảy sinh trước hay sau cuộc đối đầu Đông – Tây. Nhận định nào phù hợp?
 
-- A) Nguyên nhân sâu xa gắn với mất an ninh năng lượng — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- A) Nguy cơ mất an ninh năng lượng trên thế giới — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - B) Dạng thức tồn tại của các nguy cơ phi truyền thống — Có bạo lực và phi bạo lực.
 - C) Tình hình an ninh lương thực ở Việt Nam hiện nay — Cấp quốc gia cơ bản chủ động, nhưng một bộ phận dân cư còn khó tiếp cận lương thực.
 - D) An ninh phi truyền thống nhìn dưới góc độ thời gian — Các vấn đề an ninh mới xuất hiện sau khi kết thúc Chiến tranh Lạnh.
@@ -167104,7 +167104,7 @@
 
 - A) Điểm tương đồng của an ninh truyền thống và phi truyền thống — Cùng tạo thành an ninh quốc gia.
 - B) Nhược điểm của cách tiếp cận theo góc độ thời gian — Nhiều vấn đề như thiên tai, dịch bệnh đã xuất hiện trước Chiến tranh Lạnh.
-- C) Nguyên nhân sâu xa gắn với mất an ninh năng lượng — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- C) Nguy cơ mất an ninh năng lượng trên thế giới — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - D) Khác biệt về đối tượng, chủ thể giữa hai loại an ninh — Truyền thống là quốc gia; phi truyền thống gồm cả con người, cộng đồng, nhân loại.
 
 **Đáp án:** B
@@ -167579,7 +167579,7 @@
 
 - A) Khái niệm an ninh truyền thống — An ninh gắn với đe dọa quân sự, chính trị đối với chủ quyền, lãnh thổ, chế độ chính trị quốc gia.
 - B) Nhận thức về tham nhũng trong các nguy cơ phi truyền thống — Hiện tượng tiêu cực, ảnh hưởng hiệu lực quản trị, là nguy cơ lớn đe dọa ổn định đất nước.
-- C) Nguyên nhân sâu xa gắn với mất an ninh năng lượng — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- C) Nguy cơ mất an ninh năng lượng trên thế giới — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - D) Nhược điểm của cách tiếp cận theo góc độ thời gian — Nhiều vấn đề như thiên tai, dịch bệnh đã xuất hiện trước Chiến tranh Lạnh.
 
 **Đáp án:** A
@@ -167807,7 +167807,7 @@
 
 - A) Nguồn gốc của các nguy cơ an ninh phi truyền thống
 - B) Tội phạm xuyên quốc gia chủ yếu hoạt động ở Việt Nam
-- C) Nguyên nhân sâu xa gắn với mất an ninh năng lượng
+- C) Nguy cơ mất an ninh năng lượng trên thế giới
 - D) Khái niệm an ninh phi truyền thống
 
 **Đáp án:** D
@@ -168073,7 +168073,7 @@
 
 - A) Nguy cơ “tự diễn biến”, “tự chuyển hóa”.
 - B) Là một trạng thái của an ninh quốc gia, cùng an ninh truyền thống tạo thành an ninh quốc gia.
-- C) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- C) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - D) Lấy chủ động phòng ngừa và đấu tranh ngăn chặn từ xa làm chính.
 
 **Đáp án:** B
@@ -168718,7 +168718,7 @@
 **Câu hỏi:** Bạn đang tạo thẻ học “Thành tố cấu thành an ninh phi truyền thống”. Mặt sau nào khớp nhất?
 
 - A) Dạng thức tồn tại của các nguy cơ phi truyền thống — Có bạo lực và phi bạo lực.
-- B) Nguyên nhân sâu xa gắn với mất an ninh năng lượng — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- B) Nguy cơ mất an ninh năng lượng trên thế giới — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - C) Thành tố cấu thành an ninh phi truyền thống — Các vấn đề an ninh phi truyền thống cụ thể.
 - D) Khái niệm nguy cơ đe dọa an ninh phi truyền thống — Mâu thuẫn, yếu tố tiêu cực phi quân sự có khả năng lan truyền rộng, đe dọa sự ổn định, phát triển.
 
@@ -168945,7 +168945,7 @@
 **Trạng thái nguồn:** syllabus
 **Câu hỏi:** Chọn nhãn kiến thức khớp với mô tả: “Không chỉ là chuyện riêng của mỗi nước mà gắn bó chặt chẽ với các quốc gia khác”.
 
-- A) Nguyên nhân sâu xa gắn với mất an ninh năng lượng
+- A) Nguy cơ mất an ninh năng lượng trên thế giới
 - B) Khái niệm an ninh phi truyền thống
 - C) Vị trí an ninh phi truyền thống theo Đảng, Nhà nước
 - D) Đặc điểm của an ninh quốc gia ngày nay
@@ -169156,7 +169156,7 @@
 
 - A) Là một trạng thái của an ninh quốc gia, cùng an ninh truyền thống tạo thành an ninh quốc gia.
 - B) Phòng chống thiên tai, cứu nạn, tác chiến không gian mạng, chống khủng bố.
-- C) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- C) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - D) Xác định những ưu tiên của quốc gia, khu vực hoặc nhân loại cần tập trung giải quyết.
 
 **Đáp án:** D
@@ -169193,7 +169193,7 @@
 **Câu hỏi:** Nhận định nào khớp với đề mục “Bản chất việc xác định vấn đề an ninh phi truyền thống”?
 
 - A) Xác định những ưu tiên của quốc gia, khu vực hoặc nhân loại cần tập trung giải quyết.
-- B) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- B) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - C) Mâu thuẫn, yếu tố tiêu cực phi quân sự có khả năng lan truyền rộng, đe dọa sự ổn định, phát triển.
 - D) Sức mạnh quân sự không còn là lợi thế duy nhất để duy trì sức mạnh quốc gia.
 
@@ -169803,7 +169803,7 @@
 - A) Nguồn gốc của các nguy cơ an ninh phi truyền thống — Nhiều nguyên nhân, kể cả sự biến đổi của tự nhiên, môi trường sinh thái.
 - B) Khái niệm an ninh truyền thống — An ninh gắn với đe dọa quân sự, chính trị đối với chủ quyền, lãnh thổ, chế độ chính trị quốc gia.
 - C) An ninh phi truyền thống nhìn dưới góc độ thời gian — Các vấn đề an ninh mới xuất hiện sau khi kết thúc Chiến tranh Lạnh.
-- D) Nguyên nhân sâu xa gắn với mất an ninh năng lượng — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- D) Nguy cơ mất an ninh năng lượng trên thế giới — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 
 **Đáp án:** A
 **Giải thích:** “Nguồn gốc của các nguy cơ an ninh phi truyền thống” được ghép với mô tả “Nhiều nguyên nhân, kể cả sự biến đổi của tự nhiên, môi trường sinh thái”. Không chỉ con người mà tự nhiên cũng tạo ra nguy cơ.
@@ -170049,7 +170049,7 @@
 
 - A) Dạng thức tồn tại của các nguy cơ phi truyền thống
 - B) Nguồn gốc của các nguy cơ an ninh phi truyền thống
-- C) Nguyên nhân sâu xa gắn với mất an ninh năng lượng
+- C) Nguy cơ mất an ninh năng lượng trên thế giới
 - D) Sự tương tác giữa các nguy cơ đe dọa an ninh
 
 **Đáp án:** A
@@ -170143,7 +170143,7 @@
 **Câu hỏi:** Một nhóm khủng bố đánh bom, còn một đợt hạn hán âm thầm tàn phá mùa màng. Từ nội dung đã học, lựa chọn nào giải thích sát nhất?
 
 - A) Dạng thức tồn tại của các nguy cơ phi truyền thống — Có bạo lực và phi bạo lực.
-- B) Nguyên nhân sâu xa gắn với mất an ninh năng lượng — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- B) Nguy cơ mất an ninh năng lượng trên thế giới — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - C) Khái niệm toàn cầu hóa — Quá trình gia tăng quan hệ, dòng chảy xuyên quốc gia về kinh tế, con người, dịch vụ, thông tin.
 - D) Tình hình an ninh lương thực ở Việt Nam hiện nay — Cấp quốc gia cơ bản chủ động, nhưng một bộ phận dân cư còn khó tiếp cận lương thực.
 
@@ -170333,7 +170333,7 @@
 **Câu hỏi:** Nhận định nào khớp với đề mục “Dạng của nguy cơ ô nhiễm môi trường, dịch bệnh”?
 
 - A) Rộng lớn, vượt khỏi biên giới, mang tính liên quốc gia, khu vực, toàn cầu.
-- B) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- B) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - C) Ma túy, mua bán người, rửa tiền, buôn lậu, lừa đảo kinh tế.
 - D) Phi bạo lực.
 
@@ -170446,7 +170446,7 @@
 **Trạng thái nguồn:** syllabus
 **Câu hỏi:** Nếu đề bài nêu “Phi bạo lực”, bạn chọn tên ý nền nào?
 
-- A) Nguyên nhân sâu xa gắn với mất an ninh năng lượng
+- A) Nguy cơ mất an ninh năng lượng trên thế giới
 - B) Dạng của nguy cơ ô nhiễm môi trường, dịch bệnh
 - C) Thành tố cấu thành an ninh phi truyền thống
 - D) Đặc điểm của an ninh quốc gia ngày nay
@@ -170485,7 +170485,7 @@
 **Câu hỏi:** Sông bị đầu độc và virus lây lan gây thiệt hại lớn dù không ai dùng vũ khí. Ghép nguyên tắc nào phù hợp nhất với tình huống?
 
 - A) Nguyên nhân làm gia tăng nguy cơ phi truyền thống — Mất cân bằng giữa nhu cầu phát triển với năng lực khai thác, sử dụng tài nguyên.
-- B) Nguyên nhân sâu xa gắn với mất an ninh năng lượng — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- B) Nguy cơ mất an ninh năng lượng trên thế giới — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - C) Khái niệm toàn cầu hóa — Quá trình gia tăng quan hệ, dòng chảy xuyên quốc gia về kinh tế, con người, dịch vụ, thông tin.
 - D) Dạng của nguy cơ ô nhiễm môi trường, dịch bệnh — Phi bạo lực.
 
@@ -170506,7 +170506,7 @@
 - A) Dạng của nguy cơ ô nhiễm môi trường, dịch bệnh — Phi bạo lực.
 - B) Đòi đa nguyên, phi chính trị hóa vũ trang thuộc nguy cơ — Nguy cơ “tự diễn biến”, “tự chuyển hóa”.
 - C) Tác động đến đời sống tư tưởng – văn hóa — Thông tin xấu độc, văn hóa phẩm độc hại tác động tiêu cực tới tư tưởng, lối sống thanh niên.
-- D) Nguyên nhân sâu xa gắn với mất an ninh năng lượng — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- D) Nguy cơ mất an ninh năng lượng trên thế giới — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 
 **Đáp án:** A
 **Giải thích:** Tình huống liên hệ đến cặp “Dạng của nguy cơ ô nhiễm môi trường, dịch bệnh — Phi bạo lực”. Gây hại lớn nhưng không dùng bạo lực.
@@ -170677,7 +170677,7 @@
 - A) Lấy chủ động phòng ngừa và đấu tranh ngăn chặn từ xa làm chính.
 - B) Biện chứng, đan xen, chuyển hóa lẫn nhau.
 - C) Rộng lớn, vượt khỏi biên giới, mang tính liên quốc gia, khu vực, toàn cầu.
-- D) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- D) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 
 **Đáp án:** C
 **Giải thích:** Biên giới quốc gia không ngăn được tác động.
@@ -170715,7 +170715,7 @@
 - A) Rộng lớn, vượt khỏi biên giới, mang tính liên quốc gia, khu vực, toàn cầu.
 - B) Đi đôi với bảo đảm an ninh truyền thống, cảnh giác âm mưu lợi dụng chống phá.
 - C) Xác định những ưu tiên của quốc gia, khu vực hoặc nhân loại cần tập trung giải quyết.
-- D) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- D) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 
 **Đáp án:** A
 **Giải thích:** Biên giới quốc gia không ngăn được tác động.
@@ -171207,7 +171207,7 @@
 **Câu hỏi:** Nếu đề bài nêu “Xuyên quốc gia, toàn cầu; đan xen, chuyển hóa; khó lường, bất ngờ”, bạn chọn tên ý nền nào?
 
 - A) Cách nguy cơ phi truyền thống dẫn tới chiến tranh
-- B) Nguyên nhân sâu xa gắn với mất an ninh năng lượng
+- B) Nguy cơ mất an ninh năng lượng trên thế giới
 - C) Tính chất của an ninh phi truyền thống
 - D) Khái niệm toàn cầu hóa
 
@@ -171225,7 +171225,7 @@
 **Trạng thái nguồn:** syllabus
 **Câu hỏi:** Chọn nhãn kiến thức khớp với mô tả: “Xuyên quốc gia, toàn cầu; đan xen, chuyển hóa; khó lường, bất ngờ”.
 
-- A) Nguyên nhân sâu xa gắn với mất an ninh năng lượng
+- A) Nguy cơ mất an ninh năng lượng trên thế giới
 - B) Tính chất của an ninh phi truyền thống
 - C) Phương châm chính khi ứng phó nguy cơ phi truyền thống
 - D) Điểm tương đồng của an ninh truyền thống và phi truyền thống
@@ -171456,7 +171456,7 @@
 - A) Khôn lường, có thể hủy hoại cuộc sống cộng đồng trên phạm vi khu vực, toàn cầu.
 - B) Xuyên quốc gia, toàn cầu; đan xen, chuyển hóa; khó lường, bất ngờ.
 - C) Thông tin xấu độc, văn hóa phẩm độc hại tác động tiêu cực tới tư tưởng, lối sống thanh niên.
-- D) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- D) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 
 **Đáp án:** A
 **Giải thích:** Tác động rộng và kéo dài hơn nên khó tính trước.
@@ -171532,7 +171532,7 @@
 - A) Sức mạnh quân sự không còn là lợi thế duy nhất để duy trì sức mạnh quốc gia.
 - B) Các vấn đề an ninh phi truyền thống cụ thể.
 - C) Khôn lường, có thể hủy hoại cuộc sống cộng đồng trên phạm vi khu vực, toàn cầu.
-- D) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- D) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 
 **Đáp án:** C
 **Giải thích:** Tác động rộng và kéo dài hơn nên khó tính trước.
@@ -171588,7 +171588,7 @@
 
 - A) Điểm khác về hậu quả so với an ninh truyền thống
 - B) Đặc điểm của an ninh quốc gia ngày nay
-- C) Nguyên nhân sâu xa gắn với mất an ninh năng lượng
+- C) Nguy cơ mất an ninh năng lượng trên thế giới
 - D) Nhiệm vụ mới đặt ra cho lực lượng vũ trang
 
 **Đáp án:** A
@@ -172462,7 +172462,7 @@
 
 - A) Mối quan hệ giữa hai loại hình an ninh — Biện chứng, đan xen, chuyển hóa lẫn nhau.
 - B) Khái niệm an ninh phi truyền thống — Sự ổn định, phát triển bền vững của các quan hệ, lợi ích cơ bản mang tính phi quân sự, phi vũ trang.
-- C) Nguyên nhân sâu xa gắn với mất an ninh năng lượng — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- C) Nguy cơ mất an ninh năng lượng trên thế giới — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - D) Nhận thức mới về sức mạnh quân sự sau Chiến tranh Lạnh — Sức mạnh quân sự không còn là lợi thế duy nhất để duy trì sức mạnh quốc gia.
 
 **Đáp án:** A
@@ -172613,7 +172613,7 @@
 **Câu hỏi:** Nhận định nào khớp với đề mục “Điểm tương đồng của an ninh truyền thống và phi truyền thống”?
 
 - A) Nguy cơ “tự diễn biến”, “tự chuyển hóa”.
-- B) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- B) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - C) Cùng tạo thành an ninh quốc gia.
 - D) Tranh chấp nước, năng lượng, xung đột sắc tộc, tôn giáo có thể thành xung đột vũ trang.
 
@@ -172690,7 +172690,7 @@
 
 - A) Điểm tương đồng của an ninh truyền thống và phi truyền thống
 - B) Tác động đến đời sống tư tưởng – văn hóa
-- C) Nguyên nhân sâu xa gắn với mất an ninh năng lượng
+- C) Nguy cơ mất an ninh năng lượng trên thế giới
 - D) Đòi đa nguyên, phi chính trị hóa vũ trang thuộc nguy cơ
 
 **Đáp án:** A
@@ -172708,7 +172708,7 @@
 **Câu hỏi:** Đọc nhận định: “Cùng tạo thành an ninh quốc gia”. Ý nền nào đang được nhắc đến?
 
 - A) Nguồn gốc của các nguy cơ an ninh phi truyền thống
-- B) Nguyên nhân sâu xa gắn với mất an ninh năng lượng
+- B) Nguy cơ mất an ninh năng lượng trên thế giới
 - C) Tình hình an ninh lương thực ở Việt Nam hiện nay
 - D) Điểm tương đồng của an ninh truyền thống và phi truyền thống
 
@@ -172842,7 +172842,7 @@
 
 - A) Nhược điểm của cách tiếp cận theo góc độ thời gian — Nhiều vấn đề như thiên tai, dịch bệnh đã xuất hiện trước Chiến tranh Lạnh.
 - B) Điểm tương đồng của an ninh truyền thống và phi truyền thống — Cùng tạo thành an ninh quốc gia.
-- C) Nguyên nhân sâu xa gắn với mất an ninh năng lượng — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- C) Nguy cơ mất an ninh năng lượng trên thế giới — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - D) Thành tố cấu thành an ninh phi truyền thống — Các vấn đề an ninh phi truyền thống cụ thể.
 
 **Đáp án:** B
@@ -172936,7 +172936,7 @@
 **Câu hỏi:** Chọn mô tả chính xác nhất cho ý nền “Khác biệt về đối tượng, chủ thể giữa hai loại an ninh”.
 
 - A) Hợp tác song phương, đa phương, huy động sức mạnh tổng hợp của toàn xã hội.
-- B) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- B) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - C) Cấp quốc gia cơ bản chủ động, nhưng một bộ phận dân cư còn khó tiếp cận lương thực.
 - D) Truyền thống là quốc gia; phi truyền thống gồm cả con người, cộng đồng, nhân loại.
 
@@ -173204,7 +173204,7 @@
 - A) Khác biệt về đối tượng, chủ thể giữa hai loại an ninh — Truyền thống là quốc gia; phi truyền thống gồm cả con người, cộng đồng, nhân loại.
 - B) Tình hình an ninh lương thực ở Việt Nam hiện nay — Cấp quốc gia cơ bản chủ động, nhưng một bộ phận dân cư còn khó tiếp cận lương thực.
 - C) Đòi đa nguyên, phi chính trị hóa vũ trang thuộc nguy cơ — Nguy cơ “tự diễn biến”, “tự chuyển hóa”.
-- D) Nguyên nhân sâu xa gắn với mất an ninh năng lượng — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- D) Nguy cơ mất an ninh năng lượng trên thế giới — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 
 **Đáp án:** A
 **Giải thích:** Tình huống liên hệ đến cặp “Khác biệt về đối tượng, chủ thể giữa hai loại an ninh — Truyền thống là quốc gia; phi truyền thống gồm cả con người, cộng đồng, nhân loại”. Phạm vi chủ thể của an ninh phi truyền thống rộng hơn.
@@ -173258,7 +173258,7 @@
 **Trạng thái nguồn:** syllabus
 **Câu hỏi:** Chọn cặp ghép đúng cho kiến thức “Khác biệt về đối tượng, chủ thể giữa hai loại an ninh”.
 
-- A) Nguyên nhân sâu xa gắn với mất an ninh năng lượng — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- A) Nguy cơ mất an ninh năng lượng trên thế giới — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - B) Tác động đến lĩnh vực khoa học và công nghệ — Tấn công mạng, đánh cắp dữ liệu đe dọa hệ thống thông tin quan trọng, chuyển đổi số.
 - C) Khác biệt về đối tượng, chủ thể giữa hai loại an ninh — Truyền thống là quốc gia; phi truyền thống gồm cả con người, cộng đồng, nhân loại.
 - D) Điểm tương đồng của an ninh truyền thống và phi truyền thống — Cùng tạo thành an ninh quốc gia.
@@ -173734,7 +173734,7 @@
 **Câu hỏi:** Phát biểu nào phản ánh đúng “Biểu hiện nhận dạng vấn đề an ninh phi truyền thống”?
 
 - A) Đa dạng, không có cơ cấu chặt chẽ, không mang tính chất quân sự.
-- B) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- B) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - C) Xuyên quốc gia, toàn cầu; đan xen, chuyển hóa; khó lường, bất ngờ.
 - D) Sức mạnh quân sự không còn là lợi thế duy nhất để duy trì sức mạnh quốc gia.
 
@@ -173906,7 +173906,7 @@
 
 - A) Biểu hiện nhận dạng vấn đề an ninh phi truyền thống — Đa dạng, không có cơ cấu chặt chẽ, không mang tính chất quân sự.
 - B) Tác động đến đời sống tư tưởng – văn hóa — Thông tin xấu độc, văn hóa phẩm độc hại tác động tiêu cực tới tư tưởng, lối sống thanh niên.
-- C) Nguyên nhân sâu xa gắn với mất an ninh năng lượng — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- C) Nguy cơ mất an ninh năng lượng trên thế giới — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - D) Điểm tương đồng của an ninh truyền thống và phi truyền thống — Cùng tạo thành an ninh quốc gia.
 
 **Đáp án:** A
@@ -174059,7 +174059,7 @@
 - A) Có thể bùng phát thành xung đột quân sự.
 - B) An ninh gắn với đe dọa quân sự, chính trị đối với chủ quyền, lãnh thổ, chế độ chính trị quốc gia.
 - C) Nhiều vấn đề như thiên tai, dịch bệnh đã xuất hiện trước Chiến tranh Lạnh.
-- D) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- D) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 
 **Đáp án:** A
 **Giải thích:** Mâu thuẫn phi quân sự tích tụ có thể chuyển thành xung đột vũ trang.
@@ -174077,7 +174077,7 @@
 
 - A) Lấy chủ động phòng ngừa và đấu tranh ngăn chặn từ xa làm chính.
 - B) Có thể bùng phát thành xung đột quân sự.
-- C) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- C) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - D) Có bạo lực và phi bạo lực.
 
 **Đáp án:** B
@@ -174115,7 +174115,7 @@
 
 - A) Có thể bùng phát thành xung đột quân sự.
 - B) Đa dạng, không có cơ cấu chặt chẽ, không mang tính chất quân sự.
-- C) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- C) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - D) Các vấn đề an ninh phi truyền thống cụ thể.
 
 **Đáp án:** A
@@ -174398,7 +174398,7 @@
 **Trạng thái nguồn:** syllabus
 **Câu hỏi:** Chọn cặp ghép đúng cho kiến thức “Hậu quả nếu giải quyết không tốt”.
 
-- A) Nguyên nhân sâu xa gắn với mất an ninh năng lượng — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- A) Nguy cơ mất an ninh năng lượng trên thế giới — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - B) Nhiệm vụ mới đặt ra cho lực lượng vũ trang — Phòng chống thiên tai, cứu nạn, tác chiến không gian mạng, chống khủng bố.
 - C) Khái niệm an ninh phi truyền thống — Sự ổn định, phát triển bền vững của các quan hệ, lợi ích cơ bản mang tính phi quân sự, phi vũ trang.
 - D) Hậu quả nếu giải quyết không tốt — Có thể bùng phát thành xung đột quân sự.
@@ -174419,7 +174419,7 @@
 
 - A) Hậu quả nếu giải quyết không tốt — Có thể bùng phát thành xung đột quân sự.
 - B) Nhiệm vụ mới đặt ra cho lực lượng vũ trang — Phòng chống thiên tai, cứu nạn, tác chiến không gian mạng, chống khủng bố.
-- C) Nguyên nhân sâu xa gắn với mất an ninh năng lượng — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- C) Nguy cơ mất an ninh năng lượng trên thế giới — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - D) Tác động đến đời sống tư tưởng – văn hóa — Thông tin xấu độc, văn hóa phẩm độc hại tác động tiêu cực tới tư tưởng, lối sống thanh niên.
 
 **Đáp án:** A
@@ -174475,7 +174475,7 @@
 **Câu hỏi:** Đâu là nội dung cần nhớ về “Khái niệm nguy cơ đe dọa an ninh phi truyền thống”?
 
 - A) Phi bạo lực.
-- B) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- B) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - C) Mâu thuẫn, yếu tố tiêu cực phi quân sự có khả năng lan truyền rộng, đe dọa sự ổn định, phát triển.
 - D) Cấp quốc gia cơ bản chủ động, nhưng một bộ phận dân cư còn khó tiếp cận lương thực.
 
@@ -174534,7 +174534,7 @@
 - A) An ninh gắn với đe dọa quân sự, chính trị đối với chủ quyền, lãnh thổ, chế độ chính trị quốc gia.
 - B) Mâu thuẫn, yếu tố tiêu cực phi quân sự có khả năng lan truyền rộng, đe dọa sự ổn định, phát triển.
 - C) Ma túy, mua bán người, rửa tiền, buôn lậu, lừa đảo kinh tế.
-- D) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- D) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 
 **Đáp án:** B
 **Giải thích:** Điểm chung: phi quân sự nhưng lan rộng và đe dọa ổn định.
@@ -174988,7 +174988,7 @@
 **Câu hỏi:** Đọc nhận định: “Mất cân bằng giữa nhu cầu phát triển với năng lực khai thác, sử dụng tài nguyên”. Ý nền nào đang được nhắc đến?
 
 - A) Đòi đa nguyên, phi chính trị hóa vũ trang thuộc nguy cơ
-- B) Nguyên nhân sâu xa gắn với mất an ninh năng lượng
+- B) Nguy cơ mất an ninh năng lượng trên thế giới
 - C) Nguyên nhân làm gia tăng nguy cơ phi truyền thống
 - D) Nhược điểm của cách tiếp cận theo góc độ thời gian
 
@@ -175084,7 +175084,7 @@
 
 - A) Khái niệm nguy cơ đe dọa an ninh phi truyền thống — Mâu thuẫn, yếu tố tiêu cực phi quân sự có khả năng lan truyền rộng, đe dọa sự ổn định, phát triển.
 - B) Nguyên nhân làm gia tăng nguy cơ phi truyền thống — Mất cân bằng giữa nhu cầu phát triển với năng lực khai thác, sử dụng tài nguyên.
-- C) Nguyên nhân sâu xa gắn với mất an ninh năng lượng — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- C) Nguy cơ mất an ninh năng lượng trên thế giới — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - D) Dạng thức tồn tại của các nguy cơ phi truyền thống — Có bạo lực và phi bạo lực.
 
 **Đáp án:** B
@@ -175121,7 +175121,7 @@
 **Câu hỏi:** Đề mục “Nguyên nhân làm gia tăng nguy cơ phi truyền thống” được ghép đúng với mô tả nào?
 
 - A) Tác động đến sự lãnh đạo của Đảng, quản lý Nhà nước — Bị lợi dụng để xuyên tạc, làm giảm niềm tin của Nhân dân; đòi hỏi cao năng lực quản trị.
-- B) Nguyên nhân sâu xa gắn với mất an ninh năng lượng — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- B) Nguy cơ mất an ninh năng lượng trên thế giới — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - C) Nguyên nhân làm gia tăng nguy cơ phi truyền thống — Mất cân bằng giữa nhu cầu phát triển với năng lực khai thác, sử dụng tài nguyên.
 - D) Cách nguy cơ phi truyền thống dẫn tới chiến tranh — Tranh chấp nước, năng lượng, xung đột sắc tộc, tôn giáo có thể thành xung đột vũ trang.
 
@@ -175329,7 +175329,7 @@
 **Trạng thái nguồn:** syllabus
 **Câu hỏi:** Ý nào thể hiện đúng trọng tâm của “Ví dụ các mối đe dọa an ninh phi truyền thống”?
 
-- A) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- A) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - B) Cùng tạo thành an ninh quốc gia.
 - C) Biến đổi khí hậu, dịch bệnh, khủng bố, tội phạm mạng.
 - D) Có bạo lực và phi bạo lực.
@@ -175574,9 +175574,9 @@
 **Nguồn kiến thức:** hp2-l07-f27
 **Dạng câu hỏi:** Ghi nhớ
 **Trạng thái nguồn:** syllabus
-**Câu hỏi:** Nội dung ôn tập về “Nguyên nhân sâu xa gắn với mất an ninh năng lượng”: nhận định nào đúng?
+**Câu hỏi:** Nội dung ôn tập về “Nguy cơ mất an ninh năng lượng trên thế giới”: nhận định nào đúng?
 
-- A) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- A) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - B) Các vấn đề an ninh phi truyền thống cụ thể.
 - C) Ảnh hưởng, chuyển hóa, cộng hưởng lẫn nhau và quan hệ chặt chẽ với an ninh truyền thống.
 - D) Tranh chấp nước, năng lượng, xung đột sắc tộc, tôn giáo có thể thành xung đột vũ trang.
@@ -175593,10 +175593,10 @@
 **Nguồn kiến thức:** hp2-l07-f27
 **Dạng câu hỏi:** Ghi nhớ
 **Trạng thái nguồn:** syllabus
-**Câu hỏi:** Chọn mô tả chính xác nhất cho ý nền “Nguyên nhân sâu xa gắn với mất an ninh năng lượng”.
+**Câu hỏi:** Chọn mô tả chính xác nhất cho ý nền “Nguy cơ mất an ninh năng lượng trên thế giới”.
 
 - A) Mâu thuẫn, yếu tố tiêu cực phi quân sự có khả năng lan truyền rộng, đe dọa sự ổn định, phát triển.
-- B) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- B) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - C) Lấy chủ động phòng ngừa và đấu tranh ngăn chặn từ xa làm chính.
 - D) Xuyên quốc gia, toàn cầu; đan xen, chuyển hóa; khó lường, bất ngờ.
 
@@ -175612,9 +175612,9 @@
 **Nguồn kiến thức:** hp2-l07-f27
 **Dạng câu hỏi:** Ghi nhớ
 **Trạng thái nguồn:** syllabus
-**Câu hỏi:** Đâu là nội dung cần nhớ về “Nguyên nhân sâu xa gắn với mất an ninh năng lượng”?
+**Câu hỏi:** Đâu là nội dung cần nhớ về “Nguy cơ mất an ninh năng lượng trên thế giới”?
 
-- A) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- A) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - B) Phi bạo lực.
 - C) Hiện tượng tiêu cực, ảnh hưởng hiệu lực quản trị, là nguy cơ lớn đe dọa ổn định đất nước.
 - D) Ảnh hưởng, chuyển hóa, cộng hưởng lẫn nhau và quan hệ chặt chẽ với an ninh truyền thống.
@@ -175631,11 +175631,11 @@
 **Nguồn kiến thức:** hp2-l07-f27
 **Dạng câu hỏi:** Ghi nhớ
 **Trạng thái nguồn:** syllabus
-**Câu hỏi:** Phát biểu nào phản ánh đúng “Nguyên nhân sâu xa gắn với mất an ninh năng lượng”?
+**Câu hỏi:** Phát biểu nào phản ánh đúng “Nguy cơ mất an ninh năng lượng trên thế giới”?
 
 - A) Bị lợi dụng để xuyên tạc, làm giảm niềm tin của Nhân dân; đòi hỏi cao năng lực quản trị.
 - B) Rộng lớn, vượt khỏi biên giới, mang tính liên quốc gia, khu vực, toàn cầu.
-- C) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- C) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - D) Hiện tượng tiêu cực, ảnh hưởng hiệu lực quản trị, là nguy cơ lớn đe dọa ổn định đất nước.
 
 **Đáp án:** C
@@ -175650,11 +175650,11 @@
 **Nguồn kiến thức:** hp2-l07-f27
 **Dạng câu hỏi:** Nhận diện
 **Trạng thái nguồn:** syllabus
-**Câu hỏi:** Nhận định nào khớp với đề mục “Nguyên nhân sâu xa gắn với mất an ninh năng lượng”?
+**Câu hỏi:** Nhận định nào khớp với đề mục “Nguy cơ mất an ninh năng lượng trên thế giới”?
 
 - A) Tranh chấp nước, năng lượng, xung đột sắc tộc, tôn giáo có thể thành xung đột vũ trang.
 - B) Rộng lớn, vượt khỏi biên giới, mang tính liên quốc gia, khu vực, toàn cầu.
-- C) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- C) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - D) Sự ổn định, phát triển bền vững của các quan hệ, lợi ích cơ bản mang tính phi quân sự, phi vũ trang.
 
 **Đáp án:** C
@@ -175669,11 +175669,11 @@
 **Nguồn kiến thức:** hp2-l07-f27
 **Dạng câu hỏi:** Nhận diện
 **Trạng thái nguồn:** syllabus
-**Câu hỏi:** Bạn đang ôn thẻ “Nguyên nhân sâu xa gắn với mất an ninh năng lượng”. Mặt sau ghi nội dung nào?
+**Câu hỏi:** Bạn đang ôn thẻ “Nguy cơ mất an ninh năng lượng trên thế giới”. Mặt sau ghi nội dung nào?
 
 - A) Cấp quốc gia cơ bản chủ động, nhưng một bộ phận dân cư còn khó tiếp cận lương thực.
 - B) Tranh chấp nước, năng lượng, xung đột sắc tộc, tôn giáo có thể thành xung đột vũ trang.
-- C) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- C) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - D) Sự ổn định, phát triển bền vững của các quan hệ, lợi ích cơ bản mang tính phi quân sự, phi vũ trang.
 
 **Đáp án:** C
@@ -175688,9 +175688,9 @@
 **Nguồn kiến thức:** hp2-l07-f27
 **Dạng câu hỏi:** Nhận diện
 **Trạng thái nguồn:** syllabus
-**Câu hỏi:** Phát biểu nào không làm sai lệch kiến thức về “Nguyên nhân sâu xa gắn với mất an ninh năng lượng”?
+**Câu hỏi:** Phát biểu nào không làm sai lệch kiến thức về “Nguy cơ mất an ninh năng lượng trên thế giới”?
 
-- A) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- A) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - B) Khôn lường, có thể hủy hoại cuộc sống cộng đồng trên phạm vi khu vực, toàn cầu.
 - C) Nguy cơ “tự diễn biến”, “tự chuyển hóa”.
 - D) Truyền thống là quốc gia; phi truyền thống gồm cả con người, cộng đồng, nhân loại.
@@ -175707,11 +175707,11 @@
 **Nguồn kiến thức:** hp2-l07-f27
 **Dạng câu hỏi:** Nhận diện
 **Trạng thái nguồn:** syllabus
-**Câu hỏi:** Ý nào thể hiện đúng trọng tâm của “Nguyên nhân sâu xa gắn với mất an ninh năng lượng”?
+**Câu hỏi:** Ý nào thể hiện đúng trọng tâm của “Nguy cơ mất an ninh năng lượng trên thế giới”?
 
 - A) Tấn công mạng, đánh cắp dữ liệu đe dọa hệ thống thông tin quan trọng, chuyển đổi số.
 - B) Ma túy, mua bán người, rửa tiền, buôn lậu, lừa đảo kinh tế.
-- C) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- C) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - D) Có thể bùng phát thành xung đột quân sự.
 
 **Đáp án:** C
@@ -175726,15 +175726,15 @@
 **Nguồn kiến thức:** hp2-l07-f27
 **Dạng câu hỏi:** Đảo chiều
 **Trạng thái nguồn:** syllabus
-**Câu hỏi:** Mô tả “Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng” tương ứng với ý nền nào?
+**Câu hỏi:** Mô tả “Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng” tương ứng với ý nền nào?
 
 - A) Nhược điểm của cách tiếp cận theo góc độ thời gian
 - B) Nguyên nhân làm gia tăng nguy cơ phi truyền thống
 - C) Khác biệt về đối tượng, chủ thể giữa hai loại an ninh
-- D) Nguyên nhân sâu xa gắn với mất an ninh năng lượng
+- D) Nguy cơ mất an ninh năng lượng trên thế giới
 
 **Đáp án:** D
-**Giải thích:** Mô tả này gắn với ý nền “Nguyên nhân sâu xa gắn với mất an ninh năng lượng”. Năng lượng là đầu vào sống còn nên dễ bị tranh giành.
+**Giải thích:** Mô tả này gắn với ý nền “Nguy cơ mất an ninh năng lượng trên thế giới”. Năng lượng là đầu vào sống còn nên dễ bị tranh giành.
 **Nguồn tham khảo:** Đề cương ôn tập Học phần II (bản chụp), Bài 7, mục II.1, trang 14
 
 ### Q009250
@@ -175745,15 +175745,15 @@
 **Nguồn kiến thức:** hp2-l07-f27
 **Dạng câu hỏi:** Đảo chiều
 **Trạng thái nguồn:** syllabus
-**Câu hỏi:** Đọc nhận định: “Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng”. Ý nền nào đang được nhắc đến?
+**Câu hỏi:** Đọc nhận định: “Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng”. Ý nền nào đang được nhắc đến?
 
 - A) Bản chất việc xác định vấn đề an ninh phi truyền thống
 - B) Nội dung phòng ngừa từ bên trong đất nước
-- C) Nguyên nhân sâu xa gắn với mất an ninh năng lượng
+- C) Nguy cơ mất an ninh năng lượng trên thế giới
 - D) Vị trí an ninh phi truyền thống theo Đảng, Nhà nước
 
 **Đáp án:** C
-**Giải thích:** Mô tả này gắn với ý nền “Nguyên nhân sâu xa gắn với mất an ninh năng lượng”. Năng lượng là đầu vào sống còn nên dễ bị tranh giành.
+**Giải thích:** Mô tả này gắn với ý nền “Nguy cơ mất an ninh năng lượng trên thế giới”. Năng lượng là đầu vào sống còn nên dễ bị tranh giành.
 **Nguồn tham khảo:** Đề cương ôn tập Học phần II (bản chụp), Bài 7, mục II.1, trang 14
 
 ### Q009251
@@ -175764,15 +175764,15 @@
 **Nguồn kiến thức:** hp2-l07-f27
 **Dạng câu hỏi:** Đảo chiều
 **Trạng thái nguồn:** syllabus
-**Câu hỏi:** Nếu đề bài nêu “Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng”, bạn chọn tên ý nền nào?
+**Câu hỏi:** Nếu đề bài nêu “Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng”, bạn chọn tên ý nền nào?
 
 - A) Đòi đa nguyên, phi chính trị hóa vũ trang thuộc nguy cơ
-- B) Nguyên nhân sâu xa gắn với mất an ninh năng lượng
+- B) Nguy cơ mất an ninh năng lượng trên thế giới
 - C) Nhận thức mới về sức mạnh quân sự sau Chiến tranh Lạnh
 - D) Tác động đến lĩnh vực khoa học và công nghệ
 
 **Đáp án:** B
-**Giải thích:** Mô tả này gắn với ý nền “Nguyên nhân sâu xa gắn với mất an ninh năng lượng”. Năng lượng là đầu vào sống còn nên dễ bị tranh giành.
+**Giải thích:** Mô tả này gắn với ý nền “Nguy cơ mất an ninh năng lượng trên thế giới”. Năng lượng là đầu vào sống còn nên dễ bị tranh giành.
 **Nguồn tham khảo:** Đề cương ôn tập Học phần II (bản chụp), Bài 7, mục II.1, trang 14
 
 ### Q009252
@@ -175783,15 +175783,15 @@
 **Nguồn kiến thức:** hp2-l07-f27
 **Dạng câu hỏi:** Đảo chiều
 **Trạng thái nguồn:** syllabus
-**Câu hỏi:** Chọn nhãn kiến thức khớp với mô tả: “Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng”.
+**Câu hỏi:** Chọn nhãn kiến thức khớp với mô tả: “Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng”.
 
 - A) Tính chất của an ninh phi truyền thống
 - B) Sự tương tác giữa các nguy cơ đe dọa an ninh
-- C) Nguyên nhân sâu xa gắn với mất an ninh năng lượng
+- C) Nguy cơ mất an ninh năng lượng trên thế giới
 - D) Cách nguy cơ phi truyền thống dẫn tới chiến tranh
 
 **Đáp án:** C
-**Giải thích:** Mô tả này gắn với ý nền “Nguyên nhân sâu xa gắn với mất an ninh năng lượng”. Năng lượng là đầu vào sống còn nên dễ bị tranh giành.
+**Giải thích:** Mô tả này gắn với ý nền “Nguy cơ mất an ninh năng lượng trên thế giới”. Năng lượng là đầu vào sống còn nên dễ bị tranh giành.
 **Nguồn tham khảo:** Đề cương ôn tập Học phần II (bản chụp), Bài 7, mục II.1, trang 14
 
 ### Q009253
@@ -175806,11 +175806,11 @@
 
 - A) Phương châm chính khi ứng phó nguy cơ phi truyền thống — Lấy chủ động phòng ngừa và đấu tranh ngăn chặn từ xa làm chính.
 - B) Dạng của nguy cơ ô nhiễm môi trường, dịch bệnh — Phi bạo lực.
-- C) Nguyên nhân sâu xa gắn với mất an ninh năng lượng — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- C) Nguy cơ mất an ninh năng lượng trên thế giới — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - D) Nhận thức về tham nhũng trong các nguy cơ phi truyền thống — Hiện tượng tiêu cực, ảnh hưởng hiệu lực quản trị, là nguy cơ lớn đe dọa ổn định đất nước.
 
 **Đáp án:** C
-**Giải thích:** Tình huống liên hệ đến cặp “Nguyên nhân sâu xa gắn với mất an ninh năng lượng — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng”. Năng lượng là đầu vào sống còn nên dễ bị tranh giành.
+**Giải thích:** Tình huống liên hệ đến cặp “Nguy cơ mất an ninh năng lượng trên thế giới — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng”. Năng lượng là đầu vào sống còn nên dễ bị tranh giành.
 **Nguồn tham khảo:** Đề cương ôn tập Học phần II (bản chụp), Bài 7, mục II.1, trang 14
 
 ### Q009254
@@ -175826,10 +175826,10 @@
 - A) Nhiệm vụ mới đặt ra cho lực lượng vũ trang — Phòng chống thiên tai, cứu nạn, tác chiến không gian mạng, chống khủng bố.
 - B) Vị trí an ninh phi truyền thống theo Đảng, Nhà nước — Bộ phận ngày càng quan trọng của an ninh quốc gia, gắn bó chặt chẽ với an ninh truyền thống.
 - C) Điểm tương đồng của an ninh truyền thống và phi truyền thống — Cùng tạo thành an ninh quốc gia.
-- D) Nguyên nhân sâu xa gắn với mất an ninh năng lượng — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- D) Nguy cơ mất an ninh năng lượng trên thế giới — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 
 **Đáp án:** D
-**Giải thích:** Tình huống liên hệ đến cặp “Nguyên nhân sâu xa gắn với mất an ninh năng lượng — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng”. Năng lượng là đầu vào sống còn nên dễ bị tranh giành.
+**Giải thích:** Tình huống liên hệ đến cặp “Nguy cơ mất an ninh năng lượng trên thế giới — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng”. Năng lượng là đầu vào sống còn nên dễ bị tranh giành.
 **Nguồn tham khảo:** Đề cương ôn tập Học phần II (bản chụp), Bài 7, mục II.1, trang 14
 
 ### Q009255
@@ -175845,10 +175845,10 @@
 - A) Đặc điểm của an ninh quốc gia ngày nay — Không chỉ là chuyện riêng của mỗi nước mà gắn bó chặt chẽ với các quốc gia khác.
 - B) Nội dung phòng ngừa từ bên trong đất nước — Nâng cao sức mạnh, năng lực tổng hợp quốc gia, bảo đảm ổn định các quan hệ xã hội.
 - C) Cách nguy cơ phi truyền thống dẫn tới chiến tranh — Tranh chấp nước, năng lượng, xung đột sắc tộc, tôn giáo có thể thành xung đột vũ trang.
-- D) Nguyên nhân sâu xa gắn với mất an ninh năng lượng — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- D) Nguy cơ mất an ninh năng lượng trên thế giới — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 
 **Đáp án:** D
-**Giải thích:** Tình huống liên hệ đến cặp “Nguyên nhân sâu xa gắn với mất an ninh năng lượng — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng”. Năng lượng là đầu vào sống còn nên dễ bị tranh giành.
+**Giải thích:** Tình huống liên hệ đến cặp “Nguy cơ mất an ninh năng lượng trên thế giới — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng”. Năng lượng là đầu vào sống còn nên dễ bị tranh giành.
 **Nguồn tham khảo:** Đề cương ôn tập Học phần II (bản chụp), Bài 7, mục II.1, trang 14
 
 ### Q009256
@@ -175862,12 +175862,12 @@
 **Câu hỏi:** Khi liên hệ bài học với thực tiễn: Các cường quốc giành giật mỏ dầu, đường ống khiến một vùng luôn căng thẳng. Nhận định nào phù hợp?
 
 - A) Khác biệt về đối tượng, chủ thể giữa hai loại an ninh — Truyền thống là quốc gia; phi truyền thống gồm cả con người, cộng đồng, nhân loại.
-- B) Nguyên nhân sâu xa gắn với mất an ninh năng lượng — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- B) Nguy cơ mất an ninh năng lượng trên thế giới — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - C) Tác động đến đời sống tư tưởng – văn hóa — Thông tin xấu độc, văn hóa phẩm độc hại tác động tiêu cực tới tư tưởng, lối sống thanh niên.
 - D) Tội phạm xuyên quốc gia chủ yếu hoạt động ở Việt Nam — Ma túy, mua bán người, rửa tiền, buôn lậu, lừa đảo kinh tế.
 
 **Đáp án:** B
-**Giải thích:** Tình huống liên hệ đến cặp “Nguyên nhân sâu xa gắn với mất an ninh năng lượng — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng”. Năng lượng là đầu vào sống còn nên dễ bị tranh giành.
+**Giải thích:** Tình huống liên hệ đến cặp “Nguy cơ mất an ninh năng lượng trên thế giới — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng”. Năng lượng là đầu vào sống còn nên dễ bị tranh giành.
 **Nguồn tham khảo:** Đề cương ôn tập Học phần II (bản chụp), Bài 7, mục II.1, trang 14
 
 ### Q009257
@@ -175878,15 +175878,15 @@
 **Nguồn kiến thức:** hp2-l07-f27
 **Dạng câu hỏi:** Ghép nối
 **Trạng thái nguồn:** syllabus
-**Câu hỏi:** Đề mục “Nguyên nhân sâu xa gắn với mất an ninh năng lượng” được ghép đúng với mô tả nào?
+**Câu hỏi:** Đề mục “Nguy cơ mất an ninh năng lượng trên thế giới” được ghép đúng với mô tả nào?
 
-- A) Nguyên nhân sâu xa gắn với mất an ninh năng lượng — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- A) Nguy cơ mất an ninh năng lượng trên thế giới — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - B) Khái niệm an ninh phi truyền thống — Sự ổn định, phát triển bền vững của các quan hệ, lợi ích cơ bản mang tính phi quân sự, phi vũ trang.
 - C) Sự tương tác giữa các nguy cơ đe dọa an ninh — Ảnh hưởng, chuyển hóa, cộng hưởng lẫn nhau và quan hệ chặt chẽ với an ninh truyền thống.
 - D) Điểm tương đồng của an ninh truyền thống và phi truyền thống — Cùng tạo thành an ninh quốc gia.
 
 **Đáp án:** A
-**Giải thích:** “Nguyên nhân sâu xa gắn với mất an ninh năng lượng” được ghép với mô tả “Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng”. Năng lượng là đầu vào sống còn nên dễ bị tranh giành.
+**Giải thích:** “Nguy cơ mất an ninh năng lượng trên thế giới” được ghép với mô tả “Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng”. Năng lượng là đầu vào sống còn nên dễ bị tranh giành.
 **Nguồn tham khảo:** Đề cương ôn tập Học phần II (bản chụp), Bài 7, mục II.1, trang 14
 
 ### Q009258
@@ -175897,15 +175897,15 @@
 **Nguồn kiến thức:** hp2-l07-f27
 **Dạng câu hỏi:** Ghép nối
 **Trạng thái nguồn:** syllabus
-**Câu hỏi:** Trong bảng ghi nhớ, nội dung nào cần nối với “Nguyên nhân sâu xa gắn với mất an ninh năng lượng”?
+**Câu hỏi:** Trong bảng ghi nhớ, nội dung nào cần nối với “Nguy cơ mất an ninh năng lượng trên thế giới”?
 
 - A) Khái niệm an ninh phi truyền thống — Sự ổn định, phát triển bền vững của các quan hệ, lợi ích cơ bản mang tính phi quân sự, phi vũ trang.
-- B) Nguyên nhân sâu xa gắn với mất an ninh năng lượng — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- B) Nguy cơ mất an ninh năng lượng trên thế giới — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - C) An ninh phi truyền thống nhìn dưới góc độ thời gian — Các vấn đề an ninh mới xuất hiện sau khi kết thúc Chiến tranh Lạnh.
 - D) Đòi đa nguyên, phi chính trị hóa vũ trang thuộc nguy cơ — Nguy cơ “tự diễn biến”, “tự chuyển hóa”.
 
 **Đáp án:** B
-**Giải thích:** “Nguyên nhân sâu xa gắn với mất an ninh năng lượng” được ghép với mô tả “Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng”. Năng lượng là đầu vào sống còn nên dễ bị tranh giành.
+**Giải thích:** “Nguy cơ mất an ninh năng lượng trên thế giới” được ghép với mô tả “Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng”. Năng lượng là đầu vào sống còn nên dễ bị tranh giành.
 **Nguồn tham khảo:** Đề cương ôn tập Học phần II (bản chụp), Bài 7, mục II.1, trang 14
 
 ### Q009259
@@ -175916,15 +175916,15 @@
 **Nguồn kiến thức:** hp2-l07-f27
 **Dạng câu hỏi:** Ghép nối
 **Trạng thái nguồn:** syllabus
-**Câu hỏi:** Chọn cặp ghép đúng cho kiến thức “Nguyên nhân sâu xa gắn với mất an ninh năng lượng”.
+**Câu hỏi:** Chọn cặp ghép đúng cho kiến thức “Nguy cơ mất an ninh năng lượng trên thế giới”.
 
 - A) Khái niệm toàn cầu hóa — Quá trình gia tăng quan hệ, dòng chảy xuyên quốc gia về kinh tế, con người, dịch vụ, thông tin.
 - B) Tính chất của an ninh phi truyền thống — Xuyên quốc gia, toàn cầu; đan xen, chuyển hóa; khó lường, bất ngờ.
-- C) Nguyên nhân sâu xa gắn với mất an ninh năng lượng — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- C) Nguy cơ mất an ninh năng lượng trên thế giới — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - D) Tác động đến sự lãnh đạo của Đảng, quản lý Nhà nước — Bị lợi dụng để xuyên tạc, làm giảm niềm tin của Nhân dân; đòi hỏi cao năng lực quản trị.
 
 **Đáp án:** C
-**Giải thích:** “Nguyên nhân sâu xa gắn với mất an ninh năng lượng” được ghép với mô tả “Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng”. Năng lượng là đầu vào sống còn nên dễ bị tranh giành.
+**Giải thích:** “Nguy cơ mất an ninh năng lượng trên thế giới” được ghép với mô tả “Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng”. Năng lượng là đầu vào sống còn nên dễ bị tranh giành.
 **Nguồn tham khảo:** Đề cương ôn tập Học phần II (bản chụp), Bài 7, mục II.1, trang 14
 
 ### Q009260
@@ -175935,15 +175935,15 @@
 **Nguồn kiến thức:** hp2-l07-f27
 **Dạng câu hỏi:** Ghép nối
 **Trạng thái nguồn:** syllabus
-**Câu hỏi:** Bạn đang tạo thẻ học “Nguyên nhân sâu xa gắn với mất an ninh năng lượng”. Mặt sau nào khớp nhất?
+**Câu hỏi:** Bạn đang tạo thẻ học “Nguy cơ mất an ninh năng lượng trên thế giới”. Mặt sau nào khớp nhất?
 
-- A) Nguyên nhân sâu xa gắn với mất an ninh năng lượng — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- A) Nguy cơ mất an ninh năng lượng trên thế giới — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - B) Ví dụ các mối đe dọa an ninh phi truyền thống — Biến đổi khí hậu, dịch bệnh, khủng bố, tội phạm mạng.
 - C) Khái niệm nguy cơ đe dọa an ninh phi truyền thống — Mâu thuẫn, yếu tố tiêu cực phi quân sự có khả năng lan truyền rộng, đe dọa sự ổn định, phát triển.
 - D) Sự tương tác giữa các nguy cơ đe dọa an ninh — Ảnh hưởng, chuyển hóa, cộng hưởng lẫn nhau và quan hệ chặt chẽ với an ninh truyền thống.
 
 **Đáp án:** A
-**Giải thích:** “Nguyên nhân sâu xa gắn với mất an ninh năng lượng” được ghép với mô tả “Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng”. Năng lượng là đầu vào sống còn nên dễ bị tranh giành.
+**Giải thích:** “Nguy cơ mất an ninh năng lượng trên thế giới” được ghép với mô tả “Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng”. Năng lượng là đầu vào sống còn nên dễ bị tranh giành.
 **Nguồn tham khảo:** Đề cương ôn tập Học phần II (bản chụp), Bài 7, mục II.1, trang 14
 
 ### Q009261
@@ -176129,7 +176129,7 @@
 
 - A) Khái niệm an ninh phi truyền thống
 - B) Tội phạm xuyên quốc gia chủ yếu hoạt động ở Việt Nam
-- C) Nguyên nhân sâu xa gắn với mất an ninh năng lượng
+- C) Nguy cơ mất an ninh năng lượng trên thế giới
 - D) Nguyên nhân làm gia tăng nguy cơ phi truyền thống
 
 **Đáp án:** B
@@ -176509,7 +176509,7 @@
 
 - A) Tình hình an ninh lương thực ở Việt Nam hiện nay
 - B) Đòi đa nguyên, phi chính trị hóa vũ trang thuộc nguy cơ
-- C) Nguyên nhân sâu xa gắn với mất an ninh năng lượng
+- C) Nguy cơ mất an ninh năng lượng trên thế giới
 - D) Ví dụ các mối đe dọa an ninh phi truyền thống
 
 **Đáp án:** B
@@ -176775,7 +176775,7 @@
 
 - A) Hiện tượng tiêu cực, ảnh hưởng hiệu lực quản trị, là nguy cơ lớn đe dọa ổn định đất nước.
 - B) An ninh gắn với đe dọa quân sự, chính trị đối với chủ quyền, lãnh thổ, chế độ chính trị quốc gia.
-- C) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- C) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - D) Nguy cơ “tự diễn biến”, “tự chuyển hóa”.
 
 **Đáp án:** A
@@ -176830,7 +176830,7 @@
 **Trạng thái nguồn:** syllabus
 **Câu hỏi:** Phát biểu nào không làm sai lệch kiến thức về “Nhận thức về tham nhũng trong các nguy cơ phi truyền thống”?
 
-- A) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- A) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - B) Mâu thuẫn, yếu tố tiêu cực phi quân sự có khả năng lan truyền rộng, đe dọa sự ổn định, phát triển.
 - C) Phòng chống thiên tai, cứu nạn, tác chiến không gian mạng, chống khủng bố.
 - D) Hiện tượng tiêu cực, ảnh hưởng hiệu lực quản trị, là nguy cơ lớn đe dọa ổn định đất nước.
@@ -177194,7 +177194,7 @@
 - A) Biến đổi khí hậu, dịch bệnh, khủng bố, tội phạm mạng.
 - B) Tấn công mạng, đánh cắp dữ liệu đe dọa hệ thống thông tin quan trọng, chuyển đổi số.
 - C) Cấp quốc gia cơ bản chủ động, nhưng một bộ phận dân cư còn khó tiếp cận lương thực.
-- D) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- D) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 
 **Đáp án:** C
 **Giải thích:** An ninh lương thực gồm cả đủ lương thực và khả năng tiếp cận của người dân.
@@ -177726,7 +177726,7 @@
 - A) Khác biệt về đối tượng, chủ thể giữa hai loại an ninh — Truyền thống là quốc gia; phi truyền thống gồm cả con người, cộng đồng, nhân loại.
 - B) Dạng thức tồn tại của các nguy cơ phi truyền thống — Có bạo lực và phi bạo lực.
 - C) Tác động đến sự lãnh đạo của Đảng, quản lý Nhà nước — Bị lợi dụng để xuyên tạc, làm giảm niềm tin của Nhân dân; đòi hỏi cao năng lực quản trị.
-- D) Nguyên nhân sâu xa gắn với mất an ninh năng lượng — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- D) Nguy cơ mất an ninh năng lượng trên thế giới — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 
 **Đáp án:** C
 **Giải thích:** Tình huống liên hệ đến cặp “Tác động đến sự lãnh đạo của Đảng, quản lý Nhà nước — Bị lợi dụng để xuyên tạc, làm giảm niềm tin của Nhân dân; đòi hỏi cao năng lực quản trị”. Cần quản trị tốt và thông tin minh bạch để không bị lợi dụng.
@@ -177781,7 +177781,7 @@
 **Câu hỏi:** Đề mục “Tác động đến sự lãnh đạo của Đảng, quản lý Nhà nước” được ghép đúng với mô tả nào?
 
 - A) Ví dụ các mối đe dọa an ninh phi truyền thống — Biến đổi khí hậu, dịch bệnh, khủng bố, tội phạm mạng.
-- B) Nguyên nhân sâu xa gắn với mất an ninh năng lượng — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- B) Nguy cơ mất an ninh năng lượng trên thế giới — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - C) Sự tương tác giữa các nguy cơ đe dọa an ninh — Ảnh hưởng, chuyển hóa, cộng hưởng lẫn nhau và quan hệ chặt chẽ với an ninh truyền thống.
 - D) Tác động đến sự lãnh đạo của Đảng, quản lý Nhà nước — Bị lợi dụng để xuyên tạc, làm giảm niềm tin của Nhân dân; đòi hỏi cao năng lực quản trị.
 
@@ -177896,7 +177896,7 @@
 
 - A) Cấp quốc gia cơ bản chủ động, nhưng một bộ phận dân cư còn khó tiếp cận lương thực.
 - B) Thông tin xấu độc, văn hóa phẩm độc hại tác động tiêu cực tới tư tưởng, lối sống thanh niên.
-- C) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- C) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - D) Mâu thuẫn, yếu tố tiêu cực phi quân sự có khả năng lan truyền rộng, đe dọa sự ổn định, phát triển.
 
 **Đáp án:** B
@@ -177952,7 +177952,7 @@
 **Câu hỏi:** Bạn đang ôn thẻ “Tác động đến đời sống tư tưởng – văn hóa”. Mặt sau ghi nội dung nào?
 
 - A) Thông tin xấu độc, văn hóa phẩm độc hại tác động tiêu cực tới tư tưởng, lối sống thanh niên.
-- B) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- B) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - C) Có bạo lực và phi bạo lực.
 - D) Khôn lường, có thể hủy hoại cuộc sống cộng đồng trên phạm vi khu vực, toàn cầu.
 
@@ -178028,7 +178028,7 @@
 **Câu hỏi:** Đọc nhận định: “Thông tin xấu độc, văn hóa phẩm độc hại tác động tiêu cực tới tư tưởng, lối sống thanh niên”. Ý nền nào đang được nhắc đến?
 
 - A) Vị trí an ninh phi truyền thống theo Đảng, Nhà nước
-- B) Nguyên nhân sâu xa gắn với mất an ninh năng lượng
+- B) Nguy cơ mất an ninh năng lượng trên thế giới
 - C) An ninh phi truyền thống nhìn dưới góc độ thời gian
 - D) Tác động đến đời sống tư tưởng – văn hóa
 
@@ -178942,7 +178942,7 @@
 - A) Cách nguy cơ phi truyền thống dẫn tới chiến tranh — Tranh chấp nước, năng lượng, xung đột sắc tộc, tôn giáo có thể thành xung đột vũ trang.
 - B) Tình hình an ninh lương thực ở Việt Nam hiện nay — Cấp quốc gia cơ bản chủ động, nhưng một bộ phận dân cư còn khó tiếp cận lương thực.
 - C) Nhược điểm của cách tiếp cận theo góc độ thời gian — Nhiều vấn đề như thiên tai, dịch bệnh đã xuất hiện trước Chiến tranh Lạnh.
-- D) Nguyên nhân sâu xa gắn với mất an ninh năng lượng — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- D) Nguy cơ mất an ninh năng lượng trên thế giới — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 
 **Đáp án:** A
 **Giải thích:** “Cách nguy cơ phi truyền thống dẫn tới chiến tranh” được ghép với mô tả “Tranh chấp nước, năng lượng, xung đột sắc tộc, tôn giáo có thể thành xung đột vũ trang”. Tranh chấp tài nguyên và mâu thuẫn sắc tộc, tôn giáo là ngòi xung đột.
@@ -179262,7 +179262,7 @@
 **Trạng thái nguồn:** syllabus
 **Câu hỏi:** Cổng dịch vụ công tê liệt sau một đợt xâm nhập lấy trộm hồ sơ. Từ nội dung đã học, lựa chọn nào giải thích sát nhất?
 
-- A) Nguyên nhân sâu xa gắn với mất an ninh năng lượng — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- A) Nguy cơ mất an ninh năng lượng trên thế giới — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - B) Tác động đến lĩnh vực khoa học và công nghệ — Tấn công mạng, đánh cắp dữ liệu đe dọa hệ thống thông tin quan trọng, chuyển đổi số.
 - C) Tình hình an ninh lương thực ở Việt Nam hiện nay — Cấp quốc gia cơ bản chủ động, nhưng một bộ phận dân cư còn khó tiếp cận lương thực.
 - D) Phương châm chính khi ứng phó nguy cơ phi truyền thống — Lấy chủ động phòng ngừa và đấu tranh ngăn chặn từ xa làm chính.
@@ -179321,7 +179321,7 @@
 
 - A) Tác động đến lĩnh vực khoa học và công nghệ — Tấn công mạng, đánh cắp dữ liệu đe dọa hệ thống thông tin quan trọng, chuyển đổi số.
 - B) Mối quan hệ giữa hai loại hình an ninh — Biện chứng, đan xen, chuyển hóa lẫn nhau.
-- C) Nguyên nhân sâu xa gắn với mất an ninh năng lượng — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- C) Nguy cơ mất an ninh năng lượng trên thế giới — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - D) Nhận thức về tham nhũng trong các nguy cơ phi truyền thống — Hiện tượng tiêu cực, ảnh hưởng hiệu lực quản trị, là nguy cơ lớn đe dọa ổn định đất nước.
 
 **Đáp án:** A
@@ -179529,7 +179529,7 @@
 **Câu hỏi:** Mô tả “Bộ phận ngày càng quan trọng của an ninh quốc gia, gắn bó chặt chẽ với an ninh truyền thống” tương ứng với ý nền nào?
 
 - A) Điểm khác về hậu quả so với an ninh truyền thống
-- B) Nguyên nhân sâu xa gắn với mất an ninh năng lượng
+- B) Nguy cơ mất an ninh năng lượng trên thế giới
 - C) Khái niệm an ninh phi truyền thống
 - D) Vị trí an ninh phi truyền thống theo Đảng, Nhà nước
 
@@ -179719,7 +179719,7 @@
 **Câu hỏi:** Chọn cặp ghép đúng cho kiến thức “Vị trí an ninh phi truyền thống theo Đảng, Nhà nước”.
 
 - A) Vị trí an ninh phi truyền thống theo Đảng, Nhà nước — Bộ phận ngày càng quan trọng của an ninh quốc gia, gắn bó chặt chẽ với an ninh truyền thống.
-- B) Nguyên nhân sâu xa gắn với mất an ninh năng lượng — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- B) Nguy cơ mất an ninh năng lượng trên thế giới — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - C) Dạng thức tồn tại của các nguy cơ phi truyền thống — Có bạo lực và phi bạo lực.
 - D) Nhận thức mới về sức mạnh quân sự sau Chiến tranh Lạnh — Sức mạnh quân sự không còn là lợi thế duy nhất để duy trì sức mạnh quốc gia.
 
@@ -179987,7 +179987,7 @@
 - A) Thành tố cấu thành an ninh phi truyền thống — Các vấn đề an ninh phi truyền thống cụ thể.
 - B) Yêu cầu đi kèm khi ứng phó nguy cơ phi truyền thống — Đi đôi với bảo đảm an ninh truyền thống, cảnh giác âm mưu lợi dụng chống phá.
 - C) Nhận thức mới về sức mạnh quân sự sau Chiến tranh Lạnh — Sức mạnh quân sự không còn là lợi thế duy nhất để duy trì sức mạnh quốc gia.
-- D) Nguyên nhân sâu xa gắn với mất an ninh năng lượng — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- D) Nguy cơ mất an ninh năng lượng trên thế giới — Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 
 **Đáp án:** B
 **Giải thích:** Tình huống liên hệ đến cặp “Yêu cầu đi kèm khi ứng phó nguy cơ phi truyền thống — Đi đôi với bảo đảm an ninh truyền thống, cảnh giác âm mưu lợi dụng chống phá”. Không vì lo nguy cơ mới mà lơi lỏng nhiệm vụ truyền thống.
@@ -180195,7 +180195,7 @@
 
 - A) Phi bạo lực.
 - B) Các vấn đề an ninh phi truyền thống cụ thể.
-- C) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- C) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - D) Lấy chủ động phòng ngừa và đấu tranh ngăn chặn từ xa làm chính.
 
 **Đáp án:** D
@@ -180288,7 +180288,7 @@
 **Trạng thái nguồn:** syllabus
 **Câu hỏi:** Mô tả “Lấy chủ động phòng ngừa và đấu tranh ngăn chặn từ xa làm chính” tương ứng với ý nền nào?
 
-- A) Nguyên nhân sâu xa gắn với mất an ninh năng lượng
+- A) Nguy cơ mất an ninh năng lượng trên thế giới
 - B) Điểm tương đồng của an ninh truyền thống và phi truyền thống
 - C) Hậu quả nếu giải quyết không tốt
 - D) Phương châm chính khi ứng phó nguy cơ phi truyền thống
@@ -180612,7 +180612,7 @@
 **Câu hỏi:** Bạn đang ôn thẻ “Nội dung phòng ngừa từ bên trong đất nước”. Mặt sau ghi nội dung nào?
 
 - A) Đa dạng, không có cơ cấu chặt chẽ, không mang tính chất quân sự.
-- B) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân của nhiều xung đột, điểm nóng.
+- B) Cạnh tranh kiểm soát nguồn năng lượng là nguyên nhân sâu xa của nhiều xung đột, điểm nóng.
 - C) Nâng cao sức mạnh, năng lực tổng hợp quốc gia, bảo đảm ổn định các quan hệ xã hội.
 - D) Hợp tác song phương, đa phương, huy động sức mạnh tổng hợp của toàn xã hội.
 
@@ -180726,7 +180726,7 @@
 **Câu hỏi:** Chọn nhãn kiến thức khớp với mô tả: “Nâng cao sức mạnh, năng lực tổng hợp quốc gia, bảo đảm ổn định các quan hệ xã hội”.
 
 - A) Nguồn gốc của các nguy cơ an ninh phi truyền thống
-- B) Nguyên nhân sâu xa gắn với mất an ninh năng lượng
+- B) Nguy cơ mất an ninh năng lượng trên thế giới
 - C) Nội dung phòng ngừa từ bên trong đất nước
 - D) Phương pháp giải quyết vấn đề an ninh phi truyền thống
 
