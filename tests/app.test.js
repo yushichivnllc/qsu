@@ -162,6 +162,11 @@ test('every course is one folder: introduction, facts and generated bank', () =>
   }
 });
 
+test('the course gate shows the totals of all courses', () => {
+  const total = (key) => Object.values(app.SUBJECTS).reduce((sum, subject) => sum + subject[key], 0).toLocaleString('vi-VN');
+  assert.ok(read('index.html').includes(`<b>${total('questionCount')}</b><span>biến thể câu hỏi</span><small>từ ${total('anchorCount')} ý kiến thức nền</small>`));
+});
+
 test('each course introduction offers the three study modes', () => {
   const html = read('index.html');
   const modes = [...html.matchAll(/class="study-mode" type="button" data-open="(\w+)"/g)].map((match) => match[1]);
