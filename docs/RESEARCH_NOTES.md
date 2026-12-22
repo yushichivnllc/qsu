@@ -17,8 +17,8 @@ Trước thay đổi, app là static HTML/CSS/JS, map cũ có 18 bài (HP I 11 b
 Sau thay đổi:
 
 - Map là **10 chủ đề HP I + 7 chủ đề HP II**, đúng bảng Điều 8 của dự thảo.
-- `src/facts.tsv` có 300 dòng nguồn, 7 cột, gồm reference và `source_status`.
-- `src/ques.md` được sinh lại: 6.000 biến thể, 300 nhóm × 20, HP I 3.600/HP II 2.400.
+- `courses/gdqp/facts.tsv` có 300 dòng nguồn, 7 cột, gồm reference và `source_status`.
+- `courses/gdqp/ques.md` được sinh lại: 6.000 biến thể, 300 nhóm × 20, HP I 3.600/HP II 2.400.
 - Parser của app kiểm tra đủ 17 chủ đề, trạng thái nguồn, bốn lựa chọn và phân bổ câu.
 - `data-theme="poster"` được giữ cố định; không đọc/ghi `onphong.layout` và không có settings chọn theme.
 - Câu liên hệ dùng cặp `nhãn — nội dung` để giảm trường hợp nhiều nguyên tắc đúng cùng lúc; validator kiểm tra định dạng này.

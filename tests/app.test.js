@@ -4,9 +4,11 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const app = require('../app.js');
-const bankMarkdown = fs.readFileSync(path.join(__dirname, '..', 'src', 'ques.md'), 'utf8');
-const networkBankMarkdown = fs.readFileSync(path.join(__dirname, '..', 'src', 'network-ques.md'), 'utf8');
-const osBankMarkdown = fs.readFileSync(path.join(__dirname, '..', 'src', 'os-ques.md'), 'utf8');
+const root = path.join(__dirname, '..');
+const read = (...parts) => fs.readFileSync(path.join(root, ...parts), 'utf8');
+const bankMarkdown = read('courses', 'gdqp', 'ques.md');
+const networkBankMarkdown = read('courses', 'network', 'ques.md');
+const osBankMarkdown = read('courses', 'os', 'ques.md');
 
 test('the browser parser and validator accept the generated 6,000-item bank', () => {
   const parsed = app.parseQuestionBank(bankMarkdown);
@@ -110,12 +112,9 @@ test('the initial page gates study content behind an explicit subject choice', (
   assert.match(html, /data-subject="os"/);
   assert.ok(html.indexOf('data-subject="network"') < html.indexOf('data-subject="gdqp"'), 'network is subject 01 and GDQP is subject 02');
   assert.ok(html.indexOf('data-subject="gdqp"') < html.indexOf('data-subject="os"'), 'OS is subject 03');
-  for (const id of ['hero', 'source-note', 'practice', 'topics', 'quiz']) {
+  for (const id of ['hero', 'modes', 'source-note', 'course', 'study', 'cards', 'practice', 'topics', 'quiz']) {
     assert.match(html, new RegExp(`id="${id}"[^>]*\\shidden|hidden[^>]*id="${id}"`), `${id} starts hidden`);
   }
-  assert.equal(app.SUBJECTS.network.bank, 'src/network-ques.md');
-  assert.equal(app.SUBJECTS.gdqp.bank, 'src/ques.md');
-  assert.equal(app.SUBJECTS.os.bank, 'src/os-ques.md');
   assert.match(html, /id="countOs1"/);
   assert.match(html, /id="countOs2"/);
 });
@@ -144,4 +143,52 @@ test('feedback drops the repeated answer sentence and separates per-option revie
   const [gdqp] = app.parseQuestionBank(bankMarkdown);
   assert.equal(app.trimLead(gdqp.why, 'ABCD'[gdqp.correct], gdqp.answers[gdqp.correct]), gdqp.why);
   assert.deepEqual(app.splitExplanation(gdqp.why), { main: gdqp.why, reviews: [] });
+});
+
+test('every course is one folder: introduction, facts and generated bank', () => {
+  const html = read('index.html');
+  assert.deepEqual(Object.keys(app.SUBJECTS), ['network', 'gdqp', 'os']);
+  for (const [id, subject] of Object.entries(app.SUBJECTS)) {
+    assert.deepEqual(fs.readdirSync(path.join(root, 'courses', id)).sort(), ['course.js', 'facts.tsv', 'ques.md'], id);
+    assert.equal(subject.facts, `courses/${id}/facts.tsv`);
+    assert.equal(subject.bank, `courses/${id}/ques.md`);
+    assert.ok(subject.summary.length > 0 && subject.outcomes.length > 0 && subject.sourceTitle && subject.sourceBody, id);
+    assert.ok(subject.topics.every((topic) => subject.modules.includes(topic.module)), id);
+    const script = html.indexOf(`src="courses/${id}/course.js`);
+    assert.ok(script > 0 && script < html.indexOf('src="app.js'), `${id} registers before app.js`);
+  }
+});
+
+test('each course introduction offers the three study modes', () => {
+  const html = read('index.html');
+  const modes = [...html.matchAll(/class="study-mode" type="button" data-open="(\w+)"/g)].map((match) => match[1]);
+  assert.deepEqual(modes, ['study', 'cards', 'setup']);
+});
+
+test('the study mode reads every anchor of a course from its facts.tsv', () => {
+  for (const [id, subject] of Object.entries(app.SUBJECTS)) {
+    const tsv = read('courses', id, 'facts.tsv');
+    const facts = app.parseFacts(tsv, id);
+    assert.equal(facts.length, subject.anchorCount, id);
+    for (const topic of subject.topics) assert.ok(facts.some((fact) => fact.topic === topic.id), `${id} ${topic.id}`);
+    assert.ok(facts.every((fact) => fact.label && fact.answer && fact.explanation && fact.scenario), id);
+    assert.throws(() => app.parseFacts(tsv.replace(/\n[^#\n][^\n]*/, ''), id), /ý nền/, `${id} rejects a missing row`);
+    assert.throws(() => app.parseFacts(tsv.replace(/^([^#\n][^\t\n]*)\t/m, '$1 '), id), /cột/, `${id} rejects a broken row`);
+  }
+});
+
+test('each course has a 3,000-card flashcard deck that goes through every anchor first', () => {
+  assert.equal(app.DECK_SIZE, 3000);
+  for (const [id, markdown] of [['network', networkBankMarkdown], ['gdqp', bankMarkdown], ['os', osBankMarkdown]]) {
+    const { anchorCount } = app.SUBJECTS[id];
+    const deck = app.buildDeck(app.parseQuestionBank(markdown, id));
+    assert.equal(deck.length, 3000, id);
+    assert.equal(new Set(deck.map((card) => card.question.id)).size, 3000, `${id} has no repeated card`);
+    for (let start = 0; start < deck.length; start += anchorCount) {
+      const round = deck.slice(start, start + anchorCount);
+      assert.equal(new Set(round.map((card) => card.question.sourceId)).size, anchorCount, `${id} round at ${start}`);
+      assert.ok(round.every((card) => card.round === start / anchorCount + 1), id);
+    }
+    assert.equal(new Set(deck.slice(0, anchorCount).map((card) => card.question.type)).size, 5, `${id} mixes question types`);
+  }
 });

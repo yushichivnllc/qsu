@@ -62,7 +62,7 @@ Mục tiêu của audit không phải chỉ kiểm tra Markdown parse được. 
 
 **Validator không thể chứng minh:** đáp án học thuật đúng, nguồn có còn hiệu lực, một tình huống chỉ có một cách hiểu, hoặc một câu không có hai đáp án hợp lý. Những hạn chế này được ghi rõ trong UI/README thay vì che đi.
 
-Kiểm thử tự động hiện tại gồm **10/10 Node**, **16/16 Python** và ba generator `--check`. Chromium đã kiểm tra cổng ba môn tại 320/390/640/768/1280/1440px, setup/quiz OS tại 390/1440px và 640px, ảnh JPG/SVG, chuyển môn, keyboard OS 30 câu và reduced motion; không tràn ngang, không lỗi runtime/request, axe-core báo 0 vi phạm ở các trạng thái đã audit. Đây là kiểm thử tự động, không thay thế rà soát học thuật hay kiểm tra trực quan thủ công.
+Kiểm thử tự động hiện tại gồm **16/16 Node**, **16/16 Python** và ba generator `--check`. Chromium đã kiểm tra cả ba môn trên mọi màn (chọn môn, giới thiệu, Học, Flashcard, cài đặt, phản hồi, kết quả) từ 320 đến 1440px: không tràn ngang, axe-core báo 0 vi phạm tại 390 và 1440px; luồng bàn phím, Back/Forward, reduced motion, lưu trữ bị chặn và tải lỗi rồi thử lại đều đạt. Đây là kiểm thử tự động, không thay thế rà soát học thuật hay kiểm tra trực quan thủ công.
 
 ## 4. Công việc còn cần trước khi dùng làm đề thi chính thức
 

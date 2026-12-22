@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build and validate the 3,000-item Computer Networks question bank.
 
-The editable source is ``src/network-facts.tsv``. Each of its 100 study anchors
+The editable source is ``courses/network/facts.tsv``. Each of its 100 study anchors
 is expanded into 30 assessment forms: 2 easy, 8 medium and 20 advanced items.
 The resulting bank contains 3,000 Markdown items: 200 easy, 800 medium and
 2,000 advanced questions. Every item has four options, a key, a detailed
@@ -18,8 +18,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FACTS_PATH = ROOT / "src" / "network-facts.tsv"
-BANK_PATH = ROOT / "src" / "network-ques.md"
+FACTS_PATH = ROOT / "courses" / "network" / "facts.tsv"
+BANK_PATH = ROOT / "courses" / "network" / "ques.md"
 
 TOPICS = {
     "net-01": ("net1", 1, "Mô hình và nền tảng mạng", "Kurose & Ross, Computer Networking: A Top-Down Approach — chương 1; RFC 791 và RFC 793."),
@@ -392,7 +392,7 @@ def main() -> None:
         actual_markdown = BANK_PATH.read_text(encoding="utf-8")
         report = validate_markdown(actual_markdown, facts)
         if actual_markdown != expected_markdown:
-            raise SystemExit("src/network-ques.md đã cũ so với src/network-facts.tsv/generator; chạy python3 scripts/build_network_question_bank.py")
+            raise SystemExit("courses/network/ques.md đã cũ so với courses/network/facts.tsv/generator; chạy python3 scripts/build_network_question_bank.py")
         difficulties = report["difficulties"]
         print(
             f"OK: {report['questions']} câu · {report['anchors']} ý nền · {report['topics']} chủ đề · "

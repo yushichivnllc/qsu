@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build and validate the traceable Markdown question bank.
 
-The source of truth is ``src/facts.tsv``. Each of its 300 study anchors is
+The source of truth is ``courses/gdqp/facts.tsv``. Each of its 300 study anchors is
 expanded into 20 assessment forms, producing 6,000 Markdown items. The bank
 is deliberately transparent that these are variants of study anchors, not
 6,000 independent facts.
@@ -21,8 +21,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FACTS_PATH = ROOT / "src" / "facts.tsv"
-BANK_PATH = ROOT / "src" / "ques.md"
+FACTS_PATH = ROOT / "courses" / "gdqp" / "facts.tsv"
+BANK_PATH = ROOT / "courses" / "gdqp" / "ques.md"
 DRAFT_URL = "https://moet.gov.vn/upload/2007219/20261126/Du_thao_TT_Chuong_trinh_20.11_8ccaf.pdf"
 DRAFT_EXPLANATION_URL = "https://moet.gov.vn/upload/2007219/20261126/Ban-thuyet-minh-Du-thao-Thong-tu-Chuong-trinh-GDQPAN_e46d8.docx"
 
@@ -367,7 +367,7 @@ def main() -> None:
         actual_markdown = BANK_PATH.read_text(encoding="utf-8")
         report = validate_markdown(actual_markdown, facts)
         if actual_markdown != expected_markdown:
-            raise SystemExit("src/ques.md đã cũ so với src/facts.tsv/generator; chạy python3 scripts/build_question_bank.py")
+            raise SystemExit("courses/gdqp/ques.md đã cũ so với courses/gdqp/facts.tsv/generator; chạy python3 scripts/build_question_bank.py")
         print(
             f"OK: {report['questions']} câu · {report['anchors']} ý nền · "
             f"{report['topics']} chủ đề · HP1 {report['hp1']} · HP2 {report['hp2']} · bản tái tạo khớp"

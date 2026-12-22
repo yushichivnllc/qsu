@@ -72,7 +72,9 @@ Yêu cầu kỹ thuật:
 
 Giữ hoặc xây dựng:
 
-- CTA vào đúng phần luyện tập; chọn cả hai học phần/HP I/HP II, hai module mạng hoặc hai module OS; tìm và lọc 17 chủ đề GDQP, 10 chủ đề mạng hoặc 10 chủ đề OS; chọn 30/50/60/100 câu.
+- Mỗi khóa học nằm trong một thư mục `courses/<id>/` (`course.js`, `facts.tsv`, `ques.md`).
+- Bấm vào khóa học hiện phần giới thiệu khóa học, rồi chọn một trong ba chế độ: **Học** (đọc theo chủ đề), **Flashcard** (3.000 thẻ mỗi môn) và **Trắc nghiệm**.
+- Trong Trắc nghiệm: chọn cả hai học phần/HP I/HP II, hai module mạng hoặc hai module OS; tìm và lọc 17 chủ đề GDQP, 10 chủ đề mạng hoặc 10 chủ đề OS; chọn 30/50/60/100 câu.
 - Hiển thị tiến độ, số câu, học phần/chủ đề/dạng, đáp án, giải thích và nguồn; trả lời một lần/câu; bỏ qua có đếm; kết quả không chia cho 0.
 - Khi bắt đầu, chuyển focus vào câu hỏi; feedback/kết quả có thông báo accessible.
 - Khi bank tải lỗi: hiển thị nguyên nhân hiểu được, nút thử lại; không khóa vĩnh viễn nút bắt đầu.
@@ -133,7 +135,7 @@ Validator phải kiểm tra tổng câu, ID, map 10+7, 300×20, bốn option kh�
 ### 8. Đầu ra bàn giao
 
 1. Sửa trực tiếp repo trên nhánh hiện tại.
-2. `src/facts.tsv`, `src/network-facts.tsv`, `src/os-facts.tsv` và các Markdown tương ứng có schema ổn định, giải thích/nguồn/status.
+2. `courses/<id>/facts.tsv` và `courses/<id>/ques.md` của ba khóa có schema ổn định, giải thích/nguồn/status.
 3. Ba generator/validator tái lập được và tests.
 4. Một theme Lưới pixel thống nhất, không có settings chọn theme.
 5. `docs/PROJECT_PROMPT.md` tái sử dụng, `docs/RESEARCH_NOTES.md`, `docs/CONTENT_AUDIT.md`, README/design notes.
