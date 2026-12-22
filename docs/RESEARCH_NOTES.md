@@ -4,13 +4,9 @@
 
 ## 1. Ảnh tham chiếu và hướng thị giác
 
-Ảnh tham chiếu mới nhất dùng nền trắng với lưới navy, checkerboard navy–trắng, typography navy đậm và minh họa nét mực retro. Chỉ các đặc điểm trừu tượng được chuyển sang sản phẩm: bảng màu navy–trắng, lưới giấy, viền in cứng và minh họa tay vẽ local.
+Ảnh tham chiếu mới nhất (22/12/2026) là poster nền đen chia ô lưới 1px, pixel art khối lớn, chữ pixel/dot-matrix và màu nhấn neon lime–tím–vàng. Chỉ các đặc điểm trừu tượng được chuyển sang sản phẩm; chi tiết phân tích ở `audit/07A_PHAN_TICH_ANH.md`, token và quy cách component ở `audit/07B_DESIGN_SYSTEM.md`.
 
-Không sao chép logo, chữ hoặc nhận diện thương hiệu của ảnh tham chiếu. Bộ ảnh local `assets/poster-hero-diner.jpg`, `assets/poster-network-diner.jpg`, `assets/poster-network-wide-diner.jpg`, `assets/poster-gdqp-wide-diner.jpg` và `assets/poster-os.svg` được tạo riêng cho dự án, không phải asset lấy từ ảnh. Không tải font/ảnh ngoài lúc runtime. Sản phẩm dùng **một theme Navy Diner thống nhất**:
-
-- Nền trắng với lưới navy và checkerboard, chữ navy lớn, card/viền in cứng.
-- Ảnh rộng cho card/module, ảnh riêng cho hero; CTA và quiz giữ bố cục quen thuộc, hero chuyển một cột ở tablet khi cần.
-- Cùng một theme được dùng cho subject gate, hero, setup, topics, quiz, kết quả và footer; không có bộ chọn theme hoặc layout preference.
+Không sao chép logo, chữ hoặc nhận diện thương hiệu của ảnh tham chiếu. Toàn bộ pixel art là SVG inline vẽ riêng cho dự án; font Handjet và Be Vietnam Pro (SIL OFL, giấy phép kèm theo) được tự host trong `assets/fonts/`, không tải từ bên ngoài lúc runtime. Sản phẩm dùng **một theme Lưới pixel thống nhất** cho subject gate, hero, setup, topics, quiz, kết quả và footer; không có bộ chọn theme hoặc layout preference. Các ảnh `assets/poster-*` của theme Navy Diner cũ không còn được trang nào tham chiếu.
 
 `index.html` chỉ nạp `styles/sky-study-poster.css`. Các CSS thực nghiệm ở root không được nạp đồng thời.
 

@@ -128,3 +128,20 @@ test('the app ships one fixed poster theme without a theme switcher', () => {
   assert.doesNotMatch(html, /neo-|aurora-/);
   assert.equal((html.match(/<link rel="stylesheet"/g) || []).length, 1);
 });
+
+test('topic search folds Vietnamese diacritics', () => {
+  assert.equal(app.foldText('Định tuyến QUỐC PHÒNG'), 'dinh tuyen quoc phong');
+});
+
+test('feedback drops the repeated answer sentence and separates per-option reviews', () => {
+  for (const [markdown, subjectId] of [[networkBankMarkdown, 'network'], [osBankMarkdown, 'os']]) {
+    for (const question of app.parseQuestionBank(markdown, subjectId)) {
+      const trimmed = app.trimLead(question.why, 'ABCD'[question.correct], question.answers[question.correct]);
+      assert.ok(!trimmed.startsWith('Đáp án đúng là'), question.id);
+      assert.equal(app.splitExplanation(trimmed).reviews.length, 3, question.id);
+    }
+  }
+  const [gdqp] = app.parseQuestionBank(bankMarkdown);
+  assert.equal(app.trimLead(gdqp.why, 'ABCD'[gdqp.correct], gdqp.answers[gdqp.correct]), gdqp.why);
+  assert.deepEqual(app.splitExplanation(gdqp.why), { main: gdqp.why, reviews: [] });
+});

@@ -16,7 +16,7 @@ Mục tiêu của audit không phải chỉ kiểm tra Markdown parse được. 
 | Đảo chiều không một–một | Nhãn cũ có thể trùng hoặc mô tả quá rộng | Nhãn trong từng chủ đề được validator yêu cầu duy nhất; reverse options lấy từ cùng chủ đề | Kiểm tra thủ công các định nghĩa chuyên ngành |
 | Biến thể chỉ đổi lời dẫn | Template cũ lặp | Giữ mô hình 300×20 nhưng công khai rõ; thêm kiểm tra trùng stem, đủ bốn option, đủ 20 biến thể/ý nền | Đây vẫn là biến thể luyện tập, không phải 6.000 sự kiện độc lập |
 | OS trùng stem do dùng lại scenario/nhãn | Validator phát hiện các stem trùng giữa *Aging*/*Starvation* và hai nhãn *Contiguous allocation* | Tách scenario của *Aging*, đổi nhãn file allocation thành *Contiguous file allocation*, sinh lại và kiểm tra đủ 6.000 stem riêng | Giảng viên OS rà soát ngữ nghĩa 200 ý nền và tính không mơ hồ của các biến thể |
-| Nhiều theme làm giao diện phân mảnh | Settings cũ có nhiều palette/layout | Gộp thành một theme Navy Diner thống nhất với nền trắng, lưới/checkerboard navy, typography navy đậm, viền in cứng, minh họa nét mực local và structural CSS | Đã kiểm tra trực quan 320/390/640/768/1280/1440px, reflow 640px tương đương zoom 200% trên desktop 1280px, bàn phím, reduced motion và axe-core; còn đối chiếu nội dung học thuật |
+| Nhiều theme làm giao diện phân mảnh | Settings cũ có nhiều palette/layout | Gộp thành một theme Lưới pixel thống nhất (nền đen, ô lưới, pixel art SVG, font tự host) và structural CSS | Đã kiểm tra bằng Chromium headless 320–1440px gồm reflow 640px, bàn phím, reduced motion và axe-core; còn đối chiếu nội dung học thuật |
 
 ## 2. Reverse audit cho từng dạng câu
 
@@ -70,7 +70,7 @@ Kiểm thử tự động hiện tại gồm **10/10 Node**, **16/16 Python** v�
 2. Đối chiếu bản hợp nhất hiện hành của Hiến pháp, các luật được nhắc trong reference cũ; không suy ra hiệu lực từ snippet tìm kiếm.
 3. Đọc lại PDF Luật 116 bằng bản in/scan rõ hơn trước khi trích nguyên văn các đoạn OCR chưa rõ.
 4. Kiểm tra thông tư MOET cuối cùng và đề cương của từng cơ sở đào tạo; cập nhật map nếu văn bản ban hành khác dự thảo.
-5. Kiểm thử trực quan thủ công theme Navy Diner ở 360px, desktop, quiz, zoom 200% trên trình duyệt thật, bàn phím và `prefers-reduced-motion`. Kiểm thử Chromium tự động đã bao phủ các viewport và reflow 640px nêu trên; vẫn nên xác nhận thêm zoom thật và rà soát trực quan thủ công.
+5. Kiểm thử trực quan thủ công theme Lưới pixel ở 360px, desktop, quiz, zoom 200% trên trình duyệt thật, bàn phím và `prefers-reduced-motion`. Kiểm thử Chromium tự động đã bao phủ các viewport và reflow 640px nêu trên; vẫn nên xác nhận thêm zoom thật và rà soát trực quan thủ công.
 6. Giảng viên/người biên soạn Nguyên lý hệ điều hành rà soát toàn bộ **200 ý nền OS**, ưu tiên các định nghĩa near-synonym, tình huống lập lịch/thay thế trang và các phát biểu về kiến trúc kernel; không suy ra rằng validator đã chứng minh tính học thuật.
 
 Cho đến khi hoàn tất các bước trên, sản phẩm nên được dùng như **học liệu ôn tập có nguồn và có giới hạn**, không phải đáp án chính thức của kỳ thi.
