@@ -1,0 +1,259 @@
+{
+ "axe": {
+  "gate-1440": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": 1,
+    "sample": "html"
+   }
+  ],
+  "setup-1440": [],
+  "quiz-1440": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": 1,
+    "sample": "html"
+   }
+  ],
+  "feedback-1440": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": 1,
+    "sample": "html"
+   }
+  ],
+  "result-1440": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": 1,
+    "sample": "html"
+   }
+  ],
+  "gate-390": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": 1,
+    "sample": "html"
+   }
+  ],
+  "setup-390": [],
+  "quiz-390": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": 1,
+    "sample": "html"
+   }
+  ],
+  "feedback-390": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": 1,
+    "sample": "html"
+   }
+  ],
+  "result-390": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": 1,
+    "sample": "html"
+   }
+  ]
+ },
+ "timings": {
+  "gdqp-desktop": {
+   "readyMs": 372,
+   "fetchMs": 182,
+   "transferKB": 334,
+   "decodedMB": 9.19,
+   "longTasks": 3,
+   "longTaskTotalMs": 236,
+   "longestTaskMs": 89,
+   "heapMB": 12.1
+  },
+  "gdqp-mid-phone": {
+   "readyMs": 2861,
+   "fetchMs": 1786,
+   "transferKB": 334,
+   "decodedMB": 9.19,
+   "longTasks": 4,
+   "longTaskTotalMs": 1218,
+   "longestTaskMs": 624,
+   "heapMB": 12.1
+  },
+  "network-desktop": {
+   "readyMs": 152,
+   "fetchMs": 52,
+   "transferKB": 154,
+   "decodedMB": 4.12,
+   "longTasks": 0,
+   "longTaskTotalMs": 0,
+   "longestTaskMs": 0,
+   "heapMB": 9.5
+  },
+  "network-mid-phone": {
+   "readyMs": 2097,
+   "fetchMs": 1569,
+   "transferKB": 154,
+   "decodedMB": 4.12,
+   "longTasks": 3,
+   "longTaskTotalMs": 582,
+   "longestTaskMs": 276,
+   "heapMB": 9.5
+  },
+  "os-desktop": {
+   "readyMs": 293,
+   "fetchMs": 84,
+   "transferKB": 324,
+   "decodedMB": 10,
+   "longTasks": 3,
+   "longTaskTotalMs": 257,
+   "longestTaskMs": 113,
+   "heapMB": 14.5
+  },
+  "os-mid-phone": {
+   "readyMs": 2784,
+   "fetchMs": 1730,
+   "transferKB": 324,
+   "decodedMB": 10,
+   "longTasks": 3,
+   "longTaskTotalMs": 1065,
+   "longestTaskMs": 604,
+   "heapMB": 14.5
+  }
+ },
+ "checks": {
+  "overflow-gate-1440": 0,
+  "overflow-setup-1440": 0,
+  "topicSelect": {
+   "visibleBefore": 10,
+   "visibleAfterSelect": 5,
+   "afterDeselect": {
+    "visible": 5,
+    "summary": "Đang chọn: Học phần 1 · 50 câu"
+   }
+  },
+  "topicEmptyState": {
+   "count": "0 chủ đề",
+   "gridText": 0
+  },
+  "overflow-quiz-1440": 0,
+  "focusAfterAnswer-1440": "BODY.subject-selected is-quiz",
+  "focusAfterAnswerThenTab-1440": "BUTTON#skipBtn.text-button skip-button",
+  "historyLength-1440": 2,
+  "urlAfterFlow-1440": "http://127.0.0.1:8123/",
+  "overflow-gate-390": 0,
+  "overflow-setup-390": 0,
+  "overflow-quiz-390": 0,
+  "focusAfterAnswer-390": "BODY.subject-selected is-quiz",
+  "focusAfterAnswerThenTab-390": "BUTTON#skipBtn.text-button skip-button",
+  "historyLength-390": 2,
+  "urlAfterFlow-390": "http://127.0.0.1:8123/"
+ },
+ "errors": [],
+ "requests": [
+  {
+   "url": "/",
+   "status": 200,
+   "bytes": 5166,
+   "vp": 1440
+  },
+  {
+   "url": "/assets/poster-hero-diner.jpg?v=navy-diner-1",
+   "status": 200,
+   "bytes": 246630,
+   "vp": 1440
+  },
+  {
+   "url": "/styles/sky-study-poster.css?v=navy-diner-1",
+   "status": 200,
+   "bytes": 16989,
+   "vp": 1440
+  },
+  {
+   "url": "/app.js?v=navy-diner-1",
+   "status": 200,
+   "bytes": 12267,
+   "vp": 1440
+  },
+  {
+   "url": "/assets/poster-network-wide-diner.jpg?v=navy-diner-1",
+   "status": 200,
+   "bytes": 286643,
+   "vp": 1440
+  },
+  {
+   "url": "/assets/poster-gdqp-wide-diner.jpg?v=navy-diner-1",
+   "status": 200,
+   "bytes": 398474,
+   "vp": 1440
+  },
+  {
+   "url": "/assets/poster-os.svg",
+   "status": 200,
+   "bytes": 1054,
+   "vp": 1440
+  },
+  {
+   "url": "/src/os-ques.md",
+   "status": 200,
+   "bytes": 331038,
+   "vp": 1440
+  },
+  {
+   "url": "/",
+   "status": 200,
+   "bytes": 5166,
+   "vp": 390
+  },
+  {
+   "url": "/styles/sky-study-poster.css?v=navy-diner-1",
+   "status": 200,
+   "bytes": 16989,
+   "vp": 390
+  },
+  {
+   "url": "/assets/poster-hero-diner.jpg?v=navy-diner-1",
+   "status": 200,
+   "bytes": 246630,
+   "vp": 390
+  },
+  {
+   "url": "/app.js?v=navy-diner-1",
+   "status": 200,
+   "bytes": 12267,
+   "vp": 390
+  },
+  {
+   "url": "/assets/poster-network-wide-diner.jpg?v=navy-diner-1",
+   "status": 200,
+   "bytes": 286643,
+   "vp": 390
+  },
+  {
+   "url": "/assets/poster-gdqp-wide-diner.jpg?v=navy-diner-1",
+   "status": 200,
+   "bytes": 398474,
+   "vp": 390
+  },
+  {
+   "url": "/assets/poster-os.svg",
+   "status": 200,
+   "bytes": 1054,
+   "vp": 390
+  },
+  {
+   "url": "/src/os-ques.md",
+   "status": 200,
+   "bytes": 331038,
+   "vp": 390
+  }
+ ]
+}

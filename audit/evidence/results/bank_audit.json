@@ -1,0 +1,156 @@
+{
+ "gdqp": {
+  "items": 6000,
+  "label_giveaway_items": 1176,
+  "label_giveaway_pct": 19.6,
+  "label_giveaway_accuracy_pct": 100.0,
+  "label_giveaway_by_type": {
+   "Ghép nối": 1176
+  },
+  "label_giveaway_by_diff": {
+   "-": 1176
+  },
+  "longest_is_correct_pct": 25.0,
+  "longest_by_type_pct": {
+   "Ghi nhớ": 25.5,
+   "Nhận diện": 24.9,
+   "Đảo chiều": 25.3,
+   "Liên hệ": 24.9,
+   "Ghép nối": 24.6
+  },
+  "no_knowledge_solver_pct": 62.9,
+  "no_knowledge_by_type_pct": {
+   "Ghi nhớ": 50.6,
+   "Nhận diện": 51.7,
+   "Đảo chiều": 53.9,
+   "Liên hệ": 58.2,
+   "Ghép nối": 100.0
+  },
+  "no_knowledge_by_diff_pct": {
+   "-": 62.9
+  },
+  "answer_letter_dist": {
+   "A": 1514,
+   "B": 1533,
+   "C": 1494,
+   "D": 1459
+  },
+  "anchors": 300,
+  "forms_per_anchor": 20.0,
+  "avg_distinct_option_sets_per_anchor": 19.91,
+  "reverse_top3_distractor_share_pct": 23.8,
+  "reverse_distinct_distractors_per_topic": 17.6,
+  "anchors_per_topic": 17.6,
+  "avg_item_bytes": 1594,
+  "explanation_bytes_share_pct": 15.1,
+  "ref_bytes_share_pct": 23.9,
+  "unique_explanations": 1199,
+  "unique_references": 54
+ },
+ "network": {
+  "items": 3000,
+  "label_giveaway_items": 500,
+  "label_giveaway_pct": 16.7,
+  "label_giveaway_accuracy_pct": 100.0,
+  "label_giveaway_by_type": {
+   "Ghép nối": 500
+  },
+  "label_giveaway_by_diff": {
+   "Trung bình": 200,
+   "Nâng cao": 300
+  },
+  "longest_is_correct_pct": 52.0,
+  "longest_by_type_pct": {
+   "Ghi nhớ": 89.5,
+   "Nhận diện": 89.5,
+   "Đảo chiều": 29.5,
+   "Liên hệ": 25.8,
+   "Ghép nối": 25.8
+  },
+  "no_knowledge_solver_pct": 59.5,
+  "no_knowledge_by_type_pct": {
+   "Ghi nhớ": 65.0,
+   "Nhận diện": 67.1,
+   "Đảo chiều": 28.4,
+   "Liên hệ": 46.8,
+   "Ghép nối": 90.0
+  },
+  "no_knowledge_by_diff_pct": {
+   "Dễ": 71.6,
+   "Trung bình": 63.8,
+   "Nâng cao": 56.5
+  },
+  "answer_letter_dist": {
+   "A": 720,
+   "B": 729,
+   "C": 770,
+   "D": 781
+  },
+  "anchors": 100,
+  "forms_per_anchor": 30.0,
+  "avg_distinct_option_sets_per_anchor": 3.0,
+  "reverse_top3_distractor_share_pct": 90.0,
+  "reverse_distinct_distractors_per_topic": 4.0,
+  "anchors_per_topic": 10.0,
+  "avg_item_bytes": 1428,
+  "explanation_bytes_share_pct": 53.6,
+  "ref_bytes_share_pct": 5.8,
+  "unique_explanations": 2456,
+  "unique_references": 10
+ },
+ "os": {
+  "items": 6000,
+  "label_giveaway_items": 1014,
+  "label_giveaway_pct": 16.9,
+  "label_giveaway_accuracy_pct": 100.0,
+  "label_giveaway_by_type": {
+   "Ghép nối": 1000,
+   "Ghi nhớ": 3,
+   "Nhận diện": 5,
+   "Đảo chiều": 6
+  },
+  "label_giveaway_by_diff": {
+   "Trung bình": 406,
+   "Khó": 607,
+   "Dễ": 1
+  },
+  "longest_is_correct_pct": 48.4,
+  "longest_by_type_pct": {
+   "Ghi nhớ": 96.2,
+   "Nhận diện": 96.2,
+   "Đảo chiều": 21.4,
+   "Liên hệ": 14.0,
+   "Ghép nối": 14.0
+  },
+  "no_knowledge_solver_pct": 60.0,
+  "no_knowledge_by_type_pct": {
+   "Ghi nhớ": 69.6,
+   "Nhận diện": 65.6,
+   "Đảo chiều": 22.5,
+   "Liên hệ": 51.1,
+   "Ghép nối": 91.2
+  },
+  "no_knowledge_by_diff_pct": {
+   "Dễ": 74.1,
+   "Trung bình": 65.0,
+   "Khó": 55.7
+  },
+  "answer_letter_dist": {
+   "A": 1509,
+   "B": 1473,
+   "C": 1498,
+   "D": 1520
+  },
+  "anchors": 200,
+  "forms_per_anchor": 30.0,
+  "avg_distinct_option_sets_per_anchor": 3.0,
+  "reverse_top3_distractor_share_pct": 95.0,
+  "reverse_distinct_distractors_per_topic": 4.0,
+  "anchors_per_topic": 20.0,
+  "avg_item_bytes": 1736,
+  "explanation_bytes_share_pct": 53.5,
+  "ref_bytes_share_pct": 7.3,
+  "unique_explanations": 4953,
+  "unique_references": 10
+ }
+}

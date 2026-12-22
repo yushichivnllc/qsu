@@ -1,0 +1,4 @@
+network familiarity-solver accuracy on Đảo chiều: 70.0 % over 600 items
+ sample options: [['TCP/IP model', 'OSI model', 'Packet switching', 'Circuit switching'], ['Packet switching', 'TCP/IP model', 'Circuit switching', 'OSI model'], ['Packet switching', 'OSI model', 'Circuit switching', 'TCP/IP model']]
+os familiarity-solver accuracy on Đảo chiều: 85.0 % over 1200 items
+ sample options: [['Process control block (PCB)', 'Process', 'Ready state', 'Process states'], ['Process control block (PCB)', 'Ready state', 'Process states', 'Process'], ['Ready state', 'Process states', 'Process', 'Process control block (PCB)']]
