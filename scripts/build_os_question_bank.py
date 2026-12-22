@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build and validate the 6,000-item Operating Systems question bank.
 
-The editable source is ``src/os-facts.tsv``. Each of its 200 study anchors
+The editable source is ``courses/os/facts.tsv``. Each of its 200 study anchors
 is expanded into 30 assessment forms: 2 easy, 10 medium and 18 hard items.
 The resulting bank contains 6,000 Markdown items: 400 easy, 2,000 medium and
 3,600 hard questions. Every item has four options, a key, a detailed
@@ -18,8 +18,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FACTS_PATH = ROOT / "src" / "os-facts.tsv"
-BANK_PATH = ROOT / "src" / "os-ques.md"
+FACTS_PATH = ROOT / "courses" / "os" / "facts.tsv"
+BANK_PATH = ROOT / "courses" / "os" / "ques.md"
 
 TOPICS = {
     "os-01": ("os1", 1, "Quản lý tiến trình", "Silberschatz, Galvin & Gagne, Operating System Concepts — Processes; POSIX.1-2017 (fork, exec, wait)."),
@@ -392,7 +392,7 @@ def main() -> None:
         actual_markdown = BANK_PATH.read_text(encoding="utf-8")
         report = validate_markdown(actual_markdown, facts)
         if actual_markdown != expected_markdown:
-            raise SystemExit("src/os-ques.md đã cũ so với src/os-facts.tsv/generator; chạy python3 scripts/build_os_question_bank.py")
+            raise SystemExit("courses/os/ques.md đã cũ so với courses/os/facts.tsv/generator; chạy python3 scripts/build_os_question_bank.py")
         difficulties = report["difficulties"]
         print(
             f"OK: {report['questions']} câu · {report['anchors']} ý nền · {report['topics']} chủ đề · "

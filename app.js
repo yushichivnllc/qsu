@@ -1,191 +1,48 @@
-const MODULES = {
-  hp1: {
-    id: 'hp1',
-    short: 'Học phần I',
-    name: 'Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam',
-    tag: 'HỌC PHẦN I',
-    lessons: 10,
-    hours: 48
-  },
-  hp2: {
-    id: 'hp2',
-    short: 'Học phần II',
-    name: 'Công tác quốc phòng và an ninh',
-    tag: 'HỌC PHẦN II',
-    lessons: 7,
-    hours: 33
-  },
-  net1: {
-    id: 'net1',
-    short: 'Học phần 1',
-    name: 'Nền tảng và hạ tầng mạng máy tính',
-    tag: 'MẠNG · HỌC PHẦN 1',
-    lessons: 5,
-    hours: null
-  },
-  net2: {
-    id: 'net2',
-    short: 'Học phần 2',
-    name: 'Dịch vụ, ứng dụng và an toàn mạng',
-    tag: 'MẠNG · HỌC PHẦN 2',
-    lessons: 5,
-    hours: null
-  },
-  os1: {
-    id: 'os1',
-    short: 'Học phần 1',
-    name: 'Tiến trình, luồng, lập lịch và quản lý bộ nhớ',
-    tag: 'HỆ ĐIỀU HÀNH · HỌC PHẦN 1',
-    lessons: 5,
-    hours: null
-  },
-  os2: {
-    id: 'os2',
-    short: 'Học phần 2',
-    name: 'Hệ thống file, I/O, bảo mật và kiến trúc hệ điều hành',
-    tag: 'HỆ ĐIỀU HÀNH · HỌC PHẦN 2',
-    lessons: 5,
-    hours: null
-  }
-};
-
-const GDQP_TOPICS = [
-  { id: 'hp1-01', module: 'hp1', lesson: 1, hours: 2, title: 'Đối tượng, nhiệm vụ, phương pháp nghiên cứu môn học', short: 'Đối tượng & phương pháp' },
-  { id: 'hp1-02', module: 'hp1', lesson: 2, hours: 5, title: 'Quan điểm cơ bản của chủ nghĩa Mác – Lênin, tư tưởng Hồ Chí Minh về chiến tranh, quân đội và bảo vệ Tổ quốc', short: 'Mác – Lênin & Hồ Chí Minh' },
-  { id: 'hp1-03', module: 'hp1', lesson: 3, hours: 6, title: 'Xây dựng nền quốc phòng toàn dân, nền an ninh nhân dân, thế trận quốc phòng toàn dân gắn với thế trận an ninh nhân dân bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa', short: 'QP toàn dân & AN nhân dân' },
-  { id: 'hp1-04', module: 'hp1', lesson: 4, hours: 5, title: 'Chiến tranh nhân dân bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa', short: 'Chiến tranh nhân dân' },
-  { id: 'hp1-05', module: 'hp1', lesson: 5, hours: 4, title: 'Xây dựng Quân đội nhân dân Việt Nam và Công an nhân dân cách mạng, chính quy, tinh nhuệ, hiện đại', short: 'QĐND & CAND' },
-  { id: 'hp1-06', module: 'hp1', lesson: 6, hours: 4, title: 'Kết hợp phát triển kinh tế – xã hội với tăng cường quốc phòng, an ninh và đối ngoại', short: 'Kinh tế – xã hội & đối ngoại' },
-  { id: 'hp1-07', module: 'hp1', lesson: 7, hours: 6, title: 'Những vấn đề cơ bản về lịch sử nghệ thuật quân sự Việt Nam', short: 'Lịch sử nghệ thuật quân sự' },
-  { id: 'hp1-08', module: 'hp1', lesson: 8, hours: 5, title: 'Xây dựng và bảo vệ chủ quyền biển, đảo, biên giới quốc gia trong tình hình mới', short: 'Biển, đảo & biên giới' },
-  { id: 'hp1-09', module: 'hp1', lesson: 9, hours: 4, title: 'Xây dựng lực lượng dân quân tự vệ, lực lượng dự bị động viên và động viên quốc phòng, an ninh', short: 'DQTV & động viên' },
-  { id: 'hp1-10', module: 'hp1', lesson: 10, hours: 4, title: 'Xây dựng phong trào toàn dân bảo vệ an ninh Tổ quốc', short: 'Phong trào toàn dân bảo vệ ANTQ' },
-  { id: 'hp2-01', module: 'hp2', lesson: 1, hours: 6, title: 'Phòng, chống chiến lược “diễn biến hòa bình”, bạo loạn lật đổ của các thế lực thù địch đối với cách mạng Việt Nam', short: 'Phòng, chống diễn biến hòa bình' },
-  { id: 'hp2-02', module: 'hp2', lesson: 2, hours: 4, title: 'Đấu tranh phòng, chống các thế lực thù địch lợi dụng vấn đề dân tộc, tôn giáo chống phá cách mạng Việt Nam', short: 'Dân tộc & tôn giáo' },
-  { id: 'hp2-03', module: 'hp2', lesson: 3, hours: 4, title: 'Một số nội dung cơ bản của Luật Phòng thủ dân sự và kỹ năng thiết yếu trước các tình huống khẩn cấp', short: 'Phòng thủ dân sự' },
-  { id: 'hp2-04', module: 'hp2', lesson: 4, hours: 4, title: 'Xây dựng tiềm lực chính trị, tinh thần, kinh tế – xã hội trong khu vực phòng thủ địa phương', short: 'Tiềm lực khu vực phòng thủ' },
-  { id: 'hp2-05', module: 'hp2', lesson: 5, hours: 4, title: 'Phòng, chống một số loại tội phạm xâm hại danh dự, nhân phẩm của người khác', short: 'Danh dự & nhân phẩm' },
-  { id: 'hp2-06', module: 'hp2', lesson: 6, hours: 4, title: 'An toàn thông tin và phòng, chống vi phạm pháp luật trên không gian mạng', short: 'An toàn thông tin & mạng' },
-  { id: 'hp2-07', module: 'hp2', lesson: 7, hours: 4, title: 'An ninh phi truyền thống và các mối đe dọa an ninh phi truyền thống ở Việt Nam', short: 'An ninh phi truyền thống' }
-];
-
-const NETWORK_TOPICS = [
-  { id: 'net-01', module: 'net1', lesson: 1, hours: null, title: 'Mô hình và nền tảng mạng', short: 'Mô hình & nền tảng' },
-  { id: 'net-02', module: 'net1', lesson: 2, hours: null, title: 'Tầng vật lý và đường truyền', short: 'Vật lý & đường truyền' },
-  { id: 'net-03', module: 'net1', lesson: 3, hours: null, title: 'Tầng liên kết và Ethernet', short: 'Liên kết & Ethernet' },
-  { id: 'net-04', module: 'net1', lesson: 4, hours: null, title: 'Địa chỉ IP và subnet', short: 'Địa chỉ IP & subnet' },
-  { id: 'net-05', module: 'net1', lesson: 5, hours: null, title: 'Định tuyến và IP', short: 'Định tuyến & IP' },
-  { id: 'net-06', module: 'net2', lesson: 1, hours: null, title: 'Tầng vận chuyển', short: 'Tầng vận chuyển' },
-  { id: 'net-07', module: 'net2', lesson: 2, hours: null, title: 'DNS và tên miền', short: 'DNS & tên miền' },
-  { id: 'net-08', module: 'net2', lesson: 3, hours: null, title: 'HTTP và ứng dụng web', short: 'HTTP & ứng dụng web' },
-  { id: 'net-09', module: 'net2', lesson: 4, hours: null, title: 'Bảo mật mạng', short: 'Bảo mật mạng' },
-  { id: 'net-10', module: 'net2', lesson: 5, hours: null, title: 'Hiệu năng và khắc phục sự cố', short: 'Hiệu năng & sự cố' }
-];
-
-const OS_TOPICS = [
-  { id: 'os-01', module: 'os1', lesson: 1, hours: null, title: 'Quản lý tiến trình', short: 'Tiến trình' },
-  { id: 'os-02', module: 'os1', lesson: 2, hours: null, title: 'Luồng và đồng bộ', short: 'Luồng & đồng bộ' },
-  { id: 'os-03', module: 'os1', lesson: 3, hours: null, title: 'Lập lịch CPU', short: 'Lập lịch CPU' },
-  { id: 'os-04', module: 'os1', lesson: 4, hours: null, title: 'Quản lý bộ nhớ', short: 'Quản lý bộ nhớ' },
-  { id: 'os-05', module: 'os1', lesson: 5, hours: null, title: 'Bộ nhớ ảo', short: 'Bộ nhớ ảo' },
-  { id: 'os-06', module: 'os2', lesson: 1, hours: null, title: 'Hệ thống file', short: 'Hệ thống file' },
-  { id: 'os-07', module: 'os2', lesson: 2, hours: null, title: 'I/O và lưu trữ', short: 'I/O & lưu trữ' },
-  { id: 'os-08', module: 'os2', lesson: 3, hours: null, title: 'Bảo vệ và bảo mật', short: 'Bảo vệ & bảo mật' },
-  { id: 'os-09', module: 'os2', lesson: 4, hours: null, title: 'Hệ phân tán, thời gian thực và ảo hóa', short: 'Phân tán, real-time & ảo hóa' },
-  { id: 'os-10', module: 'os2', lesson: 5, hours: null, title: 'Kiến trúc và hệ điều hành thực tế', short: 'Kiến trúc & hệ điều hành thực tế' }
-];
+// Each course lives in courses/<id>/: course.js holds its introduction and topic map,
+// facts.tsv feeds the Học mode, ques.md feeds Flashcard and Trắc nghiệm.
+const COURSE_IDS = ['network', 'gdqp', 'os'];
+const COURSES = typeof module === 'object' && module.exports
+  ? COURSE_IDS.map((id) => require(`./courses/${id}/course.js`))
+  : window.ONPHONG_COURSES || [];
+const SUBJECTS = Object.fromEntries(COURSES.map((course) => [course.id, { ...course, modules: course.modules.map((item) => item.id) }]));
+const MODULES = Object.fromEntries(COURSES.flatMap((course) => course.modules.map((item) => [item.id, item])));
+const GDQP_TOPICS = SUBJECTS.gdqp.topics;
+const NETWORK_TOPICS = SUBJECTS.network.topics;
+const OS_TOPICS = SUBJECTS.os.topics;
 
 // TOPICS remains the original GDQP map for backwards compatibility with the
 // existing question-bank tools. ALL_TOPICS is used by the subject UI.
 const TOPICS = GDQP_TOPICS;
 const ALL_TOPICS = [...GDQP_TOPICS, ...NETWORK_TOPICS, ...OS_TOPICS];
-const SUBJECTS = {
-  gdqp: {
-    id: 'gdqp',
-    name: 'Giáo dục quốc phòng và an ninh',
-    short: 'GDQP-AN',
-    tag: 'GDQP-AN',
-    bank: 'src/ques.md',
-    modules: ['hp1', 'hp2'],
-    topics: GDQP_TOPICS,
-    questionCount: 6000,
-    anchorCount: 300,
-    formsPerAnchor: 20,
-    typeCount: 1200,
-    moduleCounts: { hp1: 3600, hp2: 2400 },
-    sourceTitle: 'Lưu ý nguồn:',
-    sourceBody: 'nội dung theo dự thảo chương trình GDQP-AN của Bộ GDĐT (11/2026), chưa phải văn bản đang có hiệu lực. Hãy đối chiếu thông tư ban hành và đề cương của trường trước kỳ thi.'
-  },
-  network: {
-    id: 'network',
-    name: 'Mạng máy tính tổng',
-    short: 'Mạng máy tính',
-    tag: 'MẠNG MÁY TÍNH',
-    bank: 'src/network-ques.md',
-    modules: ['net1', 'net2'],
-    topics: NETWORK_TOPICS,
-    questionCount: 3000,
-    anchorCount: 100,
-    formsPerAnchor: 30,
-    typeCount: 600,
-    moduleCounts: { net1: 1500, net2: 1500 },
-    sourceTitle: 'Lưu ý nội dung:',
-    sourceBody: 'ngân hàng gồm 100 ý nền × 30 biến thể, dùng để luyện tập. Hãy đối chiếu giáo trình và tài liệu chuyên môn trước khi dùng làm đáp án chính thức.',
-    difficultyCounts: { 'Dễ': 200, 'Trung bình': 800, 'Nâng cao': 2000 },
-    questionsPerTopic: 300,
-    minExplanationLength: 160
-  },
-  os: {
-    id: 'os',
-    name: 'Nguyên lý hệ điều hành',
-    short: 'Hệ điều hành',
-    tag: 'NGUYÊN LÝ HỆ ĐIỀU HÀNH',
-    bank: 'src/os-ques.md',
-    modules: ['os1', 'os2'],
-    topics: OS_TOPICS,
-    questionCount: 6000,
-    anchorCount: 200,
-    formsPerAnchor: 30,
-    typeCount: 1200,
-    moduleCounts: { os1: 3000, os2: 3000 },
-    sourceTitle: 'Lưu ý nội dung:',
-    sourceBody: 'ngân hàng gồm 200 ý nền × 30 biến thể, dùng để luyện tập. Hãy đối chiếu giáo trình và tài liệu chuyên môn trước khi dùng làm đáp án chính thức.',
-    difficultyCounts: { 'Dễ': 400, 'Trung bình': 2000, 'Khó': 3600 },
-    questionsPerTopic: 600,
-    minExplanationLength: 160
-  }
-};
-
-const SUBJECT_PRESENTATION = {
-  gdqp: {
-    allNumber: 'I+II', allTag: 'DỰ THẢO 2026', allKicker: 'HỌC PHẦN I + II', allTitle: 'Cả hai học phần', allSummary: 'Ôn tổng hợp · 300 ý nền', heroKicker: 'GDQP-AN · 2026',
-    heroDescription: 'Hai học phần · một nhịp học rõ ràng.',
-    topicSubtitle: '17 chủ đề · 6.000 biến thể có giải thích'
-  },
-  network: {
-    allNumber: '1+2', allTag: 'TỔNG HỢP', allKicker: 'MẠNG MÁY TÍNH TỔNG', allTitle: 'Ôn toàn bộ môn', allSummary: 'Ôn tổng hợp · 100 ý nền', heroKicker: 'MẠNG MÁY TÍNH · 2026',
-    heroDescription: 'Từ nền tảng đến thực hành · mỗi câu một bước tiến.',
-    topicSubtitle: '10 chủ đề · 3.000 biến thể có giải thích'
-  },
-  os: {
-    allNumber: '1+2', allTag: 'TỔNG HỢP', allKicker: 'NGUYÊN LÝ HỆ ĐIỀU HÀNH', allTitle: 'Ôn toàn bộ môn', allSummary: 'Ôn tổng hợp · 200 ý nền', heroKicker: 'HỆ ĐIỀU HÀNH · 2026',
-    heroDescription: 'Từ tiến trình đến kernel · mỗi câu một lớp kiến thức.',
-    topicSubtitle: '10 chủ đề · 6.000 biến thể có giải thích'
-  }
-};
 
 const THEME_ID = 'poster';
-const STATUS_SHORT = { draft: 'Dự thảo', law: 'Nguồn luật đã đối chiếu', review: 'Cần đề cương xác nhận', practice: 'Hướng dẫn thực hành', study: 'Nội dung ôn tập' };
+const STATUS_SHORT = { draft: 'Dự thảo', law: 'Nguồn luật đã đối chiếu', review: 'Cần đề cương xác nhận', practice: 'Hướng dẫn thực hành', syllabus: 'Theo đề cương ôn tập', study: 'Nội dung ôn tập' };
 const TYPE_ROTATION = ['Ghi nhớ', 'Nhận diện', 'Đảo chiều', 'Liên hệ', 'Ghép nối'];
 const DIFFICULTIES = ['Dễ', 'Trung bình', 'Nâng cao', 'Khó'];
-const EXPECTED_QUESTION_COUNT = 6000;
-const EXPECTED_ANCHOR_COUNT = 300;
+const EXPECTED_QUESTION_COUNT = 9520;
+const EXPECTED_ANCHOR_COUNT = 476;
 const FETCH_TIMEOUT_MS = 60000;
 const REVIEW_MARKER = ' Rà soát từng phương án sai: ';
+const DECK_SIZE = 3000;
+
+// Which sections each screen shows.
+const SCREEN_SECTIONS = {
+  gate: ['subjectGate'],
+  course: ['hero', 'modes', 'source-note', 'course'],
+  study: ['study'],
+  cards: ['cards'],
+  setup: ['source-note', 'practice', 'topics'],
+  quiz: ['quiz']
+};
+const SCREEN_HEADINGS = { course: 'heroTitle', study: 'studyTitle', cards: 'cardsTitle', setup: 'practiceTitle' };
 
 let bank = [];
 let bankState = 'idle';
-let bankCache = new Map();
+const bankCache = new Map();
+const factsCache = new Map();
+const deckCache = new Map();
+const requests = new Map();
+let currentScreen = 'gate';
 let activeSubject = null;
 let activeModule = 'all';
 let activeTopic = null;
@@ -203,9 +60,12 @@ let reviewRound = false;
 let misses = [];
 let toastTimer = 0;
 let pendingLaunch = false;
-let loadingBank = false;
-let loadSubject = null;
-let loadSequence = 0;
+let studyTopic = null;
+let cardFilter = { module: 'all', topic: '', unknownOnly: false, shuffled: false };
+let cardList = [];
+let cardIndex = 0;
+let cardFlipped = false;
+let cardProgress = { known: new Set(), last: null };
 
 const $ = (id) => document.getElementById(id);
 const topicFor = (id) => ALL_TOPICS.find((topic) => topic.id === id) || topicsForSubject()[0] || GDQP_TOPICS[0];
@@ -410,8 +270,6 @@ function updateCounts() {
   const subject = activeSubject ? SUBJECTS[activeSubject] : null;
   // Before the bank arrives, show the declared module size instead of 0.
   const moduleTotal = (id) => bank.filter((question) => question.module === id).length || (subject && subject.moduleCounts[id]) || 0;
-  $('questionCountIntro').textContent = subject ? formatNumber(bank.length || subject.questionCount) : '3';
-  $('heroProofText').textContent = subject ? ` biến thể · ${subject.topics.length} chủ đề` : ' môn học · chọn môn để bắt đầu';
   $('countAll').textContent = `${formatNumber(bank.length || (subject ? subject.questionCount : 0))} câu`;
   for (const [id, module] of [['countHp1', 'hp1'], ['countHp2', 'hp2'], ['countNet1', 'net1'], ['countNet2', 'net2'], ['countOs1', 'os1'], ['countOs2', 'os2']]) {
     $(id).textContent = `${formatNumber(moduleTotal(module))} câu`;
@@ -474,7 +332,7 @@ function renderModuleCards() {
     card.hidden = !subject || module !== 'all' && !subject.modules.includes(module);
   });
   if (!subject) return;
-  const presentation = SUBJECT_PRESENTATION[subject.id];
+  const presentation = subject.setup;
   const allCard = document.querySelector('.module-card-all');
   allCard.querySelector('.module-number').textContent = presentation.allNumber;
   allCard.querySelector('.module-tag').textContent = presentation.allTag;
@@ -486,17 +344,16 @@ function renderModuleCards() {
 function updateSubjectLabels() {
   const subject = activeSubject ? SUBJECTS[activeSubject] : null;
   if (!subject) return;
-  const presentation = SUBJECT_PRESENTATION[subject.id];
-  $('heroKickerSubject').textContent = presentation.heroKicker;
-  $('heroSubjectDescription').textContent = presentation.heroDescription;
   $('headerSubject').textContent = subject.short;
-  $('practiceKickerText').textContent = `CHỌN HỌC PHẦN · ${subject.short.toUpperCase()}`;
+  $('practiceKickerText').textContent = `TRẮC NGHIỆM · ${subject.short.toUpperCase()}`;
   $('sourceNoticeTitle').textContent = subject.sourceTitle;
   $('sourceNoticeBody').textContent = subject.sourceBody;
+  $('studyFootnote').textContent = `${subject.sourceTitle} ${subject.sourceBody}`;
+  $('cardsFootnote').textContent = `${subject.sourceTitle} ${subject.sourceBody}`;
   $('draftFootnote').hidden = subject.id !== 'gdqp';
   $('curriculumNote').hidden = subject.id !== 'gdqp';
   $('topicSummaryTitle').textContent = `Danh sách ${subject.topics.length} chủ đề`;
-  $('topicSummarySubtitle').textContent = presentation.topicSubtitle;
+  $('topicSummarySubtitle').textContent = subject.setup.topicSubtitle;
 }
 
 function createTopicCards() {
@@ -518,7 +375,8 @@ function createTopicCards() {
     top.className = 'topic-card-top';
     const lesson = document.createElement('span');
     lesson.className = 'topic-lesson';
-    lesson.textContent = topic.hours ? `${moduleFor(topic.module).short.toUpperCase()} · CHỦ ĐỀ ${String(topic.lesson).padStart(2, '0')} · ${topic.hours} GIỜ (DỰ THẢO)` : `${moduleFor(topic.module).short.toUpperCase()} · CHỦ ĐỀ ${String(topic.lesson).padStart(2, '0')}`;
+    const owner = moduleFor(topic.module);
+    lesson.textContent = `${owner.short.toUpperCase()} · CHỦ ĐỀ ${String(topic.lesson).padStart(2, '0')}${topic.hours ? ` · ${topic.hours} ${owner.hourUnit.toUpperCase()}` : ''}`;
     top.append(lesson);
 
     const title = document.createElement('strong');
@@ -648,8 +506,7 @@ function startRound(questions, title) {
 }
 
 function showQuiz({ record = true } = {}) {
-  document.body.classList.add('is-quiz');
-  $('quiz').hidden = false;
+  renderScreen('quiz');
   if (record) recordScreen('quiz');
   $('quiz').scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
   window.setTimeout(() => (roundFinished ? $('resultPanel') : $('questionText')).focus({ preventScroll: true }), 220);
@@ -751,7 +608,7 @@ function chooseAnswer(index) {
   });
 
   const explanation = $('explanation');
-  const heading = textElement('strong', '', isCorrect ? 'Chính xác!' : `Chưa chính xác. Đáp án đúng là ${'ABCD'[question.correct]}) ${question.answers[question.correct]}.`);
+  const heading = textElement('strong', '', isCorrect ? 'Chính xác!' : `Chưa chính xác. Đáp án đúng là ${'ABCD'[question.correct]}) ${question.answers[question.correct].replace(/\.$/, '')}.`);
   explanation.classList.toggle('is-wrong', !isCorrect);
   explanation.replaceChildren(heading, ...explanationNodes(question), referenceNode(question.reference));
   $('quizPanel').classList.add('is-answered');
@@ -853,14 +710,172 @@ function renderSetupNote() {
   $('setupNote').textContent = `${formatNumber(subject.anchorCount)} ý nền × ${subject.formsPerAnchor} biến thể · Có câu đảo chiều, liên hệ, giải thích và nguồn${personalProgress}`;
 }
 
-function returnToSetup({ record = true } = {}) {
-  $('quiz').hidden = true;
-  document.body.classList.remove('is-quiz');
-  updateSelection();
-  renderSetupNote();
-  if (record) recordScreen('setup');
-  $('practice').scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
-  $('practiceTitle').focus({ preventScroll: true });
+// ---------- Data loading ----------
+
+async function fetchText(url) {
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+  try {
+    // Revalidate: a cached data file from before a deploy would fail the new code's counts.
+    const response = await fetch(url, { signal: controller.signal, cache: 'no-cache' });
+    if (!response.ok) throw new Error(`Không tải được ${url} (${response.status}).`);
+    return await response.text();
+  } catch (error) {
+    if (error.name === 'AbortError') throw new Error('Tải dữ liệu quá lâu.');
+    throw error;
+  } finally {
+    window.clearTimeout(timeout);
+  }
+}
+
+// One request per file: callers that arrive while it is loading share it, and a failed one can be retried.
+function loadOnce(url, read) {
+  if (!requests.has(url)) {
+    requests.set(url, fetchText(url).then(read).catch((error) => {
+      requests.delete(url);
+      throw error;
+    }));
+  }
+  return requests.get(url);
+}
+
+async function loadBank(subjectId) {
+  const parsed = await loadOnce(SUBJECTS[subjectId].bank, (text) => {
+    const questions = parseQuestionBank(text, subjectId);
+    validateBank(questions, subjectId);
+    return questions;
+  });
+  bankCache.set(subjectId, parsed);
+  return parsed;
+}
+
+async function loadFacts(subjectId) {
+  const facts = await loadOnce(SUBJECTS[subjectId].facts, (text) => parseFacts(text, subjectId));
+  factsCache.set(subjectId, facts);
+  return facts;
+}
+
+// The Học mode reads the editable source file; comment and blank lines are skipped.
+function parseFacts(tsv, subjectId) {
+  const subject = SUBJECTS[subjectId];
+  const topicIds = new Set(subject.topics.map((topic) => topic.id));
+  const lines = tsv.split(/\r?\n/).filter((line) => line.trim() && !line.trimStart().startsWith('#'));
+  const facts = lines.map((line, index) => {
+    const cells = line.split('\t').map((cell) => cell.trim());
+    if (cells.length !== subject.factColumns.length) throw new Error(`Dòng dữ liệu ${index + 1} của môn ${subject.short} cần ${subject.factColumns.length} cột.`);
+    const fact = Object.fromEntries(subject.factColumns.map((column, i) => [column, cells[i]]));
+    if (!topicIds.has(fact.topic) || !fact.label || !fact.answer) throw new Error(`Dòng dữ liệu ${index + 1} của môn ${subject.short} thiếu chủ đề, tên hoặc nội dung.`);
+    return fact;
+  });
+  if (facts.length !== subject.anchorCount) throw new Error(`Môn ${subject.short} cần ${subject.anchorCount} ý nền; hiện tải được ${facts.length}.`);
+  return facts;
+}
+
+// About 3.000 cards per course, taken from the quiz bank. Round 1 asks about every anchor once,
+// round 2 asks each of them another way, and so on, so no anchor repeats before all were seen.
+function buildDeck(questions, size = DECK_SIZE) {
+  const anchors = new Map();
+  questions.forEach((question) => {
+    if (!anchors.has(question.sourceId)) anchors.set(question.sourceId, TYPE_ROTATION.map(() => []));
+    anchors.get(question.sourceId)[TYPE_ROTATION.indexOf(question.type)].push(question);
+  });
+  const groups = [...anchors.values()];
+  if (!groups.length) return [];
+  const deck = [];
+  for (let pass = 0; deck.length < size; pass++) {
+    const before = deck.length;
+    // The last round may be short: spread its cards across the whole list, not just the first topics.
+    const count = Math.min(size - deck.length, groups.length);
+    for (let slot = 0; slot < count; slot++) {
+      const anchorIndex = Math.floor((slot * groups.length) / count);
+      const question = groups[anchorIndex][(anchorIndex + pass) % TYPE_ROTATION.length][Math.floor(pass / TYPE_ROTATION.length)];
+      if (question) deck.push({ question, round: pass + 1 });
+    }
+    if (deck.length === before) break;
+  }
+  return deck;
+}
+
+// ---------- Saved progress ----------
+
+function readStore(key) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) || {};
+  } catch (error) {
+    console.warn('Không đọc được tiến độ đã lưu:', error);
+    return {};
+  }
+}
+
+function writeStore(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch (error) {
+    console.warn('Không lưu được tiến độ (có thể trình duyệt đã tắt lưu trữ):', error);
+  }
+}
+
+// Progress saved before a course rebuilt part of its content must not mark the new items as learned.
+function readProgress(kind, subjectId, field) {
+  const saved = readStore(`onphong.${kind}.${subjectId}`);
+  let items = Array.isArray(saved[field]) ? saved[field] : [];
+  let last = typeof saved.last === 'string' ? saved.last : null;
+  const revision = SUBJECTS[subjectId] && SUBJECTS[subjectId].progressRevision;
+  if (revision && saved.revision !== revision.id) {
+    const unchanged = kind === 'cards'
+      ? (id) => id <= revision.lastKeptQuestion
+      : (id) => !String(id).startsWith(revision.changedTopicPrefix);
+    items = items.filter(unchanged);
+    if (last && !unchanged(last)) last = null;
+  }
+  return { [field]: new Set(items), last };
+}
+
+const revisionId = (subjectId) => SUBJECTS[subjectId].progressRevision && SUBJECTS[subjectId].progressRevision.id;
+
+const readStudyProgress = (subjectId) => readProgress('study', subjectId, 'done');
+const readCardProgress = (subjectId) => readProgress('cards', subjectId, 'known');
+
+function saveStudyProgress(done, last) {
+  writeStore(`onphong.study.${activeSubject}`, { done: [...done], last, revision: revisionId(activeSubject) });
+}
+
+function saveCardProgress() {
+  writeStore(`onphong.cards.${activeSubject}`, { known: [...cardProgress.known], last: cardProgress.last, revision: revisionId(activeSubject) });
+}
+
+// ---------- Screens ----------
+
+function renderScreen(screen) {
+  currentScreen = screen;
+  Object.values(SCREEN_SECTIONS).flat().forEach((id) => {
+    $(id).hidden = !SCREEN_SECTIONS[screen].includes(id);
+  });
+  document.body.classList.toggle('is-quiz', screen === 'quiz');
+  document.querySelectorAll('.main-nav [data-open]').forEach((button) => {
+    if (button.dataset.open === screen) button.setAttribute('aria-current', 'page');
+    else button.removeAttribute('aria-current');
+  });
+}
+
+function openScreen(screen, { record = true } = {}) {
+  if (!activeSubject) {
+    showSubjectGate(true);
+    return;
+  }
+  if (screen !== 'setup') pendingLaunch = false;
+  renderScreen(screen);
+  if (record) recordScreen(screen);
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  if (screen === 'course') renderCourse();
+  if (screen === 'study') prepareStudy();
+  if (screen === 'cards') prepareCards();
+  if (screen === 'setup') {
+    updateSelection();
+    renderSetupNote();
+    if (!bank.length) initializeBank();
+  }
+  $(SCREEN_HEADINGS[screen]).focus({ preventScroll: true });
 }
 
 // One history entry per screen, so the browser's Back button moves inside the app.
@@ -876,10 +891,10 @@ function showHistoryScreen(state) {
     if (activeSubject) showSubjectGate(true, { record: false });
     return;
   }
-  const switched = activeSubject !== state.subject;
-  if (switched) selectSubject(state.subject, { record: false });
-  if (state.screen === 'quiz' && hasRound(state.subject)) showQuiz({ record: false });
-  else if (!switched) returnToSetup({ record: false });
+  const screen = state.screen === 'quiz' && !hasRound(state.subject) ? 'setup' : state.screen;
+  if (activeSubject !== state.subject) selectSubject(state.subject, { record: false, screen: screen === 'quiz' ? 'setup' : screen });
+  if (screen === 'quiz') showQuiz({ record: false });
+  else if (currentScreen !== screen) openScreen(screen, { record: false });
 }
 
 function showToast(message) {
@@ -891,23 +906,15 @@ function showToast(message) {
 }
 
 function showSubjectGate(scroll = false, { record = true } = {}) {
-  loadSequence++;
-  loadingBank = false;
-  loadSubject = null;
   activeSubject = null;
   activeModule = 'all';
   activeTopic = null;
   bank = [];
   bankState = 'idle';
   pendingLaunch = false;
-  $('subjectGate').hidden = false;
-  $('hero').hidden = true;
-  $('source-note').hidden = true;
-  $('practice').hidden = true;
-  $('topics').hidden = true;
-  $('quiz').hidden = true;
+  renderScreen('gate');
   $('topicSearch').value = '';
-  document.body.classList.remove('is-quiz', 'subject-selected');
+  document.body.classList.remove('subject-selected');
   document.body.classList.add('subject-pending');
   delete document.body.dataset.subject;
   $('headerSubject').textContent = '';
@@ -925,26 +932,18 @@ function showSubjectGate(scroll = false, { record = true } = {}) {
   }
 }
 
-function selectSubject(subjectId, { record = true } = {}) {
-  const subject = SUBJECTS[subjectId];
-  if (!subject) return;
-  loadSequence++;
-  loadingBank = false;
-  loadSubject = null;
+function selectSubject(subjectId, { record = true, screen = 'course' } = {}) {
+  if (!SUBJECTS[subjectId]) return;
   activeSubject = subjectId;
   activeModule = 'all';
   activeTopic = null;
   bank = bankCache.get(subjectId) || [];
   bankState = bank.length ? 'ready' : 'idle';
   pendingLaunch = false;
-  $('subjectGate').hidden = true;
-  $('hero').hidden = false;
-  $('source-note').hidden = false;
-  $('practice').hidden = false;
-  $('topics').hidden = false;
-  $('quiz').hidden = true;
+  studyTopic = null;
+  cardFilter = { module: 'all', topic: '', unknownOnly: false, shuffled: false };
   $('topicSearch').value = '';
-  document.body.classList.remove('is-quiz', 'subject-pending');
+  document.body.classList.remove('subject-pending');
   document.body.classList.add('subject-selected');
   document.body.dataset.subject = subjectId;
   document.querySelectorAll('.subject-card').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.subject === subjectId)));
@@ -954,30 +953,427 @@ function selectSubject(subjectId, { record = true } = {}) {
   updateCounts();
   updateSelection();
   $('setupError').hidden = true;
-  if (record) recordScreen('setup');
   if (bank.length) applyBank(bank, subjectId);
-  else initializeBank();
-  // Top of the page keeps the subject and its source notice in view.
-  window.scrollTo({ top: 0, behavior: scrollBehavior() });
-  $('practiceTitle').focus({ preventScroll: true });
+  else setBankStatus('idle', 'Chưa tải ngân hàng');
+  openScreen(screen, { record });
 }
 
-function applyBank(parsed, subjectId, anchors = null) {
+// ---------- Course introduction ----------
+
+function renderCourse() {
+  const subject = SUBJECTS[activeSubject];
+  $('heroNumber').textContent = `MÔN ${subject.number}`;
+  $('heroKickerSubject').textContent = subject.kicker;
+  $('heroTitle').textContent = subject.name;
+  $('heroSubjectDescription').textContent = subject.summary;
+  const stats = [[subject.anchorCount, 'ý kiến thức'], [subject.topics.length, 'chủ đề'], [DECK_SIZE, 'flashcard'], [subject.questionCount, 'câu trắc nghiệm']];
+  $('heroStats').replaceChildren(...stats.map(([value, label]) => {
+    const item = textElement('li');
+    item.append(textElement('b', '', formatNumber(value)), ` ${label}`);
+    return item;
+  }));
+  $('studyProgress').textContent = `Đã học ${readStudyProgress(activeSubject).done.size}/${subject.topics.length} chủ đề`;
+  $('cardsProgress').textContent = `Đã thuộc ${formatNumber(readCardProgress(activeSubject).known.size)}/${formatNumber(DECK_SIZE)} thẻ`;
+  $('quizProgress').textContent = hasRound(activeSubject) && !roundFinished ? `Đang làm dở: câu ${position + 1}/${round.length}` : `${formatNumber(subject.questionCount)} câu có giải thích`;
+  $('courseOutcomes').replaceChildren(...subject.outcomes.map((outcome) => textElement('li', '', outcome)));
+  $('courseSyllabus').replaceChildren(...subject.modules.map((moduleId) => {
+    const item = moduleFor(moduleId);
+    const block = textElement('div', 'syllabus-module');
+    const list = textElement('ol');
+    subject.topics.filter((topic) => topic.module === moduleId).forEach((topic) => {
+      const button = textElement('button', 'syllabus-topic');
+      button.type = 'button';
+      button.append(textElement('span', 'syllabus-number', String(topic.lesson)), textElement('span', '', topic.title));
+      button.addEventListener('click', () => {
+        studyTopic = topic.id;
+        openScreen('study');
+      });
+      const row = textElement('li');
+      row.append(button);
+      list.append(row);
+    });
+    block.append(textElement('p', 'syllabus-kicker', item.hours ? `${item.short} · ${item.hours} ${item.hourUnit}` : item.short), textElement('h4', '', item.name), list);
+    return block;
+  }));
+}
+
+// "Học" and "Flashcard" load their own data: show progress or a retry button in place.
+function setModeStatus(mode, message, failed = false) {
+  const status = $(`${mode}Status`);
+  status.hidden = !message;
+  status.classList.toggle('is-error', failed);
+  status.querySelector('span').textContent = message || '';
+  status.querySelector('button').hidden = !failed;
+  $(`${mode}Body`).hidden = Boolean(message);
+}
+
+// ---------- Học ----------
+
+function renderStudyNav() {
+  const subject = SUBJECTS[activeSubject];
+  const { done } = readStudyProgress(activeSubject);
+  $('studySelect').replaceChildren(...subject.modules.map((moduleId) => {
+    const group = document.createElement('optgroup');
+    group.label = moduleFor(moduleId).short;
+    subject.topics.filter((topic) => topic.module === moduleId).forEach((topic) => {
+      const option = textElement('option', '', `${done.has(topic.id) ? '✓ ' : ''}${topic.lesson}. ${topic.short}`);
+      option.value = topic.id;
+      group.append(option);
+    });
+    return group;
+  }));
+  $('studySelect').value = studyTopic;
+  $('studyTopics').replaceChildren(...subject.modules.flatMap((moduleId) => {
+    const list = textElement('ul');
+    subject.topics.filter((topic) => topic.module === moduleId).forEach((topic) => {
+      const button = textElement('button', 'study-topic');
+      button.type = 'button';
+      if (topic.id === studyTopic) button.setAttribute('aria-current', 'true');
+      button.classList.toggle('is-done', done.has(topic.id));
+      button.append(textElement('span', 'study-topic-number', done.has(topic.id) ? '✓' : String(topic.lesson)), textElement('span', '', topic.short));
+      if (done.has(topic.id)) button.append(textElement('span', 'sr-only', '(đã học)'));
+      button.addEventListener('click', () => showStudyTopic(topic.id));
+      const row = textElement('li');
+      row.append(button);
+      list.append(row);
+    });
+    return [textElement('p', 'study-module', moduleFor(moduleId).short), list];
+  }));
+}
+
+function factNode(fact, index, total) {
+  const article = textElement('article', 'fact-card');
+  article.append(textElement('p', 'fact-number', `Ý ${index + 1}/${total}`), textElement('h2', '', fact.label));
+  if (fact.prompt) article.append(textElement('p', 'fact-prompt', fact.prompt));
+  article.append(textElement('p', 'fact-answer', fact.answer), textElement('p', 'fact-explanation', fact.explanation));
+  if (fact.scenario) {
+    const scenario = textElement('p', 'fact-scenario');
+    scenario.append(textElement('b', '', 'Tình huống: '), fact.scenario);
+    article.append(scenario);
+  }
+  if (fact.status) article.append(textElement('span', 'fact-status', STATUS_SHORT[fact.status] || fact.status));
+  if (fact.reference) article.append(referenceNode(fact.reference));
+  return article;
+}
+
+function renderStudy() {
+  const subject = SUBJECTS[activeSubject];
+  const topic = subject.topics.find((item) => item.id === studyTopic);
+  const facts = factsCache.get(activeSubject).filter((fact) => fact.topic === topic.id);
+  const { done } = readStudyProgress(activeSubject);
+  setModeStatus('study', null);
+  $('studyTitle').textContent = topic.title;
+  $('studyMeta').textContent = `${moduleFor(topic.module).short} · Chủ đề ${topic.lesson} · ${facts.length} ý · Đã học ${done.size}/${subject.topics.length} chủ đề`;
+  renderStudyNav();
+  const nodes = facts.map((fact, index) => factNode(fact, index, facts.length));
+  // Network and OS cite their sources per topic rather than per idea.
+  if (topic.reference) nodes.push(referenceNode(topic.reference));
+  $('studyFacts').replaceChildren(...nodes);
+  const index = subject.topics.indexOf(topic);
+  $('studyPrev').disabled = index === 0;
+  $('studyNext').disabled = index === subject.topics.length - 1;
+  $('studyDone').setAttribute('aria-pressed', String(done.has(topic.id)));
+  $('studyDone').textContent = done.has(topic.id) ? '✓ Đã học' : 'Đánh dấu đã học';
+}
+
+function showStudyTopic(topicId) {
+  studyTopic = topicId;
+  saveStudyProgress(readStudyProgress(activeSubject).done, topicId);
+  renderStudy();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  $('studyTitle').focus({ preventScroll: true });
+}
+
+function stepStudyTopic(delta) {
+  const { topics } = SUBJECTS[activeSubject];
+  const next = topics[topics.findIndex((topic) => topic.id === studyTopic) + delta];
+  if (next) showStudyTopic(next.id);
+}
+
+function toggleStudied() {
+  const { done } = readStudyProgress(activeSubject);
+  if (done.has(studyTopic)) done.delete(studyTopic);
+  else done.add(studyTopic);
+  saveStudyProgress(done, studyTopic);
+  renderStudy();
+}
+
+async function prepareStudy() {
+  const subjectId = activeSubject;
+  const subject = SUBJECTS[subjectId];
+  $('studySubject').textContent = subject.short;
+  if (!studyTopic) {
+    const { last } = readStudyProgress(subjectId);
+    studyTopic = subject.topics.some((topic) => topic.id === last) ? last : subject.topics[0].id;
+  }
+  if (!factsCache.has(subjectId)) {
+    $('studyTitle').textContent = 'Học';
+    $('studyMeta').textContent = '';
+    setModeStatus('study', 'Đang tải bài học…');
+    try {
+      await loadFacts(subjectId);
+    } catch (error) {
+      console.error(error);
+      if (activeSubject === subjectId) setModeStatus('study', `${error.message} Hãy kiểm tra kết nối rồi thử lại.`, true);
+      return;
+    }
+    if (activeSubject !== subjectId || currentScreen !== 'study') return;
+  }
+  renderStudy();
+}
+
+// ---------- Flashcard ----------
+
+function fillCardFilters() {
+  const subject = SUBJECTS[activeSubject];
+  const option = (value, text) => {
+    const element = textElement('option', '', text);
+    element.value = value;
+    return element;
+  };
+  $('cardModule').replaceChildren(option('all', `Cả ${subject.modules.length} học phần`), ...subject.modules.map((id) => option(id, moduleFor(id).short)));
+  $('cardModule').value = cardFilter.module;
+  const topics = subject.topics.filter((topic) => cardFilter.module === 'all' || topic.module === cardFilter.module);
+  $('cardTopic').replaceChildren(option('', 'Tất cả chủ đề'), ...topics.map((topic) => option(topic.id, `${moduleFor(topic.module).short} · ${topic.lesson}. ${topic.short}`)));
+  $('cardTopic').value = cardFilter.topic;
+  $('cardUnknownOnly').setAttribute('aria-pressed', String(cardFilter.unknownOnly));
+  $('cardShuffle').setAttribute('aria-pressed', String(cardFilter.shuffled));
+}
+
+// Rebuild the visible cards after a filter change, keeping the current card when it still matches.
+function refreshCards(keepId = cardProgress.last) {
+  const matches = deckCache.get(activeSubject).filter(({ question }) => (
+    (cardFilter.module === 'all' || question.module === cardFilter.module)
+    && (!cardFilter.topic || question.topic === cardFilter.topic)
+    && (!cardFilter.unknownOnly || !cardProgress.known.has(question.id))
+  ));
+  cardList = cardFilter.shuffled ? shuffle(matches) : matches;
+  const kept = cardList.findIndex((card) => card.question.id === keepId);
+  const unknown = cardList.findIndex((card) => !cardProgress.known.has(card.question.id));
+  cardIndex = kept >= 0 ? kept : Math.max(unknown, 0);
+  cardFlipped = false;
+  renderCard();
+}
+
+function renderCard() {
+  const deck = deckCache.get(activeSubject);
+  const card = cardList[cardIndex];
+  const knownCount = deck.filter(({ question }) => cardProgress.known.has(question.id)).length;
+  $('cardKnownCount').textContent = `Đã thuộc ${formatNumber(knownCount)}/${formatNumber(deck.length)}`;
+  $('deckFill').style.width = `${(knownCount / deck.length) * 100}%`;
+  $('flashcard').hidden = !card;
+  $('deckEmpty').hidden = Boolean(card);
+  ['cardUnknown', 'cardFlip', 'cardKnown'].forEach((id) => { $(id).disabled = !card; });
+  $('cardPrev').disabled = !card || cardIndex === 0;
+  $('cardNext').disabled = !card || cardIndex === cardList.length - 1;
+  if (!card) {
+    $('cardPosition').textContent = 'Thẻ 0/0';
+    $('cardRound').textContent = '';
+    return;
+  }
+  const { question, round: cardRound } = card;
+  const known = cardProgress.known.has(question.id);
+  $('cardPosition').textContent = `Thẻ ${formatNumber(cardIndex + 1)}/${formatNumber(cardList.length)}`;
+  $('cardRound').textContent = `Vòng ${cardRound}/${deck[deck.length - 1].round}`;
+  $('cardTag').textContent = `${moduleFor(question.module).short} · ${topicFor(question.topic).short}`;
+  $('cardState').textContent = known ? '✓ Đã thuộc' : 'Chưa thuộc';
+  $('cardState').classList.toggle('is-known', known);
+  $('flashcard').classList.toggle('is-flipped', cardFlipped);
+  $('cardQuestion').textContent = question.question;
+  $('cardBack').hidden = !cardFlipped;
+  $('cardHint').hidden = cardFlipped;
+  if (cardFlipped) {
+    const answer = question.answers[question.correct];
+    const { main } = splitExplanation(trimLead(question.why, 'ABCD'[question.correct], answer));
+    $('cardAnswer').textContent = answer;
+    $('cardWhy').textContent = main;
+    $('cardSource').replaceChildren(textElement('span', 'fact-status', STATUS_SHORT[question.status]), referenceNode(question.reference));
+  }
+  $('cardFlip').textContent = cardFlipped ? 'Ẩn đáp án' : 'Lật thẻ';
+  cardProgress.last = question.id;
+  saveCardProgress();
+}
+
+function flipCard() {
+  if (!cardList[cardIndex]) return;
+  cardFlipped = !cardFlipped;
+  renderCard();
+}
+
+function stepCard(delta) {
+  if (!cardList[cardIndex + delta]) return;
+  cardIndex += delta;
+  cardFlipped = false;
+  renderCard();
+}
+
+function markCard(known) {
+  const card = cardList[cardIndex];
+  if (!card) return;
+  if (known) cardProgress.known.add(card.question.id);
+  else cardProgress.known.delete(card.question.id);
+  saveCardProgress();
+  if (known && cardFilter.unknownOnly) {
+    cardList.splice(cardIndex, 1);
+    cardIndex = Math.max(Math.min(cardIndex, cardList.length - 1), 0);
+  } else if (cardIndex < cardList.length - 1) {
+    cardIndex++;
+  } else {
+    showToast('Đã đến thẻ cuối của lựa chọn này.');
+  }
+  cardFlipped = false;
+  renderCard();
+}
+
+async function prepareCards() {
+  const subjectId = activeSubject;
+  const subject = SUBJECTS[subjectId];
+  $('cardsSubject').textContent = subject.short;
+  const forms = DECK_SIZE / subject.anchorCount;
+  const mix = Number.isInteger(forms)
+    ? `${formatNumber(DECK_SIZE)} thẻ = ${formatNumber(subject.anchorCount)} ý kiến thức × ${forms} cách hỏi.`
+    : `${formatNumber(DECK_SIZE)} thẻ từ ${formatNumber(subject.anchorCount)} ý kiến thức, mỗi ý ${Math.floor(forms)}–${Math.ceil(forms)} cách hỏi.`;
+  $('cardsLede').textContent = `${mix} Vòng 1 đi qua mọi ý một lần, các vòng sau hỏi lại theo cách khác.`;
+  if (!deckCache.has(subjectId)) {
+    setModeStatus('cards', `Đang tạo bộ ${formatNumber(DECK_SIZE)} thẻ…`);
+    try {
+      deckCache.set(subjectId, buildDeck(await loadBank(subjectId)));
+    } catch (error) {
+      console.error(error);
+      if (activeSubject === subjectId) setModeStatus('cards', `${error.message} Hãy kiểm tra kết nối rồi thử lại.`, true);
+      return;
+    }
+    if (activeSubject !== subjectId) return;
+    if (bankState !== 'ready') applyBank(bankCache.get(subjectId), subjectId);
+    if (currentScreen !== 'cards') return;
+  }
+  setModeStatus('cards', null);
+  cardProgress = readCardProgress(subjectId);
+  fillCardFilters();
+  refreshCards();
+}
+
+// ---------- Trắc nghiệm setup ----------
+
+function applyBank(parsed, subjectId) {
   if (activeSubject !== subjectId) return;
   bank = parsed;
   bankState = 'ready';
-  const anchorCount = anchors === null ? validateBank(parsed, subjectId) : anchors;
   createTopicCards();
   updateCounts();
   updateSelection();
-  setBankStatus('ready', `${formatNumber(bank.length)} câu · ${anchorCount} ý nền đã sẵn sàng`);
+  setBankStatus('ready', `${formatNumber(bank.length)} câu · ${SUBJECTS[subjectId].anchorCount} ý nền đã sẵn sàng`);
   renderSetupNote();
   if (pendingLaunch) launchQuiz();
+}
+
+async function initializeBank() {
+  const subjectId = activeSubject;
+  if (!subjectId || bankState === 'loading') return;
+  bankState = 'loading';
+  updateSelection();
+  $('setupError').hidden = true;
+  setBankStatus('loading', `Đang tải ngân hàng ${SUBJECTS[subjectId].short}…`);
+  try {
+    const parsed = await loadBank(subjectId);
+    if (activeSubject === subjectId) applyBank(parsed, subjectId);
+  } catch (error) {
+    if (activeSubject !== subjectId) return;
+    console.error(error);
+    bankState = 'error';
+    pendingLaunch = false;
+    updateSelection();
+    setBankStatus('error', 'Chưa tải được ngân hàng câu hỏi');
+    $('setupError').textContent = `${error.message} Hãy kiểm tra kết nối, sau đó bấm “Thử tải lại ngân hàng”.`;
+    $('setupError').hidden = false;
+    $('setupNote').textContent = 'Không mất dữ liệu lựa chọn. Có thể tải lại ngân hàng bất cứ lúc nào.';
+  }
+}
+
+// ---------- Controls ----------
+
+function handleCardKey(event) {
+  if ($('cardsBody').hidden || !cardList.length) return;
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    stepCard(event.key === 'ArrowLeft' ? -1 : 1);
+    return;
+  }
+  if (event.repeat) return;
+  if (event.key === '1' || event.key === '2') {
+    event.preventDefault();
+    markCard(event.key === '2');
+  } else if ((event.key === ' ' || event.key === 'Enter') && !event.target.closest('button, a, summary')) {
+    // Focused buttons and links keep their own Space/Enter behaviour.
+    event.preventDefault();
+    flipCard();
+  }
+}
+
+function bindModeControls() {
+  $('studySelect').addEventListener('change', () => showStudyTopic($('studySelect').value));
+  $('studyPrev').addEventListener('click', () => stepStudyTopic(-1));
+  $('studyNext').addEventListener('click', () => stepStudyTopic(1));
+  $('studyDone').addEventListener('click', toggleStudied);
+  $('studyRetry').addEventListener('click', prepareStudy);
+  $('studyToCards').addEventListener('click', () => {
+    cardFilter = { ...cardFilter, module: 'all', topic: studyTopic };
+    openScreen('cards');
+  });
+  $('studyToQuiz').addEventListener('click', () => {
+    activeModule = 'all';
+    activeTopic = studyTopic;
+    renderTopicVisibility();
+    openScreen('setup');
+  });
+
+  $('cardModule').addEventListener('change', () => {
+    cardFilter = { ...cardFilter, module: $('cardModule').value, topic: '' };
+    fillCardFilters();
+    refreshCards();
+  });
+  $('cardTopic').addEventListener('change', () => {
+    cardFilter = { ...cardFilter, topic: $('cardTopic').value };
+    refreshCards();
+  });
+  for (const [id, key] of [['cardUnknownOnly', 'unknownOnly'], ['cardShuffle', 'shuffled']]) {
+    $(id).addEventListener('click', () => {
+      cardFilter = { ...cardFilter, [key]: !cardFilter[key] };
+      fillCardFilters();
+      refreshCards();
+    });
+  }
+  // After a mouse or touch tap, focus returns to the card so that Space flips the next one.
+  const onTap = (id, action) => $(id).addEventListener('click', (event) => {
+    action();
+    if (event.detail) $('flashcard').focus({ preventScroll: true });
+  });
+  onTap('cardPrev', () => stepCard(-1));
+  onTap('cardNext', () => stepCard(1));
+  onTap('cardFlip', flipCard);
+  onTap('cardUnknown', () => markCard(false));
+  onTap('cardKnown', () => markCard(true));
+  $('flashcard').addEventListener('click', (event) => {
+    if (!event.target.closest('a, button, summary') && !String(window.getSelection())) flipCard();
+  });
+  $('cardsRetry').addEventListener('click', prepareCards);
+  $('cardReset').addEventListener('click', () => {
+    if (!window.confirm(`Xóa toàn bộ đánh dấu “đã thuộc” của môn ${SUBJECTS[activeSubject].short}?`)) return;
+    cardProgress = { known: new Set(), last: null };
+    saveCardProgress();
+    refreshCards();
+  });
 }
 
 function bindControls() {
   document.querySelectorAll('.subject-card').forEach((button) => {
     button.addEventListener('click', () => selectSubject(button.dataset.subject));
+  });
+  document.querySelectorAll('[data-open]').forEach((button) => {
+    button.addEventListener('click', () => openScreen(button.dataset.open));
+  });
+  document.querySelectorAll('[data-gate]').forEach((button) => {
+    button.addEventListener('click', () => showSubjectGate(true));
   });
   document.querySelectorAll('.module-card').forEach((button) => {
     button.addEventListener('click', () => {
@@ -986,16 +1382,6 @@ function bindControls() {
       activeTopic = null;
       renderTopicVisibility();
       updateSelection();
-    });
-  });
-  document.querySelectorAll('[data-jump-module]').forEach((button) => {
-    button.addEventListener('click', () => {
-      if (!activeSubject) return;
-      activeModule = button.dataset.jumpModule;
-      activeTopic = null;
-      renderTopicVisibility();
-      updateSelection();
-      $('practice').scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
     });
   });
   document.querySelectorAll('.mode-option').forEach((button) => {
@@ -1012,8 +1398,7 @@ function bindControls() {
     if (!bank.length || bankState === 'error') initializeBank();
     else launchQuiz();
   });
-  $('changeSubject').addEventListener('click', () => showSubjectGate(true));
-  $('changeMode').addEventListener('click', () => returnToSetup());
+  $('changeMode').addEventListener('click', () => openScreen('setup'));
   $('resumeBtn').addEventListener('click', () => showQuiz());
   $('retryWrong').addEventListener('click', retryMisses);
   $('nextBtn').addEventListener('click', nextQuestion);
@@ -1031,17 +1416,14 @@ function bindControls() {
     }
   });
   $('again').addEventListener('click', () => {
-    if (sessionSubject && sessionSubject !== activeSubject) {
-      selectSubject(sessionSubject);
-      pendingLaunch = true;
-      return;
-    }
+    // launchQuiz waits for the bank itself if it has not arrived yet.
+    if (sessionSubject && sessionSubject !== activeSubject) selectSubject(sessionSubject, { screen: 'setup' });
     activeModule = sessionModule;
     activeTopic = sessionTopic;
     updateSelection();
     launchQuiz();
   });
-  $('reviewSetup').addEventListener('click', () => returnToSetup());
+  $('reviewSetup').addEventListener('click', () => openScreen('setup'));
   $('clearTopic').addEventListener('click', () => {
     activeTopic = null;
     updateSelection();
@@ -1052,18 +1434,14 @@ function bindControls() {
     renderTopicVisibility();
     $('topicSearch').focus();
   });
+  bindModeControls();
 
   // In-page links scroll without adding history entries (Back is for screens).
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener('click', (event) => {
       event.preventDefault();
-      if (!activeSubject && link.matches('.main-nav a, .header-cta')) {
-        showSubjectGate(true);
-        return;
-      }
       const target = $(link.getAttribute('href').slice(1));
       if (!target) return;
-      if (target.id === 'topics') target.querySelector('details').open = true;
       target.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
       if (target.id === 'main') target.focus({ preventScroll: true });
     });
@@ -1075,7 +1453,7 @@ function bindControls() {
     $('menuToggle').textContent = open ? '×' : '☰';
   };
   $('menuToggle').addEventListener('click', () => setMenu(!$('mainNav').classList.contains('is-open')));
-  document.querySelectorAll('.main-nav a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
+  document.querySelectorAll('.main-nav button').forEach((button) => button.addEventListener('click', () => setMenu(false)));
 
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && $('mainNav').classList.contains('is-open')) {
@@ -1083,8 +1461,12 @@ function bindControls() {
       $('menuToggle').focus();
       return;
     }
-    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
-    if ($('quiz').hidden || $('quizLayout').hidden || event.target.closest('input, textarea, select')) return;
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.target.closest('input, textarea, select')) return;
+    if (currentScreen === 'cards') {
+      handleCardKey(event);
+      return;
+    }
+    if (currentScreen !== 'quiz' || $('quizLayout').hidden) return;
     if (event.repeat) {
       // A held Enter must not answer and then skip past the explanation.
       if (event.key === 'Enter' && event.target.closest('button')) event.preventDefault();
@@ -1100,58 +1482,6 @@ function bindControls() {
   window.addEventListener('popstate', (event) => showHistoryScreen(event.state));
 }
 
-async function initializeBank() {
-  const subjectId = activeSubject;
-  if (!subjectId) {
-    updateSelection();
-    return;
-  }
-  if (bankCache.has(subjectId)) {
-    applyBank(bankCache.get(subjectId), subjectId);
-    return;
-  }
-  if (loadingBank && loadSubject === subjectId) return;
-  const sequence = ++loadSequence;
-  loadingBank = true;
-  loadSubject = subjectId;
-  bankState = 'loading';
-  $('startExam').disabled = true;
-  $('startExam').setAttribute('aria-busy', 'true');
-  setButtonLabel($('startExam'), 'Đang tải câu hỏi…');
-  $('setupError').hidden = true;
-  setBankStatus('loading', `Đang tải ngân hàng ${SUBJECTS[subjectId].short}…`);
-  const controller = new AbortController();
-  const timeout = window.setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
-  try {
-    const response = await fetch(SUBJECTS[subjectId].bank, { signal: controller.signal });
-    if (!response.ok) throw new Error(`Không tải được ${SUBJECTS[subjectId].bank} (${response.status}).`);
-    const parsed = parseQuestionBank(await response.text(), subjectId);
-    const anchors = validateBank(parsed, subjectId);
-    bankCache.set(subjectId, parsed);
-    if (sequence !== loadSequence || activeSubject !== subjectId) return;
-    applyBank(parsed, subjectId, anchors);
-  } catch (error) {
-    if (sequence !== loadSequence || activeSubject !== subjectId) return;
-    console.error(error);
-    bankState = 'error';
-    pendingLaunch = false;
-    setBankStatus('error', 'Chưa tải được ngân hàng câu hỏi');
-    $('startExam').disabled = false;
-    $('startExam').removeAttribute('aria-busy');
-    setButtonLabel($('startExam'), 'Thử tải lại ngân hàng');
-    const reason = error.name === 'AbortError' ? 'Tải ngân hàng quá lâu.' : error.message;
-    $('setupError').textContent = `${reason} Hãy kiểm tra kết nối, sau đó bấm “Thử tải lại ngân hàng”.`;
-    $('setupError').hidden = false;
-    $('setupNote').textContent = 'Không mất dữ liệu lựa chọn. Có thể tải lại ngân hàng bất cứ lúc nào.';
-  } finally {
-    window.clearTimeout(timeout);
-    if (sequence === loadSequence) {
-      loadingBank = false;
-      loadSubject = null;
-    }
-  }
-}
-
 function initialize() {
   document.documentElement.dataset.theme = THEME_ID;
   window.history.scrollRestoration = 'manual';
@@ -1163,6 +1493,6 @@ function initialize() {
 // Export pure parser/sampler functions for the repository's Node tests. The
 // browser initializes only when a document exists.
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { MODULES, TOPICS, GDQP_TOPICS, NETWORK_TOPICS, OS_TOPICS, ALL_TOPICS, SUBJECTS, THEME_ID, parseQuestionBank, validateBank, chooseRoundQuestions, foldText, trimLead, splitExplanation };
+  module.exports = { MODULES, TOPICS, GDQP_TOPICS, NETWORK_TOPICS, OS_TOPICS, ALL_TOPICS, SUBJECTS, THEME_ID, DECK_SIZE, parseQuestionBank, validateBank, chooseRoundQuestions, parseFacts, buildDeck, foldText, trimLead, splitExplanation, readCardProgress, readStudyProgress };
 }
 if (typeof document !== 'undefined') initialize();

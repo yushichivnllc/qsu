@@ -4,21 +4,23 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const app = require('../app.js');
-const bankMarkdown = fs.readFileSync(path.join(__dirname, '..', 'src', 'ques.md'), 'utf8');
-const networkBankMarkdown = fs.readFileSync(path.join(__dirname, '..', 'src', 'network-ques.md'), 'utf8');
-const osBankMarkdown = fs.readFileSync(path.join(__dirname, '..', 'src', 'os-ques.md'), 'utf8');
+const root = path.join(__dirname, '..');
+const read = (...parts) => fs.readFileSync(path.join(root, ...parts), 'utf8');
+const bankMarkdown = read('courses', 'gdqp', 'ques.md');
+const networkBankMarkdown = read('courses', 'network', 'ques.md');
+const osBankMarkdown = read('courses', 'os', 'ques.md');
 
-test('the browser parser and validator accept the generated 6,000-item bank', () => {
+test('the browser parser and validator accept the generated 9,520-item bank', () => {
   const parsed = app.parseQuestionBank(bankMarkdown);
-  assert.equal(parsed.length, 6000);
-  assert.equal(app.validateBank(parsed), 300);
+  assert.equal(parsed.length, 9520);
+  assert.equal(app.validateBank(parsed), 476);
   assert.equal(app.TOPICS.length, 17);
   assert.equal(parsed.filter((q) => q.module === 'hp1').length, 3600);
-  assert.equal(parsed.filter((q) => q.module === 'hp2').length, 2400);
+  assert.equal(parsed.filter((q) => q.module === 'hp2').length, 5920);
   assert.ok(parsed.every((q) => q.why.length > 0 && q.reference.length > 0 && q.status));
 });
 
-test('the map has ten HP I topics and seven HP II topics with draft hours', () => {
+test('the map has ten draft HP I topics and the seven HP II lessons of TT 05/2020', () => {
   const hp1 = app.TOPICS.filter((topic) => topic.module === 'hp1');
   const hp2 = app.TOPICS.filter((topic) => topic.module === 'hp2');
   assert.equal(hp1.length, 10);
@@ -26,17 +28,20 @@ test('the map has ten HP I topics and seven HP II topics with draft hours', () =
   assert.equal(hp1.reduce((sum, topic) => sum + topic.hours, 0), 45);
   assert.equal(hp2.reduce((sum, topic) => sum + topic.hours, 0), 30);
   assert.equal(app.MODULES.hp1.hours, 48);
-  assert.equal(app.MODULES.hp2.hours, 33);
+  assert.equal(app.MODULES.hp2.hours, 30);
+  assert.deepEqual(hp2.map((topic) => topic.hours), [4, 6, 4, 4, 4, 4, 4]);
+  assert.match(hp2[2].title, /bảo vệ môi trường/);
+  assert.match(hp2[3].title, /giao thông/);
   assert.ok(!app.TOPICS.some((topic) => topic.id === 'hp1-11'));
 });
 
 test('a round never repeats a question ID and uses available anchors first', () => {
   const parsed = app.parseQuestionBank(bankMarkdown);
   const pool = parsed.filter((q) => q.topic === 'hp2-03');
-  const round = app.chooseRoundQuestions(pool, 30);
-  assert.equal(round.length, 30);
-  assert.equal(new Set(round.map((q) => q.id)).size, 30);
-  assert.equal(new Set(round.map((q) => q.sourceId)).size, 18);
+  const round = app.chooseRoundQuestions(pool, 60);
+  assert.equal(round.length, 60);
+  assert.equal(new Set(round.map((q) => q.id)).size, 60);
+  assert.equal(new Set(round.map((q) => q.sourceId)).size, 47);
   const smallRound = app.chooseRoundQuestions(pool, pool.length + 100);
   assert.equal(smallRound.length, pool.length);
   assert.equal(new Set(smallRound.map((q) => q.id)).size, pool.length);
@@ -48,7 +53,7 @@ test('malformed Markdown is rejected instead of silently producing a partial qui
   const duplicateLetter = bankMarkdown.replace(/^- B\)/m, '- A)');
   assert.throws(() => app.parseQuestionBank(malformed), /thiếu trường|tiêu đề/);
   assert.throws(() => app.parseQuestionBank(duplicateLetter), /thứ tự A, B, C, D/);
-  assert.throws(() => app.validateBank(parsed.slice(0, 10)), /6.000/);
+  assert.throws(() => app.validateBank(parsed.slice(0, 10)), /9.520/);
 });
 
 test('the browser parser and validator accept the generated 3,000-item network bank', () => {
@@ -110,12 +115,9 @@ test('the initial page gates study content behind an explicit subject choice', (
   assert.match(html, /data-subject="os"/);
   assert.ok(html.indexOf('data-subject="network"') < html.indexOf('data-subject="gdqp"'), 'network is subject 01 and GDQP is subject 02');
   assert.ok(html.indexOf('data-subject="gdqp"') < html.indexOf('data-subject="os"'), 'OS is subject 03');
-  for (const id of ['hero', 'source-note', 'practice', 'topics', 'quiz']) {
+  for (const id of ['hero', 'modes', 'source-note', 'course', 'study', 'cards', 'practice', 'topics', 'quiz']) {
     assert.match(html, new RegExp(`id="${id}"[^>]*\\shidden|hidden[^>]*id="${id}"`), `${id} starts hidden`);
   }
-  assert.equal(app.SUBJECTS.network.bank, 'src/network-ques.md');
-  assert.equal(app.SUBJECTS.gdqp.bank, 'src/ques.md');
-  assert.equal(app.SUBJECTS.os.bank, 'src/os-ques.md');
   assert.match(html, /id="countOs1"/);
   assert.match(html, /id="countOs2"/);
 });
@@ -144,4 +146,79 @@ test('feedback drops the repeated answer sentence and separates per-option revie
   const [gdqp] = app.parseQuestionBank(bankMarkdown);
   assert.equal(app.trimLead(gdqp.why, 'ABCD'[gdqp.correct], gdqp.answers[gdqp.correct]), gdqp.why);
   assert.deepEqual(app.splitExplanation(gdqp.why), { main: gdqp.why, reviews: [] });
+});
+
+test('every course is one folder: introduction, facts and generated bank', () => {
+  const html = read('index.html');
+  assert.deepEqual(Object.keys(app.SUBJECTS), ['network', 'gdqp', 'os']);
+  for (const [id, subject] of Object.entries(app.SUBJECTS)) {
+    assert.deepEqual(fs.readdirSync(path.join(root, 'courses', id)).sort(), ['course.js', 'facts.tsv', 'ques.md'], id);
+    assert.equal(subject.facts, `courses/${id}/facts.tsv`);
+    assert.equal(subject.bank, `courses/${id}/ques.md`);
+    assert.ok(subject.summary.length > 0 && subject.outcomes.length > 0 && subject.sourceTitle && subject.sourceBody, id);
+    assert.ok(subject.topics.every((topic) => subject.modules.includes(topic.module)), id);
+    const script = html.indexOf(`src="courses/${id}/course.js`);
+    assert.ok(script > 0 && script < html.indexOf('src="app.js'), `${id} registers before app.js`);
+  }
+});
+
+test('each course introduction offers the three study modes', () => {
+  const html = read('index.html');
+  const modes = [...html.matchAll(/class="study-mode" type="button" data-open="(\w+)"/g)].map((match) => match[1]);
+  assert.deepEqual(modes, ['study', 'cards', 'setup']);
+});
+
+test('the study mode reads every anchor of a course from its facts.tsv', () => {
+  for (const [id, subject] of Object.entries(app.SUBJECTS)) {
+    const tsv = read('courses', id, 'facts.tsv');
+    const facts = app.parseFacts(tsv, id);
+    assert.equal(facts.length, subject.anchorCount, id);
+    for (const topic of subject.topics) assert.ok(facts.some((fact) => fact.topic === topic.id), `${id} ${topic.id}`);
+    assert.ok(facts.every((fact) => fact.label && fact.answer && fact.explanation && fact.scenario), id);
+    assert.throws(() => app.parseFacts(tsv.replace(/\n[^#\n][^\n]*/, ''), id), /ý nền/, `${id} rejects a missing row`);
+    assert.throws(() => app.parseFacts(tsv.replace(/^([^#\n][^\t\n]*)\t/m, '$1 '), id), /cột/, `${id} rejects a broken row`);
+  }
+});
+
+test('each course has a 3,000-card flashcard deck that goes through every anchor first', () => {
+  assert.equal(app.DECK_SIZE, 3000);
+  for (const [id, markdown] of [['network', networkBankMarkdown], ['gdqp', bankMarkdown], ['os', osBankMarkdown]]) {
+    const { anchorCount } = app.SUBJECTS[id];
+    const deck = app.buildDeck(app.parseQuestionBank(markdown, id));
+    assert.equal(deck.length, 3000, id);
+    assert.equal(new Set(deck.map((card) => card.question.id)).size, 3000, `${id} has no repeated card`);
+    for (let start = 0; start < deck.length; start += anchorCount) {
+      const round = deck.slice(start, start + anchorCount);
+      assert.equal(new Set(round.map((card) => card.question.sourceId)).size, round.length, `${id} round at ${start}`);
+      assert.ok(round.every((card) => card.round === start / anchorCount + 1), id);
+    }
+    // A short last round (GDQP: 3,000 is not a multiple of 476) still reaches the first and last topics.
+    const lastRound = deck.filter((card) => card.round === deck.at(-1).round);
+    const topics = app.SUBJECTS[id].topics;
+    assert.ok(lastRound.some((card) => card.question.topic === topics[0].id), id);
+    assert.ok(lastRound.some((card) => card.question.topic === topics.at(-1).id), id);
+    assert.equal(new Set(deck.slice(0, anchorCount).map((card) => card.question.type)).size, 5, `${id} mixes question types`);
+  }
+});
+
+test('progress saved before HP II was rebuilt keeps only the HP I marks', () => {
+  const store = {
+    'onphong.cards.gdqp': JSON.stringify({ known: ['q-000001', 'q-003600', 'q-003601'], last: 'q-004000' }),
+    'onphong.study.gdqp': JSON.stringify({ done: ['hp1-02', 'hp2-03'], last: 'hp2-03' }),
+    'onphong.cards.os': JSON.stringify({ known: ['q-005000'], last: 'q-005000' })
+  };
+  global.localStorage = { getItem: (key) => store[key] ?? null, setItem: (key, value) => { store[key] = value; } };
+  try {
+    const cards = app.readCardProgress('gdqp');
+    assert.deepEqual([...cards.known], ['q-000001', 'q-003600']);
+    assert.equal(cards.last, null);
+    const study = app.readStudyProgress('gdqp');
+    assert.deepEqual([...study.done], ['hp1-02']);
+    assert.equal(study.last, null);
+    assert.deepEqual([...app.readCardProgress('os').known], ['q-005000'], 'other courses are untouched');
+    store['onphong.cards.gdqp'] = JSON.stringify({ known: ['q-005000'], last: 'q-005000', revision: 2 });
+    assert.deepEqual([...app.readCardProgress('gdqp').known], ['q-005000'], 'marks saved after the rebuild are kept');
+  } finally {
+    delete global.localStorage;
+  }
 });
