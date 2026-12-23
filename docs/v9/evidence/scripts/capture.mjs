@@ -78,11 +78,20 @@ for (const [vw, vh] of [[1440,900],[768,1024],[390,844]]) {
   await click(page,'#nextBtn'); await click(page,'#skipBtn');
   for (let i=3;i<30;i++){ const c=await page.evaluate(()=>round[position].correct); const pick=i%4===0?(c+1)%4:c; await click(page,`#answers .answer:nth-child(${pick+1})`); await click(page,'#nextBtn'); }
   await wait(2500); await page.evaluate(()=>{document.querySelector('.review-item').open=true;}); await snap(page,'07-result');
-  for (const s of ['network','os','db','web']) { await page.evaluate((x)=>selectSubject(x),s); await snap(page,`02-intro-${s}`); }
-  await page.evaluate(()=>openScreen('study')); await page.waitForSelector('.fact-card'); await snap(page,'03-study-web');
+  for (const s of ['network','os','db','web','cg']) { if (!await page.$(`.subject-card[data-subject="${s}"]`)) continue; await page.evaluate((x)=>selectSubject(x),s); await snap(page,`02-intro-${s}`); }
+  await page.evaluate(()=>{selectSubject('web'); openScreen('study');}); await page.waitForSelector('.fact-card'); await snap(page,'03-study-web');
+  if (await page.$('.subject-card[data-subject="cg"]')) { // computer graphics course, all three modes with a full round
+    const cg = await mk(); await click(cg,'.subject-card[data-subject="cg"]');
+    await click(cg,'.main-nav [data-open="study"]'); await cg.waitForSelector('.fact-card'); await snap(cg,'10-cg-study');
+    await click(cg,'.main-nav [data-open="cards"]'); await cg.waitForSelector('#cardsBody:not([hidden])',{timeout:60000}); await snap(cg,'10-cg-cards'); await click(cg,'#cardFlip'); await snap(cg,'10-cg-cards-back');
+    await click(cg,'.main-nav [data-open="setup"]'); await cg.waitForSelector('#bankStatus.is-ready'); await snap(cg,'10-cg-setup');
+    await click(cg,'[data-count="30"]'); await click(cg,'#startExam'); await wait(500); await snap(cg,'10-cg-quiz');
+    for (let i=0;i<30;i++){ const c=await cg.evaluate(()=>round[position].correct); const pick=i%4===0?(c+1)%4:c; await click(cg,`#answers .answer:nth-child(${pick+1})`); if(i<2){ await wait(400); await snap(cg,i?'10-cg-quiz-right':'10-cg-quiz-wrong'); } await click(cg,'#nextBtn'); }
+    await wait(2500); await snap(cg,'10-cg-result');
+  }
   failData=true; const p2=await mk(); await click(p2,'.subject-card[data-subject="os"]'); await click(p2,'.main-nav [data-open="study"]'); await p2.waitForSelector('#studyStatus.is-error'); await snap(p2,'08-study-error');
   await click(p2,'.main-nav [data-open="setup"]'); await p2.waitForSelector('#bankStatus.is-error'); await snap(p2,'08-setup-error'); failData=false;
-  slowData=true; const p3=await mk(); await click(p3,'.subject-card[data-subject="db"]'); await click(p3,'.main-nav [data-open="cards"]'); await snap(p3,'08-cards-loading'); slowData=false;
+  slowData=true; const p3=await mk(); await click(p3,'.subject-card[data-subject="db"]'); await click(p3,'.main-nav [data-open="cards"]'); await snap(p3,'08-cards-loading'); slowData=false; await p3.close(); // otherwise its 60 s timeout is reported as an error
 }
 fs.writeFileSync(`${OUT}/report.json`, JSON.stringify(report));
 await browser.close(); server.close(); server.closeAllConnections();

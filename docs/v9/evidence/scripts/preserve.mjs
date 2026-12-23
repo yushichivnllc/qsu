@@ -1,8 +1,9 @@
-// Usage: node preserve.mjs <beforeDir> <afterDir>: compares the two report.json files written by capture.mjs
+// Usage: node preserve.mjs <beforeDir> <afterDir> [ignoreRegex]: compares the two report.json files written by capture.mjs.
+// ignoreRegex drops the elements (and everything inside them) that were added on purpose, for example '-cg(-|$|\\.)|^script$'.
 import fs from 'node:fs';
-const [,,A,B]=process.argv; const a=JSON.parse(fs.readFileSync(A+'/report.json')).states,b=JSON.parse(fs.readFileSync(B+'/report.json')).states;
+const [,,A,B,IGNORE]=process.argv; const drop=(nodes)=>{ if(!IGNORE) return nodes; const re=new RegExp(IGNORE); let skip=-1; return nodes.filter((n)=>{ if(skip>=0&&n.d>skip) return false; skip=re.test(n.k)?n.d:-1; return skip<0; }); }; const a=JSON.parse(fs.readFileSync(A+'/report.json')).states,b=JSON.parse(fs.readFileSync(B+'/report.json')).states;
 let fail={count:[],order:[],hidden:[],cols:[],dir:[],ff:[],fs:[],fw:[],color:[],text:[]}; const rows=[];const pos=[],size=[];
-for(const k of Object.keys(a)){ if(!b[k]){fail.count.push(k+' missing');continue;} const x=a[k].nodes,y=b[k].nodes; if(x.length!==y.length)fail.count.push(`${k} ${x.length}->${y.length}`);
+for(const k of Object.keys(a)){ if(!b[k]){fail.count.push(k+' missing');continue;} const x=drop(a[k].nodes),y=drop(b[k].nodes); if(x.length!==y.length)fail.count.push(`${k} ${x.length}->${y.length}`);
  let mdx=0,mdw=0,mdh=0,wx,ww;
  const n=Math.min(x.length,y.length);
  for(let i=0;i<n;i++){const p=x[i],q=y[i]; const bk=p.k.replace(/\.is-focus\S*/,''); if(p.k!==q.k){fail.order.push(`${k} ${p.k} -> ${q.k}`);continue;}

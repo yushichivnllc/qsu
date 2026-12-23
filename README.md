@@ -232,6 +232,7 @@ For the Web course, the 23 December 2026 smoke run covered gate, introduction, H
 
 ## Reusable prompt and design notes
 
+- [`docs/v9-cg/`](docs/v9-cg/00_EXEC_BRIEF.md) — design record, screenshots and scripts for the Computer Graphics course and the second polish pass; [`docs/v9/`](docs/v9/00_EXEC_BRIEF.md) holds the first pass.
 - [`docs/PROJECT_PROMPT.md`](docs/PROJECT_PROMPT.md) — reusable prompt for future research/design/content implementation.
 - [`docs/RESEARCH_NOTES.md`](docs/RESEARCH_NOTES.md) — source register, curriculum map, and currency notes.
 - [`docs/sources/gdqp-hp2-de-cuong.md`](docs/sources/gdqp-hp2-de-cuong.md) — the HP II study outline, transcribed from the owner's photos.
