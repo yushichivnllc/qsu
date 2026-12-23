@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Roll back the commit that added the Web course without switching branches.
+# Roll back the commit that added a course (Web, Computer Graphics) without switching branches.
 # Default: dry-run. Apply only after committing all intended work and running in a clean tree.
 set -euo pipefail
 
@@ -13,7 +13,7 @@ if [[ "${1:-}" == "--apply" ]]; then
 fi
 commit="${1:-}"
 if [[ -z "$commit" ]]; then
-  echo "Usage: $0 [<commit>] | $0 --apply <web-course-commit>" >&2
+  echo "Usage: $0 [<commit>] | $0 --apply <course-commit>" >&2
   exit 2
 fi
 if ! git cat-file -e "${commit}^{commit}" 2>/dev/null; then
@@ -44,6 +44,9 @@ run_checks() {
     fi
     if [[ -f scripts/build_web_question_bank.py ]]; then
       python3 scripts/build_web_question_bank.py --check
+    fi
+    if [[ -f scripts/build_cg_question_bank.py ]]; then
+      python3 scripts/build_cg_question_bank.py --check
     fi
   )
 }
