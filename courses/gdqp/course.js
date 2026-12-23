@@ -47,7 +47,7 @@
 
   modules: [
     { id: 'hp1', short: 'Học phần I', name: 'Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam', tag: 'HỌC PHẦN I', lessons: 10, hours: 48, hourUnit: 'giờ (dự thảo)' },
-    { id: 'hp2', short: 'Học phần II', name: 'Công tác quốc phòng và an ninh', tag: 'HỌC PHẦN II', lessons: 7, hours: 30, hourUnit: 'tiết (TT 05/2020)' }
+    { id: 'hp2', short: 'Học phần II', name: 'Công tác quốc phòng và an ninh', tag: 'HỌC PHẦN II', lessons: 7, hours: 30, hourUnit: 'tiết (TT\u00a005/2020)' }
   ],
   topics: [
     { id: 'hp1-01', module: 'hp1', lesson: 1, hours: 2, title: 'Đối tượng, nhiệm vụ, phương pháp nghiên cứu môn học', short: 'Đối tượng & phương pháp' },

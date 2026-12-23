@@ -1,12 +1,13 @@
 # Ôn Phòng — Học chắc, nhớ lâu
 
-A static Vietnamese study app with five courses:
+A static Vietnamese study app with six courses:
 
 - **Mạng máy tính tổng (môn 01)**: 10 chủ đề từ mô hình mạng, địa chỉ IP, định tuyến đến DNS, HTTP, bảo mật và khắc phục sự cố.
 - **Giáo dục quốc phòng và an ninh (GDQP-AN, môn 02)**: Học phần I — Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam; Học phần II — Công tác quốc phòng và an ninh. Học phần I theo dự thảo chương trình 2026; Học phần II theo đề cương ôn tập (7 bài như TT 05/2020).
 - **Nguyên lý hệ điều hành (môn 03)**: 10 chủ đề từ tiến trình, luồng, lập lịch CPU và bộ nhớ ảo đến file system, I/O, bảo mật, hệ phân tán, ảo hóa và kiến trúc kernel.
 - **Cơ sở dữ liệu (môn 04)**: 10 chủ đề từ mô hình quan hệ, thiết kế ER, chuẩn hóa và SQL đến giao dịch, phục hồi, chỉ mục, bảo mật, CSDL phân tán và NoSQL.
 - **Cơ sở lập trình web (môn 05)**: 10 chủ đề từ web/HTTP, HTML, CSS, JavaScript, DOM, fetch đến accessibility, hiệu năng và bảo mật.
+- **Đồ họa máy tính (môn 06)**: 10 chủ đề từ ảnh số, màu sắc, thuật toán vẽ, biến đổi và xén hình 2D đến phép chiếu 3D, đường cong, khử mặt khuất, chiếu sáng, GPU và ray tracing.
 
 Choosing a course opens its introduction (what you will learn and the topic map) with three ways to study it:
 
@@ -28,7 +29,8 @@ courses/
 ├── gdqp/      course.js  facts.tsv  ques.md
 ├── os/        course.js  facts.tsv  ques.md
 ├── db/        course.js  facts.tsv  ques.md
-└── web/       course.js  facts.tsv  ques.md
+├── web/       course.js  facts.tsv  ques.md
+└── cg/        course.js  facts.tsv  ques.md
 ```
 
 - `course.js` — introduction, modules, topic map and the settings the app validates against.
@@ -127,6 +129,25 @@ python3 scripts/build_web_question_bank.py
 python3 scripts/build_web_question_bank.py --check
 ```
 
+### Đồ họa máy tính
+
+[`courses/cg/ques.md`](courses/cg/ques.md) contains **3,000 Markdown multiple-choice items**, with **200 Dễ + 800 Trung bình + 2.000 Nâng cao**: **100 study anchors × 30 assessment forms**, **10 topics** of 300 items, two modules (**cg1**, **cg2**) of 1,500 items and five families of 600 items. These are variants of study anchors, **not 3,000 independent facts**; a lecturer should review them before official use.
+
+Its generator adds rules the other banks do not have yet, so that a question cannot be answered from its wording alone:
+
+- Wrong options are close in length to the answer (0.7–1.4×), and the answer may be the longest option in at most 35 of the 100 anchors.
+- A stem never names only the correct option: *Liên hệ* items give the scenario without the concept, and *Ghép nối* items pair the same concept with four descriptions.
+- Concepts that contain each other or fit the same scenario never compete in one question (`OVERLAPPING` and `CONFUSABLE` in the generator).
+
+Always picking the longest option scores 24.0% here (random guessing: 25%), against 48–58% in the network, OS, Database and Web banks.
+
+The editable source is [`courses/cg/facts.tsv`](courses/cg/facts.tsv), with the same seven tab-separated columns. References use ACM/IEEE CS2023, standard textbooks, the original papers and Khronos documentation; the links that were checked are in [`docs/RESEARCH_NOTES.md`](docs/RESEARCH_NOTES.md). Rebuild or validate it with:
+
+```sh
+python3 scripts/build_cg_question_bank.py
+python3 scripts/build_cg_question_bank.py --check
+```
+
 ### Nguyên lý hệ điều hành
 
 [`courses/os/ques.md`](courses/os/ques.md) contains **6,000 Markdown multiple-choice items**, with **400 Dễ + 2.000 Trung bình + 3.600 Khó**. Every item has four distinct A–D options, a keyed answer, a detailed explanation, a knowledge-anchor ID, a `study` source-status label, and a reference.
@@ -147,7 +168,7 @@ python3 scripts/build_os_question_bank.py
 python3 scripts/build_os_question_bank.py --check
 ```
 
-All five `--check` commands rebuild the expected Markdown in memory and verify that the checked-in file matches the current source and generator. The browser validator additionally checks subject-specific topic/module maps, anchor counts, question types and the network/OS/Database/Web difficulty totals.
+All six `--check` commands rebuild the expected Markdown in memory and verify that the checked-in file matches the current source and generator. The browser validator additionally checks subject-specific topic/module maps, anchor counts, question types and the network/OS/Database/Web/Computer Graphics difficulty totals.
 
 ## GDQP-AN curriculum status — read before using answers
 
@@ -200,16 +221,18 @@ python3 scripts/build_network_question_bank.py --check
 python3 scripts/build_os_question_bank.py --check
 python3 scripts/build_db_question_bank.py --check
 python3 scripts/build_web_question_bank.py --check
+python3 scripts/build_cg_question_bank.py --check
 ```
 
-The tests cover the course folders, the Học data, the 3,000-card decks and all five banks: the GDQP 9,520-item parse, 476×20 grouping and one HP II anchor per outline line; the network 3,000-item parse with exact 200/800/2,000 difficulty totals and 100×30 grouping; the OS 6,000-item parse with exact 400/2,000/3,600 difficulty totals and 200×30 grouping; the Database 3,000-item parse with exact 200/800/2,000 difficulty totals, 100×30 grouping and two 1,500-item modules; and the Web 3,000-item parse with the same count model, `web` inference and two 1,500-item modules. They also cover all topic maps, distinct options, source statuses, explicit application pairs, sampler uniqueness, malformed-input rejection, the initial five-course gate, the three study modes, and the single fixed theme. Current results are **22/22 Node tests** and **29/29 Python tests**, with all five generator reproducibility checks passing.
+The tests cover the course folders, the Học data, the 3,000-card decks and all six banks: the GDQP 9,520-item parse, 476×20 grouping and one HP II anchor per outline line; the network 3,000-item parse with exact 200/800/2,000 difficulty totals and 100×30 grouping; the OS 6,000-item parse with exact 400/2,000/3,600 difficulty totals and 200×30 grouping; the Database 3,000-item parse with exact 200/800/2,000 difficulty totals, 100×30 grouping and two 1,500-item modules; and the Web and Computer Graphics 3,000-item parses with the same count model, `web`/`cg` inference and two 1,500-item modules each. The Computer Graphics tests also measure whether the answer can be guessed from option length or from the stem. They also cover all topic maps, distinct options, source statuses, explicit application pairs, sampler uniqueness, malformed-input rejection, the initial six-course gate, the three study modes, and the single fixed theme. Current results are **24/24 Node tests** and **38/38 Python tests**, with all six generator reproducibility checks passing.
 
 Earlier headless Chromium checks covered the original three courses on the gate, introduction, Học, Flashcard (front and back), setup, feedback and result screens. The Database smoke run covered intro, Học, Flashcard, setup, quiz and result at 1440×900 and 390×844; evidence: [`audit/evidence/results/db_browser_smoke.json`](audit/evidence/results/db_browser_smoke.json).
 
-For the Web course, the 23 December 2026 smoke run covered gate, introduction, Học, Flashcard front/back, setup, quiz and result at 1440×900 and 390×844, including the mobile menu. It recorded **0 console errors**, **0 page errors**, **0 axe-core violations** at the tested screens and **0px horizontal overflow** at the tested screens and gate widths 320, 360, 390, 599, 640, 768, 899, 900, 1024, 1280 and 1440px. Both flows completed a 30-question round. Evidence: [`audit/evidence/results/web_browser_smoke.json`](audit/evidence/results/web_browser_smoke.json). These checks do not replace screen-reader, real-device, Lighthouse or production testing. Structural validation is not proof of academic truth; the remaining content and security audit still requires subject-matter review.
+For the Web course, the 23 December 2026 smoke run covered gate, introduction, Học, Flashcard front/back, setup, quiz and result at 1440×900 and 390×844, including the mobile menu. It recorded **0 console errors**, **0 page errors**, **0 axe-core violations** at the tested screens and **0px horizontal overflow** at the tested screens and gate widths 320, 360, 390, 599, 640, 768, 899, 900, 1024, 1280 and 1440px. Both flows completed a 30-question round. Evidence: [`audit/evidence/results/web_browser_smoke.json`](audit/evidence/results/web_browser_smoke.json). These checks do not replace screen-reader, real-device, Lighthouse or production testing. For the Computer Graphics course, the 23 December 2026 run covered 89 states at 1440×900, 768×1024 and 390×844 (all six introductions, the three modes, two full 30-question rounds per width, loading and error states): **0 console errors**, **0 axe-core violations**, **0px horizontal overflow**; the gate was also checked at 15 widths from 320 to 1920px. Structural validation is not proof of academic truth; the remaining content and security audit still requires subject-matter review.
 
 ## Reusable prompt and design notes
 
+- [`docs/v9-cg/`](docs/v9-cg/00_EXEC_BRIEF.md) — design record, screenshots and scripts for the Computer Graphics course and the second polish pass; [`docs/v9/`](docs/v9/00_EXEC_BRIEF.md) holds the first pass.
 - [`docs/PROJECT_PROMPT.md`](docs/PROJECT_PROMPT.md) — reusable prompt for future research/design/content implementation.
 - [`docs/RESEARCH_NOTES.md`](docs/RESEARCH_NOTES.md) — source register, curriculum map, and currency notes.
 - [`docs/sources/gdqp-hp2-de-cuong.md`](docs/sources/gdqp-hp2-de-cuong.md) — the HP II study outline, transcribed from the owner's photos.

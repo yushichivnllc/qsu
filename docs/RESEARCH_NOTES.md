@@ -139,9 +139,36 @@ Ngân hàng OS dẫn các tài liệu tham khảo sau trong từng câu: *Operat
 python3 scripts/build_question_bank.py --check
 python3 scripts/build_network_question_bank.py --check
 python3 scripts/build_os_question_bank.py --check
+python3 scripts/build_db_question_bank.py --check
+python3 scripts/build_web_question_bank.py --check
+python3 scripts/build_cg_question_bank.py --check
 node --check app.js
 node --test tests/app.test.js
 python3 -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
 Kết quả cục bộ (lần đầu, trước khi dựng lại HP II): validator 6.000 câu GDQP/300 ý nền/17 chủ đề, 3.000 câu mạng/100 ý nền/10 chủ đề và 6.000 câu OS/200 ý nền/10 chủ đề khớp bản tái tạo; **10/10 test Node, 16/16 test Python** và ba generator `--check` đạt. Chromium đã kiểm tra cổng ba môn tại 320/390/640/768/1280/1440px, setup OS tại 390/1440px và quiz/feedback OS tại 390px: không tràn ngang, ảnh JPG/SVG tải đủ, đúng/sai và kết quả hiển thị; chuyển môn OS → mạng → GDQP và reduced motion đạt, không có lỗi runtime/request. Luồng OS 30 câu hoàn toàn bằng bàn phím đã hoàn tất. Reflow 640px tương đương viewport CSS của desktop 1280px ở zoom 200% không tràn ngang và đạt axe. Axe-core WCAG A/AA báo 0 vi phạm ở gate/setup/quiz tại 390/1440px và gate/setup/quiz tại 640px. Ở 1280×720, 1366×768 và 768×720, CTA và ghi chú cổng chọn môn nằm trong màn hình đầu. Ngày 22/12/2026, sau khi dựng lại HP II: validator GDQP 9.520 câu/476 ý nền/17 chủ đề khớp bản tái tạo; 17/17 test Node và 19/19 test Python đạt; Chromium không thấy tràn ngang hay vi phạm axe ở 320–1440px. Vẫn cần rà soát của giảng viên độc lập cho 166 ý nền HP I `review`, 296 ý `syllabus` và 200 ý nền OS.
+
+## 9. Nguồn Đồ họa máy tính (23/12/2026)
+
+**Khung chương trình.** Mười chủ đề dựa trên phần chung của các đề cương đại học trong nước và khung CS2023: [Đại học Nông Lâm TP.HCM](https://fit.hcmuaf.edu.vn/fit-3897-1/vn/de-cuong-chi-tiet-mon-do-hoa-may-tinh.html), Đại học Kinh tế – Kỹ thuật Công nghiệp (HP36), Đại học Khoa học Tự nhiên TP.HCM và [ACM/IEEE-CS/AAAI CS2023](https://dl.acm.org/doi/pdf/10.1145/3664191). Đề cương của trường bạn có thể khác.
+
+**Các điểm đã đối chiếu** (đọc trang hoặc đoạn trích kết quả tìm kiếm, chưa đọc toàn văn sách và bài báo gốc):
+
+| Điểm kiến thức | Nguồn |
+|---|---|
+| Thứ tự đường ống, vị trí của xén, chia phối cảnh, thử độ sâu | [Khronos Wiki](https://wikis.khronos.org/opengl/Rendering_Pipeline_Overview) |
+| Dải độ sâu Vulkan và OpenGL khác nhau | [Vulkan Guide](https://docs.vulkan.org/guide/latest/depth.html) |
+| p₀ = 2Δy − Δx; đường tròn bắt đầu bằng 1 − r | [unseel.com](https://unseel.com/cs/bresenham-line), Bresenham 1965 |
+| Cohen–Sutherland: AND khác 0 thì loại | [PMC9605407](https://pmc.ncbi.nlm.nih.gov/articles/PMC9605407/) |
+| Sutherland–Hodgman tạo cạnh trùng với đa giác lõm | [Schneider, Eurographics](https://diglib.eg.org/server/api/core/bitstreams/4258713d-2168-4dec-9046-e61f58e1c6a5/content) |
+| Phép ghép over | [W3C Compositing](https://drafts.csswg.org/compositing-1/) |
+| Độ chói tương đối tính trên giá trị tuyến tính | [W3C WAI](https://www.w3.org/WAI/GL/wiki/Relative_luminance) |
+| MSAA tô bóng một lần mỗi pixel | [LearnOpenGL](https://learnopengl.com/Advanced-OpenGL/Anti-Aliasing) |
+| Blinn–Phong cần số mũ lớn hơn 2–4 lần | [LearnOpenGL](https://learnopengl.com/Advanced-Lighting/Advanced-Lighting) |
+| B-spline kiểm soát cục bộ; NURBS biểu diễn chính xác đường conic | [EECS 487, Michigan](https://web.eecs.umich.edu/~sugih/courses/eecs487/lectures/37-B-splines+NURBS.pdf), [arXiv 2606.31764](https://arxiv.org/html/2606.31764v1) |
+| Reversed-Z cải thiện độ chính xác với số thực | [NVIDIA](https://developer.nvidia.com/blog/visualizing-depth-precision/) |
+| Cây BSP cho thứ tự vẽ theo vị trí nhìn | [Fuchs, Kedem, Naylor 1980](https://dl.acm.org/doi/10.1145/800250.807481) |
+| BVH chia theo vật, kd-tree chia theo không gian | [PBR Book](https://pbr-book.org/3ed-2018/Primitives_and_Intersection_Acceleration/Bounding_Volume_Hierarchies) |
+
+Mipmap tốn thêm khoảng một phần ba bộ nhớ là tổng 1/4 + 1/16 + 1/64 + … = 1/3. Các sách Foley & van Dam, Marschner & Shirley, Farin cùng IEC 61966-2-1 và ITU-R BT.709 được dẫn làm tài liệu đọc thêm; lần này chưa mở để đối chiếu số trang.

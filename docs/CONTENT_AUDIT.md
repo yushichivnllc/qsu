@@ -69,9 +69,11 @@ Mục tiêu của audit không phải chỉ kiểm tra Markdown parse được. 
 
 `scripts/build_web_question_bank.py --check` kiểm tra **3.000 câu lập trình web (100×30)**, 10 chủ đề, hai module 1.500 câu, đủ bốn lựa chọn, đáp án khớp ý nền, giải thích/nguồn, stem riêng, năm dạng 600 câu và **200 Dễ + 800 Trung bình + 2.000 Nâng cao**. Nội dung web cần rà soát học thuật và bảo mật trước khi dùng chính thức.
 
+`scripts/build_cg_question_bank.py --check` kiểm tra **3.000 câu đồ họa máy tính (100×30)** theo cùng mô hình, và thêm ba quy tắc chống đoán đáp án: phương án nhiễu dài 0,7–1,4 lần đáp án và đáp án là phương án dài nhất ở tối đa 35/100 ý nền; đề không nêu tên khái niệm khi chỉ một phương án mang tên đó; các khái niệm bao hàm nhau hoặc cùng hợp một tình huống không đứng chung một câu. Đo ngày 23/12/2026: luôn chọn phương án dài nhất chỉ đúng **24,0%** (đoán ngẫu nhiên là 25%), trong khi con số này là 52,0% ở mạng, 48,4% ở OS, 58,4% ở CSDL và 56,3% ở web. Bốn ngân hàng đó chưa được sửa.
+
 **Validator không thể chứng minh:** đáp án học thuật đúng, nguồn có còn hiệu lực, một tình huống chỉ có một cách hiểu, hoặc một câu không có hai đáp án hợp lý. Những hạn chế này được ghi rõ trong UI/README thay vì che đi.
 
-Kiểm thử tự động hiện tại gồm **22/22 Node**, **29/29 Python** và năm generator `--check`. Chromium đã kiểm tra các khóa gốc, smoke riêng khóa DB và Web ở intro, Học, Flashcard, setup, quiz và result tại 1440px/390px; Web còn kiểm mobile menu. Web smoke ghi **0 console error**, **0 page error**, **0px overflow**, **0 axe violation** tại các màn hình được kiểm; bằng chứng tại `audit/evidence/results/web_browser_smoke.json` (DB: `audit/evidence/results/db_browser_smoke.json`). Đây là kiểm thử tự động, không thay thế rà soát học thuật, screen reader, thiết bị thật hoặc kiểm tra trực quan thủ công.
+Kiểm thử tự động hiện tại gồm **24/24 Node**, **38/38 Python** và sáu generator `--check`. Chromium đã kiểm tra các khóa gốc, smoke riêng khóa DB và Web ở intro, Học, Flashcard, setup, quiz và result tại 1440px/390px; Web còn kiểm mobile menu. Web smoke ghi **0 console error**, **0 page error**, **0px overflow**, **0 axe violation** tại các màn hình được kiểm; bằng chứng tại `audit/evidence/results/web_browser_smoke.json` (DB: `audit/evidence/results/db_browser_smoke.json`). Đây là kiểm thử tự động, không thay thế rà soát học thuật, screen reader, thiết bị thật hoặc kiểm tra trực quan thủ công.
 
 ## 4. Công việc còn cần trước khi dùng làm đề thi chính thức
 
@@ -83,5 +85,6 @@ Kiểm thử tự động hiện tại gồm **22/22 Node**, **29/29 Python** v�
 6. Giảng viên/người biên soạn Nguyên lý hệ điều hành rà soát toàn bộ **200 ý nền OS**, ưu tiên các định nghĩa near-synonym, tình huống lập lịch/thay thế trang và các phát biểu về kiến trúc kernel; không suy ra rằng validator đã chứng minh tính học thuật.
 7. Giảng viên/người biên soạn Cơ sở dữ liệu rà soát toàn bộ **100 ý nền DB**, ưu tiên định nghĩa near-synonym, SQL, giao dịch/phục hồi, chỉ mục và các phát biểu CAP/NoSQL; validator không chứng minh tính học thuật.
 8. Giảng viên/người biên soạn Cơ sở lập trình web rà soát toàn bộ **100 ý nền Web**, ưu tiên HTML/CSS/JavaScript, DOM, fetch/async, accessibility và các phát biểu XSS/CSP/authorization; validator không chứng minh tính học thuật hay bảo mật.
+9. Giảng viên/người biên soạn Đồ họa máy tính rà soát toàn bộ **100 ý nền**, ưu tiên quy ước vectơ cột/hàng, chiều trục y, dải NDC, công thức Bresenham và chiếu sáng, vì các giáo trình dùng quy ước khác nhau. Mười điểm dễ sai nhất đã được đối chiếu nguồn (`docs/RESEARCH_NOTES.md` mục 9), nhưng đó không phải phản biện của người có chuyên môn.
 
 Cho đến khi hoàn tất các bước trên, sản phẩm nên được dùng như **học liệu ôn tập có nguồn và có giới hạn**, không phải đáp án chính thức của kỳ thi.

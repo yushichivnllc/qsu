@@ -32,10 +32,11 @@
   --c-yellow: #ffff01;
   --c-cyan: #67e8f9;
   --c-web: #fb923c;
+  --c-cg: #5c9dff;
   --c-violet-600: #9d62ff;
   --c-violet-400: #b47dff;
   --c-violet-300: #cb98ff;
-  --c-error: #ff6b8b;
+  --c-error: #ff7d99;
   --c-on-accent: #000000;
   --c-focus: var(--c-violet-400);
   --accent: var(--c-lime);
@@ -62,6 +63,7 @@ body[data-subject="gdqp"] { --accent: var(--c-violet-400); --px-2: var(--c-yello
 body[data-subject="os"] { --accent: var(--c-yellow); --px-2: #000000; }
 body[data-subject="db"] { --accent: var(--c-cyan); --px-2: #ffffff; }
 body[data-subject="web"] { --accent: var(--c-web); --px-2: #ffffff; }
+body[data-subject="cg"] { --accent: var(--c-cg); --px-2: #ffffff; }
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -106,18 +108,18 @@ main:focus { outline: none; }
 
 /* ---------- Header ---------- */
 .site-header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 16px; min-height: var(--header-h); padding: 8px max(var(--gutter), (100% - var(--wrap)) / 2); background: var(--c-bg); border-bottom: 1px solid var(--c-line); }
-.brand { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin-right: auto; color: var(--c-ink); text-decoration: none; }
+.brand { display: inline-flex; flex: none; align-items: center; gap: 12px; min-height: 44px; margin-right: auto; color: var(--c-ink); text-decoration: none; }
 .brand-mark { flex: none; width: 34px; height: 27px; fill: var(--c-lime); }
-.brand-name { display: grid; font: 600 30px/1 var(--font-display); letter-spacing: .02em; }
+.brand-name { display: grid; font: 600 30px/1 var(--font-display); letter-spacing: .02em; white-space: nowrap; }
 .brand-name small { color: var(--c-ink-muted); font: 400 12px/1.4 var(--font-body); letter-spacing: .06em; }
 .main-nav { display: flex; gap: 8px; }
 .main-nav button, .header-switch { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--c-tag-line); background: transparent; color: var(--c-ink); font-size: 14px; transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease); }
 @media (hover: hover) { .main-nav button:hover, .header-switch:hover { background: var(--c-ink); border-color: var(--c-ink); color: var(--c-on-accent); } }
 .main-nav button[aria-current="page"] { background: var(--c-lime); border-color: var(--c-lime); color: var(--c-on-accent); font-weight: 600; }
-.header-actions { display: flex; align-items: center; gap: 12px; }
-.header-subject { padding: 1px 10px; border: 1px solid var(--accent); color: var(--accent); font-size: 13px; white-space: nowrap; }
+.header-actions { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.header-subject { padding: 1px 10px; border: 1px solid var(--accent); color: var(--accent); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .header-subject:empty { display: none; }
-.menu-toggle { display: none; place-items: center; width: 44px; height: 44px; border: 1px solid var(--c-tag-line); background: transparent; color: var(--c-ink); font-size: 22px; line-height: 1; }
+.menu-toggle { display: none; flex: none; place-items: center; width: 44px; height: 44px; border: 1px solid var(--c-tag-line); background: transparent; color: var(--c-ink); font-size: 22px; line-height: 1; }
 /* The × glyph is drawn much smaller than ☰ at the same size. */
 .menu-toggle[aria-expanded="true"] { font-size: 34px; }
 body.subject-pending :is(.main-nav, .header-actions, .menu-toggle),
@@ -153,6 +155,7 @@ body.is-quiz .site-header { position: static; }
 .subject-card-os { --accent: var(--c-yellow); --px-2: #000000; }
 .subject-card-db { --accent: var(--c-cyan); --px-2: #ffffff; }
 .subject-card-web { --accent: var(--c-web); --px-2: #ffffff; }
+.subject-card-cg { --accent: var(--c-cg); --px-2: #ffffff; }
 .subject-card-visual { position: relative; display: block; height: clamp(112px, 18vh, 172px); color: var(--accent); background-image: var(--grid-lines); background-size: var(--cell) var(--cell); }
 .subject-card-visual::after { content: ''; position: absolute; inset: auto 0 0; height: 45%; background: linear-gradient(transparent, var(--accent)); opacity: .2; }
 .subject-icon, .hero-icon { shape-rendering: crispEdges; }
@@ -197,7 +200,8 @@ body[data-subject="network"] .hero-icon-network,
 body[data-subject="gdqp"] .hero-icon-gdqp,
 body[data-subject="os"] .hero-icon-os,
 body[data-subject="db"] .hero-icon-db,
-body[data-subject="web"] .hero-icon-web { display: block; }
+body[data-subject="web"] .hero-icon-web,
+body[data-subject="cg"] .hero-icon-cg { display: block; }
 .art-blocks .pixel-art { top: auto; height: auto; aspect-ratio: 6 / 5; }
 .art-blocks .cell-glyph { position: absolute; top: 14px; left: 14px; width: 48px; color: var(--c-ink); }
 
@@ -334,7 +338,7 @@ body[data-subject="web"] .hero-icon-web { display: block; }
 .answer:disabled:not(.correct):not(.wrong) { border-color: var(--c-line); color: var(--c-ink-muted); }
 .answer:disabled:not(.correct):not(.wrong) .answer-letter { border-color: var(--c-line); }
 .explanation, .review-detail { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
-.reference-part { display: block; }
+.reference-part { display: block; text-wrap: pretty; }
 .reference a { color: var(--c-ink); }
 .explanation { display: grid; gap: 8px; margin-top: 16px; padding: 16px; border-left: 6px solid var(--c-lime); background: var(--c-surface-2); scroll-margin-block: 16px 96px; }
 .explanation:empty { margin: 0; padding: 0; border: 0; }
@@ -505,8 +509,10 @@ body.is-quiz :is(.site-footer, .footer-glow) { display: none; }
   .subject-grid:has(> :last-child:nth-child(odd))::after { content: ''; background-color: var(--c-bg); background-image: var(--grid-lines); background-size: var(--cell) var(--cell); }
 }
 
-/* Five narrow cards: the art clears the dot mark above it and the button label stays on one line. */
+/* Five narrow cards: the art clears the dot mark above it and the button label stays on one line.
+   A sixth course opens a second row; the rest of that row is drawn like the poster's grid cell. */
 @media (min-width: 1200px) {
+  .subject-grid:has(> :last-child:nth-child(5n + 1))::after { content: ''; grid-column: 2 / -1; background-color: var(--c-bg); background-image: var(--grid-lines); background-size: var(--cell) var(--cell); }
   .subject-icon { inset: 25% 14% 7%; }
   .subject-card-action { gap: 4px; padding-inline: 8px; white-space: nowrap; }
 }
@@ -570,6 +576,17 @@ body.is-quiz :is(.site-footer, .footer-glow) { display: none; }
 
 @media (min-width: 600px) and (max-width: 899px) and (max-height: 820px) {
   .subject-card-description { display: none; }
+}
+
+/* Small phones: the wordmark keeps one line and the menu button stays 44px; a long course name gives way first. */
+@media (max-width: 400px) {
+  .site-header { gap: 12px; }
+}
+@media (max-width: 380px) {
+  .site-header { gap: 8px; }
+  .brand { gap: 8px; }
+  .brand-name small { letter-spacing: .02em; }
+  .header-subject { padding-inline: 4px; }
 }
 
 @media (max-width: 599px) {
