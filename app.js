@@ -725,7 +725,10 @@ async function fetchText(url) {
     if (!response.ok) throw new Error(`Không tải được ${url} (${response.status}).`);
     return await response.text();
   } catch (error) {
-    if (error.name === 'AbortError') throw new Error('Tải dữ liệu quá lâu.');
+    if (error.name === 'AbortError') throw new Error('Tải dữ liệu quá lâu (quá 60 giây).');
+    if (error instanceof TypeError && /failed to fetch/i.test(error.message)) {
+      throw new Error('Không kết nối được máy chủ hoặc tệp dữ liệu không tồn tại.');
+    }
     throw error;
   } finally {
     window.clearTimeout(timeout);
@@ -1167,6 +1170,8 @@ function renderCard() {
   $('deckFill').style.width = `${(knownCount / deck.length) * 100}%`;
   $('flashcard').hidden = !card;
   $('deckEmpty').hidden = Boolean(card);
+  document.querySelector('.deck-controls').hidden = !card;
+  document.querySelector('.deck .kbd-hint').hidden = !card;
   ['cardUnknown', 'cardFlip', 'cardKnown'].forEach((id) => { $(id).disabled = !card; });
   $('cardPrev').disabled = !card || cardIndex === 0;
   $('cardNext').disabled = !card || cardIndex === cardList.length - 1;
