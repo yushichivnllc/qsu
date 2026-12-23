@@ -106,7 +106,7 @@ function textElement(tag, className, text = '') {
 const sourceLabel = (url) => {
   const { hostname, pathname } = new URL(url);
   const type = /\.(pdf|docx)$/i.exec(pathname);
-  return `${hostname}${type ? ` (${type[1].toUpperCase()})` : ''} ↗`;
+  return `${hostname}${type ? `\u00a0(${type[1].toUpperCase()})` : ''}\u00a0↗`;
 };
 
 // GDQP-AN references join several sources and long raw URLs: one line per source, short links.
@@ -304,6 +304,7 @@ function updateSelection() {
     const active = button.dataset.topic === activeTopic;
     button.classList.toggle('is-active', active);
     button.setAttribute('aria-pressed', String(active));
+    button.querySelector('.topic-arrow').textContent = active ? '✓' : '↗';
   });
   $('clearTopic').hidden = !activeTopic;
   const subject = activeSubject ? SUBJECTS[activeSubject] : null;
@@ -722,7 +723,7 @@ async function fetchText(url) {
   try {
     // Revalidate: a cached data file from before a deploy would fail the new code's counts.
     const response = await fetch(url, { signal: controller.signal, cache: 'no-cache' });
-    if (!response.ok) throw new Error(`Không tải được ${url} (${response.status}).`);
+    if (!response.ok) throw new Error(`Máy chủ chưa gửi được dữ liệu môn học (mã ${response.status}).`);
     return await response.text();
   } catch (error) {
     if (error.name === 'AbortError') throw new Error('Tải dữ liệu quá lâu (quá 60 giây).');
@@ -1295,7 +1296,7 @@ async function initializeBank() {
     setBankStatus('error', 'Chưa tải được ngân hàng câu hỏi');
     $('setupError').textContent = `${error.message} Hãy kiểm tra kết nối, sau đó bấm “Thử tải lại ngân hàng”.`;
     $('setupError').hidden = false;
-    $('setupNote').textContent = 'Không mất dữ liệu lựa chọn. Có thể tải lại ngân hàng bất cứ lúc nào.';
+    $('setupNote').textContent = 'Lựa chọn của bạn vẫn được giữ. Bạn có thể tải lại bất cứ lúc nào.';
   }
 }
 
