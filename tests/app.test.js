@@ -9,6 +9,7 @@ const read = (...parts) => fs.readFileSync(path.join(root, ...parts), 'utf8');
 const bankMarkdown = read('courses', 'gdqp', 'ques.md');
 const networkBankMarkdown = read('courses', 'network', 'ques.md');
 const osBankMarkdown = read('courses', 'os', 'ques.md');
+const dbBankMarkdown = read('courses', 'db', 'ques.md');
 
 test('the browser parser and validator accept the generated 9,520-item bank', () => {
   const parsed = app.parseQuestionBank(bankMarkdown);
@@ -107,19 +108,50 @@ test('OS rounds use unique questions and reject a difficulty outside the OS map'
   assert.throws(() => app.validateBank(invalid, 'os'), /độ khó không hợp lệ/);
 });
 
+test('the browser parser and validator accept the generated 3,000-item database bank', () => {
+  const parsed = app.parseQuestionBank(dbBankMarkdown, 'db');
+  assert.equal(parsed.length, 3000);
+  assert.equal(app.validateBank(parsed, 'db'), 100);
+  assert.equal(app.validateBank(parsed), 100, 'subject is inferred for the pure validator API');
+  assert.equal(app.DB_TOPICS.length, 10);
+  assert.equal(parsed.filter((q) => q.module === 'db1').length, 1500);
+  assert.equal(parsed.filter((q) => q.module === 'db2').length, 1500);
+  assert.deepEqual(parsed.reduce((counts, q) => {
+    counts[q.difficulty] = (counts[q.difficulty] || 0) + 1;
+    return counts;
+  }, {}), { 'Dễ': 200, 'Trung bình': 800, 'Nâng cao': 2000 });
+  assert.ok(parsed.every((q) => q.answers.length === 4 && q.why.length >= 160 && q.reference.length > 0 && q.status === 'study'));
+});
+
+test('database rounds use unique questions and reject an invalid difficulty', () => {
+  const parsed = app.parseQuestionBank(dbBankMarkdown, 'db');
+  const pool = parsed.filter((q) => q.topic === 'db-04');
+  const round = app.chooseRoundQuestions(pool, 30);
+  assert.equal(round.length, 30);
+  assert.equal(new Set(round.map((q) => q.id)).size, 30);
+  assert.equal(new Set(round.map((q) => q.sourceId)).size, 10);
+  const wrongDifficulty = dbBankMarkdown.replace(/^\*\*Độ khó:\*\* Nâng cao$/m, '**Độ khó:** Khó');
+  const invalid = app.parseQuestionBank(wrongDifficulty, 'db');
+  assert.throws(() => app.validateBank(invalid, 'db'), /độ khó không hợp lệ/);
+});
+
 test('the initial page gates study content behind an explicit subject choice', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   assert.match(html, /id="subjectGate"/);
   assert.match(html, /data-subject="gdqp"/);
   assert.match(html, /data-subject="network"/);
   assert.match(html, /data-subject="os"/);
+  assert.match(html, /data-subject="db"/);
   assert.ok(html.indexOf('data-subject="network"') < html.indexOf('data-subject="gdqp"'), 'network is subject 01 and GDQP is subject 02');
   assert.ok(html.indexOf('data-subject="gdqp"') < html.indexOf('data-subject="os"'), 'OS is subject 03');
+  assert.ok(html.indexOf('data-subject="os"') < html.indexOf('data-subject="db"'), 'Database is subject 04');
   for (const id of ['hero', 'modes', 'source-note', 'course', 'study', 'cards', 'practice', 'topics', 'quiz']) {
     assert.match(html, new RegExp(`id="${id}"[^>]*\\shidden|hidden[^>]*id="${id}"`), `${id} starts hidden`);
   }
   assert.match(html, /id="countOs1"/);
   assert.match(html, /id="countOs2"/);
+  assert.match(html, /id="countDb1"/);
+  assert.match(html, /id="countDb2"/);
 });
 
 test('the app ships one fixed poster theme without a theme switcher', () => {
@@ -136,7 +168,7 @@ test('topic search folds Vietnamese diacritics', () => {
 });
 
 test('feedback drops the repeated answer sentence and separates per-option reviews', () => {
-  for (const [markdown, subjectId] of [[networkBankMarkdown, 'network'], [osBankMarkdown, 'os']]) {
+  for (const [markdown, subjectId] of [[networkBankMarkdown, 'network'], [osBankMarkdown, 'os'], [dbBankMarkdown, 'db']]) {
     for (const question of app.parseQuestionBank(markdown, subjectId)) {
       const trimmed = app.trimLead(question.why, 'ABCD'[question.correct], question.answers[question.correct]);
       assert.ok(!trimmed.startsWith('Đáp án đúng là'), question.id);
@@ -150,7 +182,7 @@ test('feedback drops the repeated answer sentence and separates per-option revie
 
 test('every course is one folder: introduction, facts and generated bank', () => {
   const html = read('index.html');
-  assert.deepEqual(Object.keys(app.SUBJECTS), ['network', 'gdqp', 'os']);
+  assert.deepEqual(Object.keys(app.SUBJECTS), ['network', 'gdqp', 'os', 'db']);
   for (const [id, subject] of Object.entries(app.SUBJECTS)) {
     assert.deepEqual(fs.readdirSync(path.join(root, 'courses', id)).sort(), ['course.js', 'facts.tsv', 'ques.md'], id);
     assert.equal(subject.facts, `courses/${id}/facts.tsv`);
@@ -160,6 +192,11 @@ test('every course is one folder: introduction, facts and generated bank', () =>
     const script = html.indexOf(`src="courses/${id}/course.js`);
     assert.ok(script > 0 && script < html.indexOf('src="app.js'), `${id} registers before app.js`);
   }
+});
+
+test('the course gate shows the totals derived from every course', () => {
+  const total = (key) => Object.values(app.SUBJECTS).reduce((sum, subject) => sum + subject[key], 0).toLocaleString('vi-VN');
+  assert.ok(read('index.html').includes(`<b>${total('questionCount')}</b><span>biến thể câu hỏi</span><small>từ ${total('anchorCount')} ý kiến thức nền</small>`));
 });
 
 test('each course introduction offers the three study modes', () => {
@@ -182,7 +219,7 @@ test('the study mode reads every anchor of a course from its facts.tsv', () => {
 
 test('each course has a 3,000-card flashcard deck that goes through every anchor first', () => {
   assert.equal(app.DECK_SIZE, 3000);
-  for (const [id, markdown] of [['network', networkBankMarkdown], ['gdqp', bankMarkdown], ['os', osBankMarkdown]]) {
+  for (const [id, markdown] of [['network', networkBankMarkdown], ['gdqp', bankMarkdown], ['os', osBankMarkdown], ['db', dbBankMarkdown]]) {
     const { anchorCount } = app.SUBJECTS[id];
     const deck = app.buildDeck(app.parseQuestionBank(markdown, id));
     assert.equal(deck.length, 3000, id);

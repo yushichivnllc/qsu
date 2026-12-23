@@ -28,6 +28,7 @@
   --c-ink-muted: #a3a89a;
   --c-lime: #c8f401;
   --c-yellow: #ffff01;
+  --c-cyan: #67e8f9;
   --c-violet-600: #9d62ff;
   --c-violet-400: #b47dff;
   --c-violet-300: #cb98ff;
@@ -53,6 +54,7 @@
 /* Each subject keeps one decorative accent; actions and "correct" stay lime. */
 body[data-subject="gdqp"] { --accent: var(--c-violet-400); --px-2: var(--c-yellow); }
 body[data-subject="os"] { --accent: var(--c-yellow); --px-2: #000000; }
+body[data-subject="db"] { --accent: var(--c-cyan); --px-2: #000000; }
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -126,13 +128,14 @@ body.is-quiz .site-header { position: static; }
 .cell-stat small { display: block; color: var(--c-ink-muted); font-size: 12px; }
 .cell-stat .cell-glyph { align-self: flex-end; width: 56px; color: var(--c-violet-300); }
 
-.subject-grid { grid-area: cards; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; }
+.subject-grid { grid-area: cards; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; }
 .subject-card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 0; border: 0; background: var(--c-bg); color: var(--c-ink-body); text-align: left; transition: background-color var(--dur); }
 @media (hover: hover) { .subject-card:hover { background: var(--c-surface); } }
 .subject-card:focus-visible { z-index: 1; outline: 3px solid var(--c-focus); outline-offset: -3px; }
 .subject-card-network { --accent: var(--c-lime); --px-2: #ffffff; }
 .subject-card-gdqp { --accent: var(--c-violet-400); --px-2: var(--c-yellow); }
 .subject-card-os { --accent: var(--c-yellow); --px-2: #000000; }
+.subject-card-db { --accent: var(--c-cyan); --px-2: #000000; }
 .subject-card-visual { position: relative; display: block; height: clamp(112px, 18vh, 172px); color: var(--accent); background-image: var(--grid-lines); background-size: var(--cell) var(--cell); }
 .subject-card-visual::after { content: ''; position: absolute; inset: auto 0 0; height: 45%; background: linear-gradient(transparent, var(--accent)); opacity: .2; }
 .subject-icon { position: absolute; inset: 16% 14%; z-index: 1; width: 72%; height: 68%; }
@@ -174,7 +177,8 @@ body.is-quiz .site-header { position: static; }
 .hero-icon { display: none; position: absolute; inset: 20% 12%; z-index: 1; width: 76%; height: 60%; }
 body[data-subject="network"] .hero-icon-network,
 body[data-subject="gdqp"] .hero-icon-gdqp,
-body[data-subject="os"] .hero-icon-os { display: block; }
+body[data-subject="os"] .hero-icon-os,
+body[data-subject="db"] .hero-icon-db { display: block; }
 .art-blocks .pixel-art { top: auto; height: auto; aspect-ratio: 6 / 5; }
 .art-blocks .cell-glyph { position: absolute; top: 14px; left: 14px; width: 48px; color: var(--c-ink); }
 
@@ -469,6 +473,10 @@ body.is-quiz :is(.site-footer, .footer-glow) { display: none; }
 .toast { position: fixed; bottom: 16px; left: 50%; z-index: 40; width: max-content; max-width: calc(100% - 24px); padding: 12px 16px; background: var(--c-ink); color: var(--c-on-accent); font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none; transform: translate(-50%, 16px); transition: opacity var(--dur), transform var(--dur); }
 .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
 
+@media (min-width: 900px) and (max-width: 1199px) {
+  .subject-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 /* ---------- Narrow layouts ---------- */
 @media (max-width: 899px) {
   :root { --header-h: 60px; }
@@ -511,11 +519,11 @@ body.is-quiz :is(.site-footer, .footer-glow) { display: none; }
   .side-note-mark { display: none; }
 }
 
-/* Tablet portrait and 200% zoom: three subject columns so the gate fits one screen. */
+/* Tablet portrait and 200% zoom: two subject columns keep four courses readable. */
 @media (min-width: 600px) and (max-width: 899px) {
   .poster-grid { grid-template-rows: auto; grid-template-areas: "title title title stat" "cards cards cards cards" "side side side side"; }
   .cell-lime, .cell-grid, .cell-violet { display: none; }
-  .subject-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .subject-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .subject-card { flex-direction: column; }
   .subject-card-visual { flex: none; height: 96px; }
   .subject-card-body { border-top: 1px solid var(--c-line); border-left: 0; }

@@ -1,10 +1,11 @@
 # Ôn Phòng — Học chắc, nhớ lâu
 
-A static Vietnamese study app with three courses:
+A static Vietnamese study app with four courses:
 
 - **Mạng máy tính tổng (môn 01)**: 10 chủ đề từ mô hình mạng, địa chỉ IP, định tuyến đến DNS, HTTP, bảo mật và khắc phục sự cố.
 - **Giáo dục quốc phòng và an ninh (GDQP-AN, môn 02)**: Học phần I — Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam; Học phần II — Công tác quốc phòng và an ninh. Học phần I theo dự thảo chương trình 2026; Học phần II theo đề cương ôn tập (7 bài như TT 05/2020).
 - **Nguyên lý hệ điều hành (môn 03)**: 10 chủ đề từ tiến trình, luồng, lập lịch CPU và bộ nhớ ảo đến file system, I/O, bảo mật, hệ phân tán, ảo hóa và kiến trúc kernel.
+- **Cơ sở dữ liệu (môn 04)**: 10 chủ đề từ mô hình quan hệ, thiết kế ER, chuẩn hóa và SQL đến giao dịch, phục hồi, chỉ mục, bảo mật, CSDL phân tán và NoSQL.
 
 Choosing a course opens its introduction (what you will learn and the topic map) with three ways to study it:
 
@@ -16,7 +17,7 @@ Choosing a course opens its introduction (what you will learn and the topic map)
 
 The initial screen is the course gate. Neither the gate nor the introduction fetches course data; a mode loads only the chosen course's file when it needs it. Study progress is kept in the browser (`localStorage`). There is no external font or runtime dependency.
 
-The 3,000 cards are question-bank variants, not 3,000 independent facts: 100 anchors × 30 forms (network), 476 anchors × 6–7 (GDQP-AN) and 200 × 15 (OS). The deck goes through every anchor once before it asks any of them another way.
+The 3,000 cards are question-bank variants, not 3,000 independent facts: the network and Database banks contain 100 anchors × 30 forms, GDQP-AN contains 476 anchors × 20 forms, and OS contains 200 anchors × 30 forms. Each 3,000-card deck goes through every anchor once before it asks any of them another way; GDQP-AN and OS decks sample the larger banks.
 
 ## One folder per course
 
@@ -24,14 +25,15 @@ The 3,000 cards are question-bank variants, not 3,000 independent facts: 100 anc
 courses/
 ├── network/   course.js  facts.tsv  ques.md
 ├── gdqp/      course.js  facts.tsv  ques.md
-└── os/        course.js  facts.tsv  ques.md
+├── os/        course.js  facts.tsv  ques.md
+└── db/        course.js  facts.tsv  ques.md
 ```
 
 - `course.js` — introduction, modules, topic map and the settings the app validates against.
 - `facts.tsv` — the editable source; Học shows it directly.
 - `ques.md` — generated from `facts.tsv` by the scripts below. Do not edit it by hand.
 
-A new folder is not picked up automatically: a fourth course also needs its id in `COURSE_IDS` in `app.js`, a script tag, a gate card and module cards in `index.html`, an accent colour in the stylesheet, and its own generator.
+A new folder is not picked up automatically: a new course also needs its id in `COURSE_IDS` in `app.js`, a script tag, a gate card and module cards in `index.html`, an accent colour in the stylesheet, and its own generator.
 
 ## Run locally
 
@@ -84,6 +86,26 @@ python3 scripts/build_network_question_bank.py
 python3 scripts/build_network_question_bank.py --check
 ```
 
+### Cơ sở dữ liệu
+
+[`courses/db/ques.md`](courses/db/ques.md) contains **3,000 Markdown multiple-choice items**, with **200 Dễ + 800 Trung bình + 2.000 Nâng cao**. Every item has four distinct A–D options, a keyed answer, a detailed explanation, a knowledge-anchor ID, a `study` source-status label, and a reference.
+
+The Database count model is explicit:
+
+- **100 study anchors × 30 assessment forms = 3,000 items**.
+- **db1:** 50 anchors → 1,500 items across **5 topics**; **db2:** 50 anchors → 1,500 items across **5 topics**.
+- Each of **10 topics** has 10 anchors and 300 items: 20 Dễ, 80 Trung bình and 200 Nâng cao per topic.
+- Each anchor contributes 2 Dễ, 8 Trung bình and 20 Nâng cao forms.
+- Five families are balanced at 600 items each: *Ghi nhớ*, *Nhận diện*, *Đảo chiều*, *Liên hệ*, *Ghép nối*.
+- These are variants of study anchors, **not 3,000 independent facts**. The bank is compiled study material and should be checked against a textbook or instructor syllabus before official use.
+
+The editable Database source is [`courses/db/facts.tsv`](courses/db/facts.tsv), with the same seven tab-separated columns as the network source. References use *Fundamentals of Database Systems*, *Database System Concepts*, *An Introduction to Database Systems*, ISO SQL, PostgreSQL/MySQL documentation, NIST and OWASP guidance as appropriate. Rebuild or validate it with:
+
+```sh
+python3 scripts/build_db_question_bank.py
+python3 scripts/build_db_question_bank.py --check
+```
+
 ### Nguyên lý hệ điều hành
 
 [`courses/os/ques.md`](courses/os/ques.md) contains **6,000 Markdown multiple-choice items**, with **400 Dễ + 2.000 Trung bình + 3.600 Khó**. Every item has four distinct A–D options, a keyed answer, a detailed explanation, a knowledge-anchor ID, a `study` source-status label, and a reference.
@@ -104,7 +126,7 @@ python3 scripts/build_os_question_bank.py
 python3 scripts/build_os_question_bank.py --check
 ```
 
-All three `--check` commands rebuild the expected Markdown in memory and verify that the checked-in file matches the current source and generator. The browser validator additionally checks subject-specific topic/module maps, anchor counts, question types and the network/OS difficulty totals.
+All four `--check` commands rebuild the expected Markdown in memory and verify that the checked-in file matches the current source and generator. The browser validator additionally checks subject-specific topic/module maps, anchor counts, question types and the network/OS/Database difficulty totals.
 
 ## GDQP-AN curriculum status — read before using answers
 
@@ -125,7 +147,7 @@ Each source anchor carries a status:
 | `review` | Needs instructor/syllabus and subject-matter confirmation. |
 | `practice` | General safety guidance, not a quotation of a legal clause. |
 | `syllabus` | A line of the GDQP-AN HP II study outline; not checked one by one against the original texts. |
-| `study` | Network or Operating Systems study material, not a quotation of a legal clause. Used only by those two banks. |
+| `study` | Network, Operating Systems or Database study material, not a quotation of a legal clause. Used only by those three banks. |
 
 This distinction is intentional. The repository does **not** claim that all 476 anchors have been independently certified by a subject-matter expert. See [`docs/CONTENT_AUDIT.md`](docs/CONTENT_AUDIT.md) for the reverse audit and remaining review work.
 
@@ -133,7 +155,7 @@ This distinction is intentional. The repository does **not** claim that all 476 
 
 The app has **one fixed theme**, not a theme or layout picker. Once a course is chosen the header shows its tabs (**Giới thiệu**, **Học**, **Flashcard**, **Trắc nghiệm**) and **Đổi môn**. There is no `Giao diện` dialog and no `onphong.layout` preference.
 
-**Lưới pixel** (pixel grid) is a black poster built from 1px grid cells, blocky pixel art, dot-matrix marks and square components, with one accent per subject (lime: Network, violet: GDQP-AN, yellow: Operating Systems). All artwork is inline SVG; no raster images are loaded. Two fonts are self-hosted in `assets/fonts/` with their SIL OFL licences: Handjet for display text and Be Vietnam Pro for body text (Vietnamese and Latin subsets). Tokens and component rules come from [`audit/07B_DESIGN_SYSTEM.md`](audit/07B_DESIGN_SYSTEM.md). The supplied reference image informed only abstract features; its logo, wording and identity are not copied.
+**Lưới pixel** (pixel grid) is a black poster built from 1px grid cells, blocky pixel art, dot-matrix marks and square components, with one accent per subject (lime: Network, violet: GDQP-AN, yellow: Operating Systems, cyan: Database). All artwork is inline SVG; no raster images are loaded. Two fonts are self-hosted in `assets/fonts/` with their SIL OFL licences: Handjet for display text and Be Vietnam Pro for body text (Vietnamese and Latin subsets). Base tokens and component rules come from [`audit/07B_DESIGN_SYSTEM.md`](audit/07B_DESIGN_SYSTEM.md); the DB cyan token is a recorded addition. No new style image was attached in this session; the existing repository theme is retained, and the Database cyan accent is a recorded assumption.
 
 Interaction notes:
 
@@ -155,11 +177,12 @@ python3 -m unittest discover -s tests -p 'test_*.py' -v
 python3 scripts/build_question_bank.py --check
 python3 scripts/build_network_question_bank.py --check
 python3 scripts/build_os_question_bank.py --check
+python3 scripts/build_db_question_bank.py --check
 ```
 
-The tests cover the course folders, the Học data, the 3,000-card decks and all three banks: the GDQP 9,520-item parse, 476×20 grouping and one HP II anchor per outline line; the network 3,000-item parse with exact 200/800/2,000 difficulty totals and 100×30 grouping; and the OS 6,000-item parse with exact 400/2,000/3,600 difficulty totals and 200×30 grouping. They also cover all topic maps, distinct options, source statuses, explicit application pairs, sampler uniqueness, malformed-input rejection, the initial three-course gate, the three study modes, and the single fixed theme. Current results are **17/17 Node tests** and **19/19 Python tests**, with all three generator reproducibility checks passing.
+The tests cover the course folders, the Học data, the 3,000-card decks and all four banks: the GDQP 9,520-item parse, 476×20 grouping and one HP II anchor per outline line; the network 3,000-item parse with exact 200/800/2,000 difficulty totals and 100×30 grouping; the OS 6,000-item parse with exact 400/2,000/3,600 difficulty totals and 200×30 grouping; and the Database 3,000-item parse with exact 200/800/2,000 difficulty totals, 100×30 grouping and two 1,500-item modules. They also cover all topic maps, distinct options, source statuses, explicit application pairs, sampler uniqueness, malformed-input rejection, the initial four-course gate, the three study modes, and the single fixed theme. Current results are **20/20 Node tests** and **24/24 Python tests**, with all four generator reproducibility checks passing.
 
-Headless Chromium checks covered all three courses on the gate, introduction, Học, Flashcard (front and back), setup, feedback and result screens: no horizontal overflow at 320, 360, 390, 599, 640, 768, 899, 900, 1024, 1280 and 1440px, and no axe-core violations (WCAG 2.2 A/AA and best practices) at 390 and 1440px. The gate's course buttons and note fit the first screen at 1440×900, 1366×768, 1280×720, 768×720 and 390×844. Keyboard, Back/Forward, resume, replay, reduced motion, blocked or corrupt storage, and failed-load-then-retry flows ran without unexpected errors. These checks do not replace testing with screen readers and real devices. Structural validation is not proof of academic truth; the remaining content audit still requires subject-matter review, including the 200 OS study anchors.
+Earlier headless Chromium checks covered the original three courses on the gate, introduction, Học, Flashcard (front and back), setup, feedback and result screens. For the new Database course, the 23 December 2026 smoke run covered intro, Học, Flashcard, setup, quiz and result at 1440×900 and 390×844; gate overflow was **0px** at 320, 360, 390, 599, 640, 768, 899, 900, 1024, 1280 and 1440px. It recorded **0 console errors**, **0 axe-core violations** at the tested gate/study/setup/quiz/result screens at 390px and 1440px, and a completed 30-question round. Evidence: [`audit/evidence/results/db_browser_smoke.json`](audit/evidence/results/db_browser_smoke.json). These checks do not replace screen-reader, real-device, Lighthouse or production testing. Structural validation is not proof of academic truth; the remaining content audit still requires subject-matter review.
 
 ## Reusable prompt and design notes
 
@@ -168,3 +191,18 @@ Headless Chromium checks covered all three courses on the gate, introduction, H�
 - [`docs/sources/gdqp-hp2-de-cuong.md`](docs/sources/gdqp-hp2-de-cuong.md) — the HP II study outline, transcribed from the owner's photos.
 - [`docs/CONTENT_AUDIT.md`](docs/CONTENT_AUDIT.md) — reverse quality analysis and known limitations.
 - [`PROJECT_DESIGN.md`](PROJECT_DESIGN.md) — product/state/design notes.
+
+## Autonomous workflow deliverables
+
+| File | Contents |
+| --- | --- |
+| [`00_RESEARCH_REPORT.md`](00_RESEARCH_REPORT.md) | MODE, repo research and integration evidence |
+| [`01_STYLE_AUDIT.md`](01_STYLE_AUDIT.md) | Eight-layer style audit, tokens and contrast |
+| [`02_GAP_ANALYSIS.md`](02_GAP_ANALYSIS.md) | 18 gaps with mitigations |
+| [`03_FEATURE_INVENTORY.md`](03_FEATURE_INVENTORY.md) | 68-feature inventory |
+| [`04_FAILURE_ANALYSIS.md`](04_FAILURE_ANALYSIS.md) | 20 failure modes across 10 groups |
+| [`05_COMPLETION_PLAN.md`](05_COMPLETION_PLAN.md) | RICE, sprints and definition of done |
+| [`06_FUNCTIONAL_DESIGN.md`](06_FUNCTIONAL_DESIGN.md) | 7A functional design and API contract |
+| [`07_UX_UI_SPEC.md`](07_UX_UI_SPEC.md) | 7B UX/UI, states and accessibility |
+| [`08_ROADMAP.md`](08_ROADMAP.md) | Timeline, migration and rollback |
+| [`ASSUMPTION_LOG.md`](ASSUMPTION_LOG.md) | 31 assumptions with evidence and impact |

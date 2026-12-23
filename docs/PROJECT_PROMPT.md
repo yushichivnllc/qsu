@@ -136,7 +136,7 @@ Validator phải kiểm tra tổng câu, ID, map 10+7, 476×20, bốn option kh�
 ### 8. Đầu ra bàn giao
 
 1. Sửa trực tiếp repo trên nhánh hiện tại.
-2. `courses/<id>/facts.tsv` và `courses/<id>/ques.md` của ba khóa có schema ổn định, giải thích/nguồn/status.
+2. `courses/<id>/facts.tsv` và `courses/<id>/ques.md` của bốn khóa có schema ổn định, giải thích/nguồn/status.
 3. Ba generator/validator tái lập được và tests.
 4. Một theme Lưới pixel thống nhất, không có settings chọn theme.
 5. `docs/PROJECT_PROMPT.md` tái sử dụng, `docs/RESEARCH_NOTES.md`, `docs/CONTENT_AUDIT.md`, README/design notes.
