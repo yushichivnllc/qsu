@@ -1,5 +1,8 @@
 ## 06_FUNCTIONAL_DESIGN.md — PHASE 7A: thiết kế chức năng, dữ liệu, API nội bộ và xử lý lỗi
 
+> Lịch sử pha DB: tài liệu này mô tả phạm vi bốn khóa trước khóa Web. Phạm vi hiện tại năm khóa và bộ V4 nằm trong `00_EXEC_SUMMARY.md` và `10_TRACEABILITY_MATRIX.md`.
+
+
 > Thứ tự bắt buộc: tài liệu này là **7A**, hoàn tất trước khi bắt đầu `07_UX_UI_SPEC.md` (7B). Không đảo thứ tự Functional → UX/UI.
 
 ## 1. Algorithm hiện tại so với mục tiêu

@@ -1,5 +1,8 @@
 ## 07_UX_UI_SPEC.md — PHASE 7B: design tokens, component library, 6 states và a11y cho khóa DB
 
+> Lịch sử pha DB: tài liệu này mô tả phạm vi bốn khóa trước khóa Web. Phạm vi hiện tại năm khóa và bộ V4 nằm trong `00_EXEC_SUMMARY.md` và `10_TRACEABILITY_MATRIX.md`.
+
+
 > Phụ thuộc: **7A đã xong trước** trong `06_FUNCTIONAL_DESIGN.md`. 7B chỉ cụ thể hóa presentation của các contract dữ liệu đã chốt.
 
 ## 1. Design tokens JSON + CSS variables

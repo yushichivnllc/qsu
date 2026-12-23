@@ -1,5 +1,8 @@
 ## 02_GAP_ANALYSIS.md — PHASE 3: 18 khoảng cách giữa repo hiện tại, mục tiêu GOAL và production-ready
 
+> Lịch sử pha DB: tài liệu này mô tả phạm vi bốn khóa trước khóa Web. Phạm vi hiện tại năm khóa và bộ V4 nằm trong `00_EXEC_SUMMARY.md` và `10_TRACEABILITY_MATRIX.md`.
+
+
 ## 1. Kết quả so sánh
 
 | Gap ID | Category | Mô tả khoảng cách | Severity | Evidence | Impact | Mitigation đo được |

@@ -1,5 +1,8 @@
 ## 03_FEATURE_INVENTORY.md — PHASE 4: kiểm kê 68 tính năng, gồm toàn bộ luồng DB mới
 
+> Lịch sử pha DB: tài liệu này mô tả phạm vi bốn khóa trước khóa Web. Phạm vi hiện tại năm khóa và bộ V4 nằm trong `00_EXEC_SUMMARY.md` và `10_TRACEABILITY_MATRIX.md`.
+
+
 ## 1. Quy ước
 
 - Sắp theo module rồi criticality `P0 → P1 → P2`; Action chỉ dùng `KEEP`, `REFACTOR`, `REBUILD`, `KILL`, `NEW`.

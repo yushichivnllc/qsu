@@ -1,5 +1,8 @@
 ## 04_FAILURE_ANALYSIS.md — PHASE 5: phân tích ngược 20 cách dự án có thể thất bại
 
+> Lịch sử pha DB: tài liệu này mô tả phạm vi bốn khóa trước khóa Web. Phạm vi hiện tại năm khóa và bộ V4 nằm trong `00_EXEC_SUMMARY.md` và `10_TRACEABILITY_MATRIX.md`.
+
+
 ## 1. Câu hỏi trung tâm
 
 - **Q1:** Nếu dự án thất bại, nó thất bại vì nội dung không đúng, khóa mới không tích hợp, hiệu năng suy giảm hoặc rollback không kịp—không phải vì thiếu một tính năng đẹp.

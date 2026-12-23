@@ -67,9 +67,11 @@ Mục tiêu của audit không phải chỉ kiểm tra Markdown parse được. 
 
 `scripts/build_db_question_bank.py --check` kiểm tra **3.000 câu CSDL (100×30)**, 10 chủ đề, hai module 1.500 câu, đủ bốn lựa chọn, đáp án khớp ý nền, giải thích/nguồn, stem riêng, năm dạng 600 câu và **200 Dễ + 800 Trung bình + 2.000 Nâng cao**. Đây vẫn là biến thể ôn tập, chưa phải bằng chứng học thuật.
 
+`scripts/build_web_question_bank.py --check` kiểm tra **3.000 câu lập trình web (100×30)**, 10 chủ đề, hai module 1.500 câu, đủ bốn lựa chọn, đáp án khớp ý nền, giải thích/nguồn, stem riêng, năm dạng 600 câu và **200 Dễ + 800 Trung bình + 2.000 Nâng cao**. Nội dung web cần rà soát học thuật và bảo mật trước khi dùng chính thức.
+
 **Validator không thể chứng minh:** đáp án học thuật đúng, nguồn có còn hiệu lực, một tình huống chỉ có một cách hiểu, hoặc một câu không có hai đáp án hợp lý. Những hạn chế này được ghi rõ trong UI/README thay vì che đi.
 
-Kiểm thử tự động hiện tại gồm **20/20 Node**, **24/24 Python** và bốn generator `--check`. Chromium đã kiểm tra ba môn gốc trên mọi màn và smoke riêng khóa DB ở intro, Học, Flashcard, setup, quiz và result tại 1440px/390px: **0 console error**, **0px overflow**, **0 axe violation** ở các màn hình được kiểm; bằng chứng tại `audit/evidence/results/db_browser_smoke.json`. Đây là kiểm thử tự động, không thay thế rà soát học thuật, screen reader, thiết bị thật hoặc kiểm tra trực quan thủ công.
+Kiểm thử tự động hiện tại gồm **22/22 Node**, **29/29 Python** và năm generator `--check`. Chromium đã kiểm tra các khóa gốc, smoke riêng khóa DB và Web ở intro, Học, Flashcard, setup, quiz và result tại 1440px/390px; Web còn kiểm mobile menu. Web smoke ghi **0 console error**, **0 page error**, **0px overflow**, **0 axe violation** tại các màn hình được kiểm; bằng chứng tại `audit/evidence/results/web_browser_smoke.json` (DB: `audit/evidence/results/db_browser_smoke.json`). Đây là kiểm thử tự động, không thay thế rà soát học thuật, screen reader, thiết bị thật hoặc kiểm tra trực quan thủ công.
 
 ## 4. Công việc còn cần trước khi dùng làm đề thi chính thức
 
@@ -80,5 +82,6 @@ Kiểm thử tự động hiện tại gồm **20/20 Node**, **24/24 Python** v�
 5. Kiểm thử trực quan thủ công theme Lưới pixel ở 360px, desktop, quiz, zoom 200% trên trình duyệt thật, bàn phím và `prefers-reduced-motion`. Kiểm thử Chromium tự động đã bao phủ các viewport và reflow 640px nêu trên; vẫn nên xác nhận thêm zoom thật và rà soát trực quan thủ công.
 6. Giảng viên/người biên soạn Nguyên lý hệ điều hành rà soát toàn bộ **200 ý nền OS**, ưu tiên các định nghĩa near-synonym, tình huống lập lịch/thay thế trang và các phát biểu về kiến trúc kernel; không suy ra rằng validator đã chứng minh tính học thuật.
 7. Giảng viên/người biên soạn Cơ sở dữ liệu rà soát toàn bộ **100 ý nền DB**, ưu tiên định nghĩa near-synonym, SQL, giao dịch/phục hồi, chỉ mục và các phát biểu CAP/NoSQL; validator không chứng minh tính học thuật.
+8. Giảng viên/người biên soạn Cơ sở lập trình web rà soát toàn bộ **100 ý nền Web**, ưu tiên HTML/CSS/JavaScript, DOM, fetch/async, accessibility và các phát biểu XSS/CSP/authorization; validator không chứng minh tính học thuật hay bảo mật.
 
 Cho đến khi hoàn tất các bước trên, sản phẩm nên được dùng như **học liệu ôn tập có nguồn và có giới hạn**, không phải đáp án chính thức của kỳ thi.

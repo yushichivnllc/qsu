@@ -1,5 +1,8 @@
 ## 00_RESEARCH_REPORT.md — PHASE 0–1: chốt MODE=GOAL và nghiên cứu sâu repo Ôn Phòng
 
+> Lịch sử pha DB: tài liệu này mô tả phạm vi bốn khóa trước khóa Web. Phạm vi hiện tại năm khóa và bộ V4 nằm trong `00_EXEC_SUMMARY.md` và `10_TRACEABILITY_MATRIX.md`.
+
+
 ## 0. Phạm vi và MODE
 
 | Hạng mục | Kết quả | Bằng chứng |
