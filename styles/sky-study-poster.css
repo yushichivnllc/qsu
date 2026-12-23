@@ -29,6 +29,7 @@
   --c-lime: #c8f401;
   --c-yellow: #ffff01;
   --c-cyan: #67e8f9;
+  --c-web: #fb923c;
   --c-violet-600: #9d62ff;
   --c-violet-400: #b47dff;
   --c-violet-300: #cb98ff;
@@ -55,6 +56,7 @@
 body[data-subject="gdqp"] { --accent: var(--c-violet-400); --px-2: var(--c-yellow); }
 body[data-subject="os"] { --accent: var(--c-yellow); --px-2: #000000; }
 body[data-subject="db"] { --accent: var(--c-cyan); --px-2: #000000; }
+body[data-subject="web"] { --accent: var(--c-web); --px-2: #000000; }
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -128,7 +130,7 @@ body.is-quiz .site-header { position: static; }
 .cell-stat small { display: block; color: var(--c-ink-muted); font-size: 12px; }
 .cell-stat .cell-glyph { align-self: flex-end; width: 56px; color: var(--c-violet-300); }
 
-.subject-grid { grid-area: cards; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; }
+.subject-grid { grid-area: cards; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; }
 .subject-card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 0; border: 0; background: var(--c-bg); color: var(--c-ink-body); text-align: left; transition: background-color var(--dur); }
 @media (hover: hover) { .subject-card:hover { background: var(--c-surface); } }
 .subject-card:focus-visible { z-index: 1; outline: 3px solid var(--c-focus); outline-offset: -3px; }
@@ -136,6 +138,7 @@ body.is-quiz .site-header { position: static; }
 .subject-card-gdqp { --accent: var(--c-violet-400); --px-2: var(--c-yellow); }
 .subject-card-os { --accent: var(--c-yellow); --px-2: #000000; }
 .subject-card-db { --accent: var(--c-cyan); --px-2: #000000; }
+.subject-card-web { --accent: var(--c-web); --px-2: #000000; }
 .subject-card-visual { position: relative; display: block; height: clamp(112px, 18vh, 172px); color: var(--accent); background-image: var(--grid-lines); background-size: var(--cell) var(--cell); }
 .subject-card-visual::after { content: ''; position: absolute; inset: auto 0 0; height: 45%; background: linear-gradient(transparent, var(--accent)); opacity: .2; }
 .subject-icon { position: absolute; inset: 16% 14%; z-index: 1; width: 72%; height: 68%; }
@@ -178,7 +181,8 @@ body.is-quiz .site-header { position: static; }
 body[data-subject="network"] .hero-icon-network,
 body[data-subject="gdqp"] .hero-icon-gdqp,
 body[data-subject="os"] .hero-icon-os,
-body[data-subject="db"] .hero-icon-db { display: block; }
+body[data-subject="db"] .hero-icon-db,
+body[data-subject="web"] .hero-icon-web { display: block; }
 .art-blocks .pixel-art { top: auto; height: auto; aspect-ratio: 6 / 5; }
 .art-blocks .cell-glyph { position: absolute; top: 14px; left: 14px; width: 48px; color: var(--c-ink); }
 

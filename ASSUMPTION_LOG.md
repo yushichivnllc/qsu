@@ -1,4 +1,4 @@
-## ASSUMPTION_LOG.md — Sổ giả định bắt buộc cho toàn bộ workflow và triển khai khóa DB
+## ASSUMPTION_LOG.md — Sổ giả định cho workflow, khóa DB và khóa web
 
 Trạng thái: `ASSUMED` là quyết định hợp lý nhưng chưa được người dùng xác nhận; `NEEDS PO VERIFICATION` là chưa có bằng chứng đủ để khẳng định. Ngày nghiên cứu: **23/12/2026 UTC**.
 
@@ -43,3 +43,22 @@ Trạng thái: `ASSUMED` là quyết định hợp lý nhưng chưa được ng�
 | 3 | Thêm khóa theo folder pattern và giữ theme hiện có | ASSUMED |
 
 > Mọi giả định trên là một phần của deliverable; khi có bằng chứng mới, cập nhật entry tương ứng thay vì xóa lịch sử.
+
+## V4 web course assumptions (A32–A45)
+
+Format: `[ID]|Assumption|Basis|Conf|VerifyCost|IfWrongImpact`. Lịch sử A01–A31 được giữ nguyên.
+
+[A32]|MODE=GOAL vì goal thêm khóa web không trống|Basis: user input [3]|Conf: HIGH|VerifyCost: LOW|IfWrongImpact: phải đổi default UX và toàn bộ phase plan.
+[A33]|Không có reference image; giữ theme Lưới pixel hiện có|Basis: input [2] không có attachment; CSS theme hiện có|Conf: MED|VerifyCost: MED|IfWrongImpact: phải đối chiếu lại 8 lớp design với ảnh chính thức.
+[A34]|Course identity là id web, Môn 05, web1/web2 và web-01…web-10|Basis: quy ước ID/numbering của bốn course hiện có|Conf: MED|VerifyCost: LOW|IfWrongImpact: phải sửa gate, inference, module map và tests.
+[A35]|Quy mô web là 100 anchors × 30 forms = 3.000 items, 10 topics, 2 modules|Basis: tái sử dụng pattern network/DB vì goal không chỉ định số lượng|Conf: MED|VerifyCost: MED|IfWrongImpact: phải regenerate facts, bank, config và tests.
+[A36]|100 web anchors là study material, chưa được chuyên gia chứng nhận học thuật|Basis: facts.tsv authored và validator chỉ kiểm cấu trúc|Conf: HIGH|VerifyCost: HIGH|IfWrongImpact: phải chặn dùng làm đề thi chính thức và sửa nội dung/nguồn.
+[A37]|Chọn accent web #fb923c với chữ đen|Basis: pattern một accent/course; contrast tính được 9,28:1|Conf: LOW|VerifyCost: LOW|IfWrongImpact: phải đổi token và kiểm contrast/visual review.
+[A38]|Kết quả kiểm hiện tại là 22/22 Node, 29/29 Python và 5/5 generator checks|Basis: output các lệnh ngày 23/12/2026|Conf: HIGH|VerifyCost: LOW|IfWrongImpact: phải cập nhật README, plan và self-critique.
+[A39]|Browser smoke chỉ đại diện cho các màn hình/viewport đã kiểm, không thay thế real device/screen reader/Lighthouse|Basis: audit/evidence/results/web_browser_smoke.json|Conf: HIGH|VerifyCost: MED|IfWrongImpact: phải giới hạn claim UX/a11y/performance.
+[A40]|Baseline bytes/counts được tính từ git show base và file hiện tại|Basis: commit 1a6146c và wc -c/questionCount/anchorCount|Conf: HIGH|VerifyCost: LOW|IfWrongImpact: phải tính lại baseline metrics trong 01_RESEARCH_REPORT.
+[A41]|Rollback web mới có dry-run, chưa có production apply timing|Basis: scripts/rollback_web_course.sh và output dry-run|Conf: HIGH|VerifyCost: HIGH|IfWrongImpact: DoD rollback <5 phút phải giữ blocked.
+[A42]|SCALE=M dùng băng 10–50K question items và ngưỡng 50/15/15|Basis: 24.520 items sau thay đổi|Conf: MED|VerifyCost: LOW|IfWrongImpact: phải đổi số feature/gap/failure tối thiểu.
+[A43]|CI, coverage, Lighthouse, CVE và full WCAG audit chưa có bằng chứng|Basis: không manifest/CI và chưa chạy các công cụ tương ứng|Conf: HIGH|VerifyCost: HIGH|IfWrongImpact: không được đánh dấu các DoD production là đạt.
+[A44]|Bộ V4 00–11 và hai logs được thêm bên cạnh tài liệu DB lịch sử|Basis: tên deliverable mới trong prompt|Conf: HIGH|VerifyCost: LOW|IfWrongImpact: phải giữ lịch sử và cập nhật link/điều hướng tài liệu.
+[A45]|RICE và ngưỡng P0/P1/P2 là ước lượng, không phải metric analytics|Basis: không có user analytics; công thức và giả định ghi trong 06_COMPLETION_PLAN.md|Conf: LOW|VerifyCost: MED|IfWrongImpact: phải tính lại ưu tiên khi có dữ liệu thật.

@@ -1,6 +1,6 @@
 // Each course lives in courses/<id>/: course.js holds its introduction and topic map,
 // facts.tsv feeds the Học mode, ques.md feeds Flashcard and Trắc nghiệm.
-const COURSE_IDS = ['network', 'gdqp', 'os', 'db'];
+const COURSE_IDS = ['network', 'gdqp', 'os', 'db', 'web'];
 const COURSES = typeof module === 'object' && module.exports
   ? COURSE_IDS.map((id) => require(`./courses/${id}/course.js`))
   : window.ONPHONG_COURSES || [];
@@ -10,11 +10,12 @@ const GDQP_TOPICS = SUBJECTS.gdqp.topics;
 const NETWORK_TOPICS = SUBJECTS.network.topics;
 const OS_TOPICS = SUBJECTS.os.topics;
 const DB_TOPICS = SUBJECTS.db.topics;
+const WEB_TOPICS = SUBJECTS.web.topics;
 
 // TOPICS remains the original GDQP map for backwards compatibility with the
 // existing question-bank tools. ALL_TOPICS is used by the subject UI.
 const TOPICS = GDQP_TOPICS;
-const ALL_TOPICS = [...GDQP_TOPICS, ...NETWORK_TOPICS, ...OS_TOPICS, ...DB_TOPICS];
+const ALL_TOPICS = [...GDQP_TOPICS, ...NETWORK_TOPICS, ...OS_TOPICS, ...DB_TOPICS, ...WEB_TOPICS];
 
 const THEME_ID = 'poster';
 const STATUS_SHORT = { draft: 'Dự thảo', law: 'Nguồn luật đã đối chiếu', review: 'Cần đề cương xác nhận', practice: 'Hướng dẫn thực hành', syllabus: 'Theo đề cương ôn tập', study: 'Nội dung ôn tập' };
@@ -88,7 +89,7 @@ function trimLead(why, letter, answer) {
   return why;
 }
 
-// Network, OS and Database explanations end with a per-option review; show it on demand.
+// Network, OS, Database and Web explanations end with a per-option review; show it on demand.
 function splitExplanation(why) {
   const [main, ...rest] = why.split(REVIEW_MARKER);
   const reviews = rest.join(REVIEW_MARKER).replace(/\.$/, '').split(/;\s+(?=[ABCD]\) )/).filter(Boolean);
@@ -151,6 +152,7 @@ function inferSubject(parsed) {
   if (first.module && first.module.startsWith('net') || first.topic && first.topic.startsWith('net-')) return 'network';
   if (first.module && first.module.startsWith('os') || first.topic && first.topic.startsWith('os-')) return 'os';
   if (first.module && first.module.startsWith('db') || first.topic && first.topic.startsWith('db-')) return 'db';
+  if (first.module && first.module.startsWith('web') || first.topic && first.topic.startsWith('web-')) return 'web';
   return 'gdqp';
 }
 
@@ -172,7 +174,7 @@ function parseQuestionBank(markdown, subjectId = null) {
     const explanationMatch = block.match(/^\*\*Giải thích:\*\*\s*(.+)$/m);
     const referenceMatch = block.match(/^\*\*Nguồn tham khảo:\*\*\s*(.+)$/m);
     const moduleId = moduleMatch ? moduleMatch[1] : '';
-    const requiresDifficulty = ['network', 'os', 'db'].includes(subjectId) || ['net', 'os', 'db'].some((prefix) => moduleId.startsWith(prefix));
+    const requiresDifficulty = ['network', 'os', 'db', 'web'].includes(subjectId) || ['net', 'os', 'db', 'web'].some((prefix) => moduleId.startsWith(prefix));
 
     if (!moduleMatch || !topicMatch || !lessonMatch || !sourceMatch || !typeMatch || !statusMatch || !questionMatch || choices.length !== 4 || !answerMatch || !explanationMatch || !referenceMatch || requiresDifficulty && !difficultyMatch) {
       throw new Error(`Câu hỏi ${index + 1} thiếu trường bắt buộc, trạng thái nguồn, độ khó hoặc không có đủ bốn lựa chọn.`);
@@ -273,7 +275,7 @@ function updateCounts() {
   // Before the bank arrives, show the declared module size instead of 0.
   const moduleTotal = (id) => bank.filter((question) => question.module === id).length || (subject && subject.moduleCounts[id]) || 0;
   $('countAll').textContent = `${formatNumber(bank.length || (subject ? subject.questionCount : 0))} câu`;
-  for (const [id, module] of [['countHp1', 'hp1'], ['countHp2', 'hp2'], ['countNet1', 'net1'], ['countNet2', 'net2'], ['countOs1', 'os1'], ['countOs2', 'os2'], ['countDb1', 'db1'], ['countDb2', 'db2']]) {
+  for (const [id, module] of [['countHp1', 'hp1'], ['countHp2', 'hp2'], ['countNet1', 'net1'], ['countNet2', 'net2'], ['countOs1', 'os1'], ['countOs2', 'os2'], ['countDb1', 'db1'], ['countDb2', 'db2'], ['countWeb1', 'web1'], ['countWeb2', 'web2']]) {
     $(id).textContent = `${formatNumber(moduleTotal(module))} câu`;
   }
   renderTopicVisibility();
@@ -1495,6 +1497,6 @@ function initialize() {
 // Export pure parser/sampler functions for the repository's Node tests. The
 // browser initializes only when a document exists.
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { MODULES, TOPICS, GDQP_TOPICS, NETWORK_TOPICS, OS_TOPICS, DB_TOPICS, ALL_TOPICS, SUBJECTS, THEME_ID, DECK_SIZE, parseQuestionBank, validateBank, chooseRoundQuestions, parseFacts, buildDeck, foldText, trimLead, splitExplanation, readCardProgress, readStudyProgress };
+  module.exports = { MODULES, TOPICS, GDQP_TOPICS, NETWORK_TOPICS, OS_TOPICS, DB_TOPICS, WEB_TOPICS, ALL_TOPICS, SUBJECTS, THEME_ID, DECK_SIZE, parseQuestionBank, validateBank, chooseRoundQuestions, parseFacts, buildDeck, foldText, trimLead, splitExplanation, readCardProgress, readStudyProgress };
 }
 if (typeof document !== 'undefined') initialize();

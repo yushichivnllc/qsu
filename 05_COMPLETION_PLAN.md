@@ -1,5 +1,8 @@
 ## 05_COMPLETION_PLAN.md — PHASE 6: RICE, 5 phase GOAL, 10 sprint 2 tuần và Definition of Done
 
+> Lịch sử pha DB: tài liệu này mô tả phạm vi bốn khóa trước khóa Web. Phạm vi hiện tại năm khóa và bộ V4 nằm trong `00_EXEC_SUMMARY.md` và `10_TRACEABILITY_MATRIX.md`.
+
+
 ## 6.1 RICE priority matrix
 
 **Công thức:** `RICE = (Reach × Impact × Confidence) / Effort`.

@@ -1,5 +1,8 @@
 ## 01_STYLE_AUDIT.md — PHASE 2: kiểm tra 8 lớp thiết kế của theme “Lưới pixel”
 
+> Lịch sử pha DB: tài liệu này mô tả phạm vi bốn khóa trước khóa Web. Phạm vi hiện tại năm khóa và bộ V4 nằm trong `00_EXEC_SUMMARY.md` và `10_TRACEABILITY_MATRIX.md`.
+
+
 ## 0. Nguồn tham chiếu và giới hạn ảnh
 
 | Mục | Kết quả |

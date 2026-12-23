@@ -1,0 +1,158 @@
+{
+  "course": "web",
+  "startedAt": "2026-12-23T03:04:26.607Z",
+  "flows": [
+    {
+      "label": "desktop-gate",
+      "overflowPx": 0,
+      "axeViolations": []
+    },
+    {
+      "label": "desktop-intro",
+      "overflowPx": 0,
+      "axeViolations": []
+    },
+    {
+      "label": "desktop-study",
+      "overflowPx": 0,
+      "axeViolations": []
+    },
+    {
+      "label": "desktop-cards",
+      "overflowPx": 0,
+      "axeViolations": []
+    },
+    {
+      "label": "desktop-cards-back",
+      "overflowPx": 0,
+      "axeViolations": []
+    },
+    {
+      "label": "desktop-setup",
+      "overflowPx": 0,
+      "axeViolations": []
+    },
+    {
+      "label": "desktop-quiz",
+      "overflowPx": 0,
+      "axeViolations": []
+    },
+    {
+      "label": "desktop-result",
+      "overflowPx": 0,
+      "axeViolations": []
+    },
+    {
+      "label": "desktop-metrics",
+      "factCount": 10,
+      "deckText": "Đã thuộc 0/3.000",
+      "bankText": "3.000 câu · 100 ý nền đã sẵn sàng",
+      "resultText": "7/30",
+      "questionCount": "30 câu trong lượt"
+    },
+    {
+      "label": "mobile-gate",
+      "overflowPx": 0,
+      "axeViolations": []
+    },
+    {
+      "label": "mobile-intro",
+      "overflowPx": 0,
+      "axeViolations": []
+    },
+    {
+      "label": "mobile-study",
+      "overflowPx": 0,
+      "axeViolations": []
+    },
+    {
+      "label": "mobile-cards",
+      "overflowPx": 0,
+      "axeViolations": []
+    },
+    {
+      "label": "mobile-cards-back",
+      "overflowPx": 0,
+      "axeViolations": []
+    },
+    {
+      "label": "mobile-setup",
+      "overflowPx": 0,
+      "axeViolations": []
+    },
+    {
+      "label": "mobile-quiz",
+      "overflowPx": 0,
+      "axeViolations": []
+    },
+    {
+      "label": "mobile-result",
+      "overflowPx": 0,
+      "axeViolations": []
+    },
+    {
+      "label": "mobile-metrics",
+      "factCount": 10,
+      "deckText": "Đã thuộc 0/3.000",
+      "bankText": "3.000 câu · 100 ý nền đã sẵn sàng",
+      "resultText": "7/30",
+      "questionCount": "30 câu trong lượt"
+    }
+  ],
+  "gateOverflow": [
+    {
+      "width": 320,
+      "overflowPx": 0
+    },
+    {
+      "width": 360,
+      "overflowPx": 0
+    },
+    {
+      "width": 390,
+      "overflowPx": 0
+    },
+    {
+      "width": 599,
+      "overflowPx": 0
+    },
+    {
+      "width": 640,
+      "overflowPx": 0
+    },
+    {
+      "width": 768,
+      "overflowPx": 0
+    },
+    {
+      "width": 899,
+      "overflowPx": 0
+    },
+    {
+      "width": 900,
+      "overflowPx": 0
+    },
+    {
+      "width": 1024,
+      "overflowPx": 0
+    },
+    {
+      "width": 1280,
+      "overflowPx": 0
+    },
+    {
+      "width": 1440,
+      "overflowPx": 0
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "axeErrors": [],
+  "finishedAt": "2026-12-23T03:04:41.208Z",
+  "summary": {
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "axeViolations": 0,
+    "maxOverflowPx": 0
+  }
+}
