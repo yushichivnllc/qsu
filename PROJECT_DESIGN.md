@@ -2,7 +2,7 @@
 
 ## Product scope
 
-A static Vietnamese study app with six courses. Each course has an introduction and three modes: **Học** (read by topic), **Flashcard** (3,000 cards) and **Trắc nghiệm** (multiple-choice rounds).
+A static Vietnamese study app with seven courses. Each course has an introduction and three modes: **Học** (read by topic), **Flashcard** (3,000 cards) and **Trắc nghiệm** (multiple-choice rounds).
 
 - **Mạng máy tính tổng (môn 01):** 10 chủ đề network fundamentals, services, security and troubleshooting.
 - **GDQP-AN (môn 02):** Học phần I — Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam; Học phần II — Công tác quốc phòng và an ninh.
@@ -10,6 +10,7 @@ A static Vietnamese study app with six courses. Each course has an introduction 
 - **Cơ sở dữ liệu (môn 04):** 10 chủ đề relational model, ER design, normalization, SQL, transactions, recovery, indexing, security, distributed databases and NoSQL.
 - **Cơ sở lập trình web (môn 05):** 10 chủ đề web/HTTP, HTML, CSS, JavaScript, DOM, fetch, accessibility, performance and security.
 - **Đồ họa máy tính (môn 06):** 10 chủ đề digital images, colour, scan conversion, 2D/3D transforms, clipping, projection, curves, visibility, shading, the GPU pipeline and ray tracing.
+- **Phần mềm nguồn mở (môn 07):** 10 chủ đề open source concepts and history, distributions, copyright and copyleft, common licences, licences in practice, community and governance, business models, adoption in organisations, and Git and collaboration tools.
 
 The initial screen is a mandatory course gate. Neither the gate nor the introduction fetches course data. Học reads the course's `facts.tsv`; Flashcard and Trắc nghiệm read its `ques.md`. A quiz round never repeats a question ID, reveals one answer at a time, and shows an explanation and source. Progress and aggregate statistics are stored locally and never block a screen.
 

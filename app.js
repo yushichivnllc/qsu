@@ -1,6 +1,6 @@
 // Each course lives in courses/<id>/: course.js holds its introduction and topic map,
 // facts.tsv feeds the Học mode, ques.md feeds Flashcard and Trắc nghiệm.
-const COURSE_IDS = ['network', 'gdqp', 'os', 'db', 'web', 'cg'];
+const COURSE_IDS = ['network', 'gdqp', 'os', 'db', 'web', 'cg', 'oss'];
 const COURSES = typeof module === 'object' && module.exports
   ? COURSE_IDS.map((id) => require(`./courses/${id}/course.js`))
   : window.ONPHONG_COURSES || [];
@@ -12,11 +12,13 @@ const OS_TOPICS = SUBJECTS.os.topics;
 const DB_TOPICS = SUBJECTS.db.topics;
 const WEB_TOPICS = SUBJECTS.web.topics;
 const CG_TOPICS = SUBJECTS.cg.topics;
+const OSS_TOPICS = SUBJECTS.oss.topics;
 
 // TOPICS remains the original GDQP map for backwards compatibility with the
 // existing question-bank tools. ALL_TOPICS is used by the subject UI.
 const TOPICS = GDQP_TOPICS;
-const ALL_TOPICS = [...GDQP_TOPICS, ...NETWORK_TOPICS, ...OS_TOPICS, ...DB_TOPICS, ...WEB_TOPICS, ...CG_TOPICS];
+// Every course is listed once in COURSE_IDS; its topics and question types come from its own course.js.
+const ALL_TOPICS = COURSE_IDS.flatMap((id) => SUBJECTS[id].topics);
 
 const THEME_ID = 'poster';
 const STATUS_SHORT = { draft: 'Dự thảo', law: 'Nguồn luật đã đối chiếu', review: 'Cần đề cương xác nhận', practice: 'Hướng dẫn thực hành', syllabus: 'Theo đề cương ôn tập', study: 'Nội dung ôn tập' };
@@ -27,6 +29,9 @@ const EXPECTED_ANCHOR_COUNT = 476;
 const FETCH_TIMEOUT_MS = 60000;
 const REVIEW_MARKER = ' Rà soát từng phương án sai: ';
 const DECK_SIZE = 3000;
+const ALL_QUESTION_TYPES = Object.freeze([...new Set(['Ghi nhớ', 'Nhận diện', 'Đảo chiều', 'Liên hệ', 'Ghép nối', ...COURSES.flatMap((course) => (course.questionTypes || []))])]);
+// A pool of questions can reach the pure samplers without a declared subject, so the map is optional.
+const questionTypesOf = (subject) => (subject && subject.questionTypes) || TYPE_ROTATION;
 
 // Which sections each screen shows.
 const SCREEN_SECTIONS = {
@@ -151,6 +156,8 @@ function inferSubject(parsed) {
   if (!parsed.length) return 'gdqp';
   const first = parsed[0];
   if (first.module && first.module.startsWith('net') || first.topic && first.topic.startsWith('net-')) return 'network';
+  // 'oss' also starts with 'os', so the longer prefix is tested first and with its hyphen.
+  if (first.module && first.module.startsWith('oss') || first.topic && first.topic.startsWith('oss-')) return 'oss';
   if (first.module && first.module.startsWith('os') || first.topic && first.topic.startsWith('os-')) return 'os';
   if (first.module && first.module.startsWith('db') || first.topic && first.topic.startsWith('db-')) return 'db';
   if (first.module && first.module.startsWith('web') || first.topic && first.topic.startsWith('web-')) return 'web';
@@ -176,7 +183,12 @@ function parseQuestionBank(markdown, subjectId = null) {
     const explanationMatch = block.match(/^\*\*Giải thích:\*\*\s*(.+)$/m);
     const referenceMatch = block.match(/^\*\*Nguồn tham khảo:\*\*\s*(.+)$/m);
     const moduleId = moduleMatch ? moduleMatch[1] : '';
-    const requiresDifficulty = ['network', 'os', 'db', 'web', 'cg'].includes(subjectId) || ['net', 'os', 'db', 'web', 'cg'].some((prefix) => moduleId.startsWith(prefix));
+    // A course states `requiresDifficulty` in its course.js; without a declared subject the module id decides,
+    // the way it did when the courses were listed by hand. GDQP is the one bank that carries no difficulty.
+    const owner = SUBJECTS[subjectId];
+    const requiresDifficulty = owner && typeof owner.requiresDifficulty === 'boolean'
+      ? owner.requiresDifficulty
+      : ['net', 'os', 'db', 'web', 'cg', 'oss'].some((prefix) => moduleId.startsWith(prefix));
 
     if (!moduleMatch || !topicMatch || !lessonMatch || !sourceMatch || !typeMatch || !statusMatch || !questionMatch || choices.length !== 4 || !answerMatch || !explanationMatch || !referenceMatch || requiresDifficulty && !difficultyMatch) {
       throw new Error(`Câu hỏi ${index + 1} thiếu trường bắt buộc, trạng thái nguồn, độ khó hoặc không có đủ bốn lựa chọn.`);
@@ -187,7 +199,7 @@ function parseQuestionBank(markdown, subjectId = null) {
     const optionTexts = choices.map((choice) => choice[2].trim());
     if (new Set(optionTexts.map((text) => text.toLocaleLowerCase('vi'))).size !== 4) throw new Error(`Câu hỏi ${index + 1} có phương án trùng nhau.`);
     if (!STATUS_SHORT[statusMatch[1].trim()]) throw new Error(`Câu hỏi ${index + 1} có trạng thái nguồn không hợp lệ.`);
-    if (!TYPE_ROTATION.includes(typeMatch[1].trim())) throw new Error(`Câu hỏi ${index + 1} có dạng không hợp lệ.`);
+    if (!ALL_QUESTION_TYPES.includes(typeMatch[1].trim())) throw new Error(`Câu hỏi ${index + 1} có dạng không hợp lệ.`);
     if (difficultyMatch && !DIFFICULTIES.includes(difficultyMatch[1].trim())) throw new Error(`Câu hỏi ${index + 1} có độ khó không hợp lệ.`);
 
     return {
@@ -251,7 +263,7 @@ function validateBank(parsed, subjectId = null) {
     if (moduleCounts.get(module) !== count) throw new Error(`Phân bổ câu theo học phần không đúng: ${module} cần ${formatNumber(count)}.`);
   }
   if (moduleCounts.size !== Object.keys(subject.moduleCounts).length) throw new Error('Ngân hàng có học phần ngoài môn đã chọn.');
-  for (const type of TYPE_ROTATION) if (typeCounts.get(type) !== subject.typeCount) throw new Error(`Dạng ${type} cần ${formatNumber(subject.typeCount)} câu.`);
+  for (const type of questionTypesOf(subject)) if (typeCounts.get(type) !== subject.typeCount) throw new Error(`Dạng ${type} cần ${formatNumber(subject.typeCount)} câu.`);
   if (subject.difficultyCounts) {
     for (const [difficulty, count] of Object.entries(expectedDifficulties)) {
       if (difficultyCounts.get(difficulty) !== count) throw new Error(`Độ khó ${difficulty} cần ${formatNumber(count)} câu.`);
@@ -277,9 +289,14 @@ function updateCounts() {
   // Before the bank arrives, show the declared module size instead of 0.
   const moduleTotal = (id) => bank.filter((question) => question.module === id).length || (subject && subject.moduleCounts[id]) || 0;
   $('countAll').textContent = `${formatNumber(bank.length || (subject ? subject.questionCount : 0))} câu`;
-  for (const [id, module] of [['countHp1', 'hp1'], ['countHp2', 'hp2'], ['countNet1', 'net1'], ['countNet2', 'net2'], ['countOs1', 'os1'], ['countOs2', 'os2'], ['countDb1', 'db1'], ['countDb2', 'db2'], ['countWeb1', 'web1'], ['countWeb2', 'web2'], ['countCg1', 'cg1'], ['countCg2', 'cg2']]) {
-    $(id).textContent = `${formatNumber(moduleTotal(module))} câu`;
-  }
+  // Each module names its own counter in course.js; there is no list to extend when a course is added.
+  // The "Tất cả" card carries data-module="all" too, and its counter was set just above from the
+  // whole bank, so it is skipped here: it has no entry in moduleCounts of its own.
+  document.querySelectorAll('.module-card[data-module]').forEach((card) => {
+    if (card.dataset.module === 'all') return;
+    const count = card.querySelector('.module-card-foot b');
+    if (count) count.textContent = `${formatNumber(moduleTotal(card.dataset.module))} câu`;
+  });
   renderTopicVisibility();
 }
 
@@ -351,7 +368,9 @@ function renderModuleCards() {
 function updateSubjectLabels() {
   const subject = activeSubject ? SUBJECTS[activeSubject] : null;
   if (!subject) return;
+  // The pill cuts a long course name with an ellipsis on small screens; the title keeps the whole name readable.
   $('headerSubject').textContent = subject.short;
+  $('headerSubject').title = subject.name;
   $('practiceKickerText').textContent = `TRẮC NGHIỆM · ${subject.short.toUpperCase()}`;
   $('sourceNoticeTitle').textContent = subject.sourceTitle;
   $('sourceNoticeBody').textContent = subject.sourceBody;
@@ -439,7 +458,7 @@ function shuffle(items) {
   return result;
 }
 
-function chooseRoundQuestions(pool, count) {
+function chooseRoundQuestions(pool, count, subjectId = activeSubject) {
   const grouped = new Map();
   pool.forEach((question) => {
     if (!grouped.has(question.sourceId)) grouped.set(question.sourceId, []);
@@ -448,11 +467,12 @@ function chooseRoundQuestions(pool, count) {
   const groups = shuffle([...grouped.values()]);
   const selected = [];
   const used = new Set();
-  const typeOffset = Math.floor(Math.random() * TYPE_ROTATION.length);
+  const types = questionTypesOf(SUBJECTS[subjectId]);
+  const typeOffset = Math.floor(Math.random() * types.length);
 
   groups.forEach((variants, index) => {
     if (selected.length >= count) return;
-    const type = TYPE_ROTATION[(index + typeOffset) % TYPE_ROTATION.length];
+    const type = types[(index + typeOffset) % types.length];
     let choices = variants.filter((question) => question.type === type);
     if (!choices.length) choices = variants;
     const question = choices[Math.floor(Math.random() * choices.length)];
@@ -783,11 +803,12 @@ function parseFacts(tsv, subjectId) {
 
 // About 3.000 cards per course, taken from the quiz bank. Round 1 asks about every anchor once,
 // round 2 asks each of them another way, and so on, so no anchor repeats before all were seen.
-function buildDeck(questions, size = DECK_SIZE) {
+function buildDeck(questions, size = DECK_SIZE, subjectId = null) {
   const anchors = new Map();
+  const types = subjectId && SUBJECTS[subjectId] ? questionTypesOf(SUBJECTS[subjectId]) : ALL_QUESTION_TYPES;
   questions.forEach((question) => {
-    if (!anchors.has(question.sourceId)) anchors.set(question.sourceId, TYPE_ROTATION.map(() => []));
-    anchors.get(question.sourceId)[TYPE_ROTATION.indexOf(question.type)].push(question);
+    if (!anchors.has(question.sourceId)) anchors.set(question.sourceId, types.map(() => []));
+    anchors.get(question.sourceId)[types.indexOf(question.type)].push(question);
   });
   const groups = [...anchors.values()];
   if (!groups.length) return [];
@@ -798,7 +819,7 @@ function buildDeck(questions, size = DECK_SIZE) {
     const count = Math.min(size - deck.length, groups.length);
     for (let slot = 0; slot < count; slot++) {
       const anchorIndex = Math.floor((slot * groups.length) / count);
-      const question = groups[anchorIndex][(anchorIndex + pass) % TYPE_ROTATION.length][Math.floor(pass / TYPE_ROTATION.length)];
+      const question = groups[anchorIndex][(anchorIndex + pass) % types.length][Math.floor(pass / types.length)];
       if (question) deck.push({ question, round: pass + 1 });
     }
     if (deck.length === before) break;
@@ -928,6 +949,7 @@ function showSubjectGate(scroll = false, { record = true } = {}) {
   document.body.classList.add('subject-pending');
   delete document.body.dataset.subject;
   $('headerSubject').textContent = '';
+  $('headerSubject').removeAttribute('title');
   document.querySelectorAll('.subject-card').forEach((button) => button.setAttribute('aria-pressed', 'false'));
   renderModuleCards();
   createTopicCards();
@@ -1505,6 +1527,6 @@ function initialize() {
 // Export pure parser/sampler functions for the repository's Node tests. The
 // browser initializes only when a document exists.
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { MODULES, TOPICS, GDQP_TOPICS, NETWORK_TOPICS, OS_TOPICS, DB_TOPICS, WEB_TOPICS, CG_TOPICS, ALL_TOPICS, SUBJECTS, THEME_ID, DECK_SIZE, parseQuestionBank, validateBank, chooseRoundQuestions, parseFacts, buildDeck, foldText, trimLead, splitExplanation, readCardProgress, readStudyProgress };
+  module.exports = { MODULES, TOPICS, GDQP_TOPICS, NETWORK_TOPICS, OS_TOPICS, DB_TOPICS, WEB_TOPICS, CG_TOPICS, OSS_TOPICS, ALL_TOPICS, SUBJECTS, THEME_ID, DECK_SIZE, parseQuestionBank, validateBank, chooseRoundQuestions, parseFacts, buildDeck, foldText, trimLead, splitExplanation, readCardProgress, readStudyProgress };
 }
 if (typeof document !== 'undefined') initialize();

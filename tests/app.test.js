@@ -12,6 +12,7 @@ const osBankMarkdown = read('courses', 'os', 'ques.md');
 const dbBankMarkdown = read('courses', 'db', 'ques.md');
 const webBankMarkdown = read('courses', 'web', 'ques.md');
 const cgBankMarkdown = read('courses', 'cg', 'ques.md');
+const ossBankMarkdown = read('courses', 'oss', 'ques.md');
 
 test('the browser parser and validator accept the generated 9,520-item bank', () => {
   const parsed = app.parseQuestionBank(bankMarkdown);
@@ -191,6 +192,46 @@ test('computer graphics rounds use unique questions and reject an invalid diffic
   assert.throws(() => app.validateBank(invalid, 'cg'), /độ khó không hợp lệ/);
 });
 
+test('the browser parser and validator accept the generated 3,000-item open source bank', () => {
+  const parsed = app.parseQuestionBank(ossBankMarkdown, 'oss');
+  assert.equal(parsed.length, 3000);
+  assert.equal(app.validateBank(parsed, 'oss'), 100);
+  assert.equal(app.validateBank(parsed), 100, 'subject is inferred for the pure validator API');
+  assert.equal(app.OSS_TOPICS.length, 10);
+  assert.equal(parsed.filter((q) => q.module === 'oss1').length, 1500);
+  assert.equal(parsed.filter((q) => q.module === 'oss2').length, 1500);
+  assert.deepEqual(parsed.reduce((counts, q) => {
+    counts[q.difficulty] = (counts[q.difficulty] || 0) + 1;
+    return counts;
+  }, {}), { 'Dễ': 200, 'Trung bình': 800, 'Nâng cao': 2000 });
+  // This is the one course whose question families are its own; the validator must count all five of them.
+  assert.deepEqual(parsed.reduce((counts, q) => {
+    counts[q.type] = (counts[q.type] || 0) + 1;
+    return counts;
+  }, {}), { 'Định nghĩa': 600, 'Tình huống': 600, 'So sánh': 600, 'Chọn giấy phép': 600, 'Vận dụng': 600 });
+  assert.ok(parsed.every((q) => q.answers.length === 4 && q.why.length >= 160 && q.reference.length > 0 && q.status === 'study'));
+});
+
+test('open source rounds use unique questions and reject an invalid difficulty', () => {
+  const parsed = app.parseQuestionBank(ossBankMarkdown, 'oss');
+  const pool = parsed.filter((q) => q.topic === 'oss-04');
+  const round = app.chooseRoundQuestions(pool, 30, 'oss');
+  assert.equal(round.length, 30);
+  assert.equal(new Set(round.map((q) => q.id)).size, 30);
+  assert.equal(new Set(round.map((q) => q.sourceId)).size, 10);
+  // A round taken from this course mixes the five families it declares, not the shared five types.
+  assert.deepEqual([...new Set(round.map((q) => q.type))].sort(), [...app.SUBJECTS.oss.questionTypes].sort());
+  const wrongDifficulty = ossBankMarkdown.replace(/^\*\*Độ khó:\*\* Nâng cao$/m, '**Độ khó:** Khó');
+  const invalid = app.parseQuestionBank(wrongDifficulty, 'oss');
+  assert.throws(() => app.validateBank(invalid, 'oss'), /độ khó không hợp lệ/);
+  // A type outside the five the course declares is refused too, in the parser for a type no course uses and in
+  // the validator for a type that belongs to the other courses.
+  const wrongType = ossBankMarkdown.replace(/^\*\*Dạng câu hỏi:\*\* Định nghĩa$/m, '**Dạng câu hỏi:** Ghi nhớ');
+  assert.throws(() => app.validateBank(app.parseQuestionBank(wrongType, 'oss'), 'oss'), /Dạng Định nghĩa cần 600 câu/);
+  const unknownType = ossBankMarkdown.replace(/^\*\*Dạng câu hỏi:\*\* Định nghĩa$/m, '**Dạng câu hỏi:** Kiểm chứng');
+  assert.throws(() => app.parseQuestionBank(unknownType, 'oss'), /dạng không hợp lệ/);
+});
+
 test('the initial page gates study content behind an explicit subject choice', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   assert.match(html, /id="subjectGate"/);
@@ -200,11 +241,13 @@ test('the initial page gates study content behind an explicit subject choice', (
   assert.match(html, /data-subject="db"/);
   assert.match(html, /data-subject="web"/);
   assert.match(html, /data-subject="cg"/);
+  assert.match(html, /data-subject="oss"/);
   assert.ok(html.indexOf('data-subject="network"') < html.indexOf('data-subject="gdqp"'), 'network is subject 01 and GDQP is subject 02');
   assert.ok(html.indexOf('data-subject="gdqp"') < html.indexOf('data-subject="os"'), 'OS is subject 03');
   assert.ok(html.indexOf('data-subject="os"') < html.indexOf('data-subject="db"'), 'Database is subject 04');
   assert.ok(html.indexOf('data-subject="db"') < html.indexOf('data-subject="web"'), 'Web is subject 05');
   assert.ok(html.indexOf('data-subject="web"') < html.indexOf('data-subject="cg"'), 'Computer Graphics is subject 06');
+  assert.ok(html.indexOf('data-subject="cg"') < html.indexOf('data-subject="oss"'), 'Open Source Software is subject 07');
   for (const id of ['hero', 'modes', 'source-note', 'course', 'study', 'cards', 'practice', 'topics', 'quiz']) {
     assert.match(html, new RegExp(`id="${id}"[^>]*\\shidden|hidden[^>]*id="${id}"`), `${id} starts hidden`);
   }
@@ -216,6 +259,8 @@ test('the initial page gates study content behind an explicit subject choice', (
   assert.match(html, /id="countWeb2"/);
   assert.match(html, /id="countCg1"/);
   assert.match(html, /id="countCg2"/);
+  assert.match(html, /id="countOss1"/);
+  assert.match(html, /id="countOss2"/);
 });
 
 test('the app ships one fixed poster theme without a theme switcher', () => {
@@ -232,7 +277,7 @@ test('topic search folds Vietnamese diacritics', () => {
 });
 
 test('feedback drops the repeated answer sentence and separates per-option reviews', () => {
-  for (const [markdown, subjectId] of [[networkBankMarkdown, 'network'], [osBankMarkdown, 'os'], [dbBankMarkdown, 'db'], [webBankMarkdown, 'web'], [cgBankMarkdown, 'cg']]) {
+  for (const [markdown, subjectId] of [[networkBankMarkdown, 'network'], [osBankMarkdown, 'os'], [dbBankMarkdown, 'db'], [webBankMarkdown, 'web'], [cgBankMarkdown, 'cg'], [ossBankMarkdown, 'oss']]) {
     for (const question of app.parseQuestionBank(markdown, subjectId)) {
       const trimmed = app.trimLead(question.why, 'ABCD'[question.correct], question.answers[question.correct]);
       assert.ok(!trimmed.startsWith('Đáp án đúng là'), question.id);
@@ -246,7 +291,7 @@ test('feedback drops the repeated answer sentence and separates per-option revie
 
 test('every course is one folder: introduction, facts and generated bank', () => {
   const html = read('index.html');
-  assert.deepEqual(Object.keys(app.SUBJECTS), ['network', 'gdqp', 'os', 'db', 'web', 'cg']);
+  assert.deepEqual(Object.keys(app.SUBJECTS), ['network', 'gdqp', 'os', 'db', 'web', 'cg', 'oss']);
   for (const [id, subject] of Object.entries(app.SUBJECTS)) {
     assert.deepEqual(fs.readdirSync(path.join(root, 'courses', id)).sort(), ['course.js', 'facts.tsv', 'ques.md'], id);
     assert.equal(subject.facts, `courses/${id}/facts.tsv`);
@@ -283,9 +328,9 @@ test('the study mode reads every anchor of a course from its facts.tsv', () => {
 
 test('each course has a 3,000-card flashcard deck that goes through every anchor first', () => {
   assert.equal(app.DECK_SIZE, 3000);
-  for (const [id, markdown] of [['network', networkBankMarkdown], ['gdqp', bankMarkdown], ['os', osBankMarkdown], ['db', dbBankMarkdown], ['web', webBankMarkdown], ['cg', cgBankMarkdown]]) {
+  for (const [id, markdown] of [['network', networkBankMarkdown], ['gdqp', bankMarkdown], ['os', osBankMarkdown], ['db', dbBankMarkdown], ['web', webBankMarkdown], ['cg', cgBankMarkdown], ['oss', ossBankMarkdown]]) {
     const { anchorCount } = app.SUBJECTS[id];
-    const deck = app.buildDeck(app.parseQuestionBank(markdown, id));
+    const deck = app.buildDeck(app.parseQuestionBank(markdown, id), app.DECK_SIZE, id);
     assert.equal(deck.length, 3000, id);
     assert.equal(new Set(deck.map((card) => card.question.id)).size, 3000, `${id} has no repeated card`);
     for (let start = 0; start < deck.length; start += anchorCount) {
@@ -322,4 +367,40 @@ test('progress saved before HP II was rebuilt keeps only the HP I marks', () => 
   } finally {
     delete global.localStorage;
   }
+});
+
+test('the Tất cả counter belongs to the whole bank, not to a module of its own', () => {
+  // The "Tất cả" card is a module card and carries data-module="all". A loop over
+  // .module-card[data-module] that did not skip it overwrote its counter with 0 on every course.
+  const source = read('app.js');
+  assert.match(source, /if \(card\.dataset\.module === 'all'\) return;/);
+  assert.ok(source.indexOf("$('countAll').textContent") < source.indexOf('document.querySelectorAll(\'.module-card[data-module]\')'));
+  const html = read('index.html');
+  const all = html.match(/<button class="module-card module-card-all[^>]*data-module="all"/);
+  assert.ok(all, 'the Tất cả card declares data-module="all"');
+  assert.equal([...html.matchAll(/id="countAll"/g)].length, 1);
+});
+
+test('every element id in index.html is unique and every module has one counter', () => {
+  const html = read('index.html');
+  const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((match) => match[1]);
+  const repeated = ids.filter((id, index) => ids.indexOf(id) !== index);
+  assert.deepEqual([...new Set(repeated)], []);
+  // One visible counter per declared module, so adding a course cannot leave a card without a number.
+  const cards = [...html.matchAll(/<button class="module-card[^"]*" type="button" data-module="(\w+)"/g)].map((m) => m[1]);
+  assert.equal(cards[0], 'all');
+  const declared = Object.values(app.SUBJECTS).flatMap((subject) => subject.modules);
+  assert.deepEqual([...cards.slice(1)].sort(), [...declared].sort());
+  for (const card of cards.slice(1)) {
+    const block = html.split(`data-module="${card}"`)[1].split('</button>')[0];
+    assert.match(block, /<b id="count\w+">[\d.,]+ câu<\/b>/, card);
+  }
+});
+
+test('the gate names every course once and shows its own number', () => {
+  const html = read('index.html');
+  const numbers = [...html.matchAll(/subject-card subject-card-(\w+)"[\s\S]{0,600}?subject-card-number">Môn (\d+)</g)];
+  assert.equal(numbers.length, Object.keys(app.SUBJECTS).length);
+  assert.deepEqual(numbers.map((m) => m[1]), Object.keys(app.SUBJECTS));
+  assert.deepEqual(numbers.map((m) => m[2]), ['01', '02', '03', '04', '05', '06', '07']);
 });

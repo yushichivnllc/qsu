@@ -1,6 +1,6 @@
 # Ôn Phòng — Học chắc, nhớ lâu
 
-A static Vietnamese study app with six courses:
+A static Vietnamese study app with seven courses:
 
 - **Mạng máy tính tổng (môn 01)**: 10 chủ đề từ mô hình mạng, địa chỉ IP, định tuyến đến DNS, HTTP, bảo mật và khắc phục sự cố.
 - **Giáo dục quốc phòng và an ninh (GDQP-AN, môn 02)**: Học phần I — Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam; Học phần II — Công tác quốc phòng và an ninh. Học phần I theo dự thảo chương trình 2026; Học phần II theo đề cương ôn tập (7 bài như TT 05/2020).
@@ -8,6 +8,7 @@ A static Vietnamese study app with six courses:
 - **Cơ sở dữ liệu (môn 04)**: 10 chủ đề từ mô hình quan hệ, thiết kế ER, chuẩn hóa và SQL đến giao dịch, phục hồi, chỉ mục, bảo mật, CSDL phân tán và NoSQL.
 - **Cơ sở lập trình web (môn 05)**: 10 chủ đề từ web/HTTP, HTML, CSS, JavaScript, DOM, fetch đến accessibility, hiệu năng và bảo mật.
 - **Đồ họa máy tính (môn 06)**: 10 chủ đề từ ảnh số, màu sắc, thuật toán vẽ, biến đổi và xén hình 2D đến phép chiếu 3D, đường cong, khử mặt khuất, chiếu sáng, GPU và ray tracing.
+- **Phần mềm nguồn mở (môn 07)**: 10 chủ đề từ khái niệm, lịch sử, các bản phân phối, giấy phép bản quyền và copyleft đến cộng đồng, mô hình kinh doanh, ứng dụng trong tổ chức và công cụ Git.
 
 Choosing a course opens its introduction (what you will learn and the topic map) with three ways to study it:
 
@@ -148,6 +149,26 @@ python3 scripts/build_cg_question_bank.py
 python3 scripts/build_cg_question_bank.py --check
 ```
 
+### Phần mềm nguồn mở
+
+[`courses/oss/ques.md`](courses/oss/ques.md) holds **3,000 Markdown multiple-choice items** from **100 anchors × 30 forms**, in **10 topics** and two modules of 1,500 items, with **200 Dễ + 800 Trung bình + 2.000 Nâng cao** and five families of 600 items each: *Định nghĩa*, *Tình huống*, *So sánh*, *Chọn giấy phép*, *Vận dụng*. These are variants of 100 anchors, **not 3,000 independent facts**.
+
+Its generator [`scripts/build_oss_question_bank.py`](scripts/build_oss_question_bank.py) goes one step further than the Computer Graphics one against guessing:
+
+- Each anchor carries 3 to 6 wrong statements, of which **at least three are shorter than the answer and at least one is longer**. The file is a pool, not a question.
+- The generator draws three wrong statements per question from that pool together with the answers of sibling anchors that cannot answer the question, and it chooses the trio so that the four options a learner sees are close in length.
+- In one question out of four, counted separately for each family, the key is built as the one longest option; in the other three a wrong option is at least as long as the key. Both `longest` and `not longest` can therefore be asked from every anchor, and neither length gives the answer away.
+- Counting shared words between the question and an option must not single the key out either, so the same draw prefers wrong options that talk about the same thing as the situation.
+- A wrong option is refused when it is the answer written again with a word added or dropped; turning the answer around is a proper wrong option and is kept.
+- The measured result on the checked-in bank: **24.3% of the 3,000 questions have the key as the unique longest option** — 25.0% for *Định nghĩa*, *So sánh* and *Vận dụng*, 23.7% for *Tình huống*, 23.0% for *Chọn giấy phép*. Random guessing scores 25%. The four existing banks score 48–58%, and Computer Graphics 24.0%.
+- Run through the repository's own checker, a solver with no knowledge scores **21.7%** here, against 31.5% for Computer Graphics and 59–65% for network, OS, Database and Web. This is the first bank in the repository where guessing does no better than chance.
+- The key falls on A 722, B 755, C 787 and D 736 times; the spread of the four option lengths inside one question has a median of 7 characters and a 90th percentile of 18.
+
+```sh
+python3 scripts/build_oss_question_bank.py
+python3 scripts/build_oss_question_bank.py --check
+```
+
 ### Nguyên lý hệ điều hành
 
 [`courses/os/ques.md`](courses/os/ques.md) contains **6,000 Markdown multiple-choice items**, with **400 Dễ + 2.000 Trung bình + 3.600 Khó**. Every item has four distinct A–D options, a keyed answer, a detailed explanation, a knowledge-anchor ID, a `study` source-status label, and a reference.
@@ -168,7 +189,7 @@ python3 scripts/build_os_question_bank.py
 python3 scripts/build_os_question_bank.py --check
 ```
 
-All six `--check` commands rebuild the expected Markdown in memory and verify that the checked-in file matches the current source and generator. The browser validator additionally checks subject-specific topic/module maps, anchor counts, question types and the network/OS/Database/Web/Computer Graphics difficulty totals.
+All seven `--check` commands rebuild the expected Markdown in memory and verify that the checked-in file matches the current source and generator. The browser validator additionally checks subject-specific topic/module maps, anchor counts, question types and the network/OS/Database/Web/Computer Graphics difficulty totals.
 
 ## GDQP-AN curriculum status — read before using answers
 
@@ -222,6 +243,7 @@ python3 scripts/build_os_question_bank.py --check
 python3 scripts/build_db_question_bank.py --check
 python3 scripts/build_web_question_bank.py --check
 python3 scripts/build_cg_question_bank.py --check
+python3 scripts/build_oss_question_bank.py --check
 ```
 
 The tests cover the course folders, the Học data, the 3,000-card decks and all six banks: the GDQP 9,520-item parse, 476×20 grouping and one HP II anchor per outline line; the network 3,000-item parse with exact 200/800/2,000 difficulty totals and 100×30 grouping; the OS 6,000-item parse with exact 400/2,000/3,600 difficulty totals and 200×30 grouping; the Database 3,000-item parse with exact 200/800/2,000 difficulty totals, 100×30 grouping and two 1,500-item modules; and the Web and Computer Graphics 3,000-item parses with the same count model, `web`/`cg` inference and two 1,500-item modules each. The Computer Graphics tests also measure whether the answer can be guessed from option length or from the stem. They also cover all topic maps, distinct options, source statuses, explicit application pairs, sampler uniqueness, malformed-input rejection, the initial six-course gate, the three study modes, and the single fixed theme. Current results are **24/24 Node tests** and **38/38 Python tests**, with all six generator reproducibility checks passing.
@@ -229,6 +251,8 @@ The tests cover the course folders, the Học data, the 3,000-card decks and all
 Earlier headless Chromium checks covered the original three courses on the gate, introduction, Học, Flashcard (front and back), setup, feedback and result screens. The Database smoke run covered intro, Học, Flashcard, setup, quiz and result at 1440×900 and 390×844; evidence: [`audit/evidence/results/db_browser_smoke.json`](audit/evidence/results/db_browser_smoke.json).
 
 For the Web course, the 23 December 2026 smoke run covered gate, introduction, Học, Flashcard front/back, setup, quiz and result at 1440×900 and 390×844, including the mobile menu. It recorded **0 console errors**, **0 page errors**, **0 axe-core violations** at the tested screens and **0px horizontal overflow** at the tested screens and gate widths 320, 360, 390, 599, 640, 768, 899, 900, 1024, 1280 and 1440px. Both flows completed a 30-question round. Evidence: [`audit/evidence/results/web_browser_smoke.json`](audit/evidence/results/web_browser_smoke.json). These checks do not replace screen-reader, real-device, Lighthouse or production testing. For the Computer Graphics course, the 23 December 2026 run covered 89 states at 1440×900, 768×1024 and 390×844 (all six introductions, the three modes, two full 30-question rounds per width, loading and error states): **0 console errors**, **0 axe-core violations**, **0px horizontal overflow**; the gate was also checked at 15 widths from 320 to 1920px. Structural validation is not proof of academic truth; the remaining content and security audit still requires subject-matter review.
+
+For the Open Source Software course, the same branch adds `courses/oss/`, `scripts/build_oss_question_bank.py` and `tests/test_oss_question_bank.py`. The suite is now **29/29 Node tests** and **56/56 Python tests**, with all seven generator reproducibility checks passing. The browser run of 23 December 2026 covered 42 states at 1440×900, 1024×768, 768×1024, 390×844 and 320×568 (gate, introduction, Học, Flashcard front and back, setup, quiz, answered question, plus two complete 30-question rounds at 1440 and 390): **0 console errors**, **0 page errors**, **0px horizontal overflow**, and **0 axe-core violations over 21 states**. The course colour `#f472b6` measures **7.93:1 against the page background** and 7.13:1 against the panel, above WCAG AAA for text. Evidence: [`audit/evidence/results/oss_browser_smoke.json`](audit/evidence/results/oss_browser_smoke.json) and [`docs/v10-oss/evidence/after/`](docs/v10-oss/evidence/after/answer-leak.txt). Comparing 18,429 element states on twelve screens against `6c8fdc4` shows the existing screens unchanged; the desktop gate at 1440 is identical in all 541 of its elements. The design research for this course is not written yet: `docs/v10-oss/` holds the hypotheses and the before/after measurements only.
 
 ## Reusable prompt and design notes
 
