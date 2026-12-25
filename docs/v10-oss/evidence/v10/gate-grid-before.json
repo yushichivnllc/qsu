@@ -1,0 +1,110 @@
+[
+ {
+  "w": 320,
+  "cols": 1,
+  "cards": 6,
+  "rows": 6,
+  "perRow": "1/1/1/1/1/1",
+  "empty": 0,
+  "gridH": 957
+ },
+ {
+  "w": 360,
+  "cols": 1,
+  "cards": 6,
+  "rows": 6,
+  "perRow": "1/1/1/1/1/1",
+  "empty": 0,
+  "gridH": 759
+ },
+ {
+  "w": 390,
+  "cols": 1,
+  "cards": 6,
+  "rows": 6,
+  "perRow": "1/1/1/1/1/1",
+  "empty": 0,
+  "gridH": 736
+ },
+ {
+  "w": 599,
+  "cols": 1,
+  "cards": 6,
+  "rows": 6,
+  "perRow": "1/1/1/1/1/1",
+  "empty": 0,
+  "gridH": 668
+ },
+ {
+  "w": 640,
+  "cols": 2,
+  "cards": 6,
+  "rows": 3,
+  "perRow": "2/2/2",
+  "empty": 0,
+  "gridH": 1020
+ },
+ {
+  "w": 768,
+  "cols": 2,
+  "cards": 6,
+  "rows": 3,
+  "perRow": "2/2/2",
+  "empty": 0,
+  "gridH": 976
+ },
+ {
+  "w": 899,
+  "cols": 2,
+  "cards": 6,
+  "rows": 3,
+  "perRow": "2/2/2",
+  "empty": 0,
+  "gridH": 934
+ },
+ {
+  "w": 900,
+  "cols": 2,
+  "cards": 6,
+  "rows": 3,
+  "perRow": "2/2/2",
+  "empty": 0,
+  "gridH": 1195
+ },
+ {
+  "w": 1024,
+  "cols": 2,
+  "cards": 6,
+  "rows": 3,
+  "perRow": "2/2/2",
+  "empty": 0,
+  "gridH": 1174
+ },
+ {
+  "w": 1280,
+  "cols": 5,
+  "cards": 6,
+  "rows": 2,
+  "perRow": "5/1",
+  "empty": 4,
+  "gridH": 949
+ },
+ {
+  "w": 1440,
+  "cols": 5,
+  "cards": 6,
+  "rows": 2,
+  "perRow": "5/1",
+  "empty": 4,
+  "gridH": 949
+ },
+ {
+  "w": 1920,
+  "cols": 5,
+  "cards": 6,
+  "rows": 2,
+  "perRow": "5/1",
+  "empty": 4,
+  "gridH": 949
+ }
+]
