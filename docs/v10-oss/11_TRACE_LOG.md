@@ -42,8 +42,9 @@ Ghi lại đầy đủ, vì một bộ tài liệu nghiên cứu mà giấu sai 
 | E-14 | Tưởng màn kết quả không mở sau khi bấm "Xem kết quả" | xem ảnh `result-1440.png` đã lưu → kết quả **có** hiện, chỉ là nó nằm trong `#quiz` nên phép dò `section` của tôi báo sai | không ghi thành lỗi |
 | E-15 | Kiểm thử mới của chính tôi đỏ vì khẳng định sai "`os` cũng bị thiếu thẻ" | `os` 200 ý nền nên **không** bị; bảng đo cho thấy 6 môn bị, `os` không | sửa kiểm thử cho khớp số đo |
 | E-16 | Để lọt một cụm chữ Hán "而不是" vào `06_POLISH_SPEC.md` | đọc lại khi kiểm chứng | sửa |
+| E-17 | Ghi `app.js` là "+3/−1" | GitHub báo `+2/−1`, `git diff --numstat` xác nhận: 2 dòng thêm, 1 dòng bớt | sửa ở `11_TRACE_LOG.md` và ở thân PR #39 |
 
-**16 sai lầm tự bắt được trong một phiên** — trong đó E-02 phải sửa tới hai lần mới ra số đúng. Đây chính là lý do mọi con số trong bộ tài liệu này đều kèm lệnh dựng lại được: để người đọc khỏi phải tin lời tôi.
+**17 sai lầm tự bắt được trong một phiên** — trong đó E-02 phải sửa tới hai lần mới ra số đúng, và E-17 do chính GitHub chỉ ra sau khi mở PR. Đây chính là lý do mọi con số trong bộ tài liệu này đều kèm lệnh dựng lại được: để người đọc khỏi phải tin lời tôi.
 
 ---
 
@@ -103,7 +104,7 @@ Ghi đầy đủ, vì đây là khoảng trống của tôi chứ không phải 
 
 | Kiểm | Lệnh | Kết quả |
 |---|---|---|
-| Không tệp CSS nào bị sửa | `git diff --stat` | chỉ `app.js` (+3/−1) và `tests/app.test.js` (+21) |
+| Không tệp CSS nào bị sửa | `git diff 67b5901 HEAD --numstat` | chỉ `app.js` (+2/−1) và `tests/app.test.js` (+21/−0) |
 | `docs/v9/` không đổi | `git status docs/v9` | sạch |
 | `docs/v9-cg/` không đổi | `git status docs/v9-cg` | sạch |
 | Số màn và điều hướng không đổi | `SCREEN_SECTIONS` | không đổi |
