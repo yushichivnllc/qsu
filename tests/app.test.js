@@ -404,3 +404,24 @@ test('the gate names every course once and shows its own number', () => {
   assert.deepEqual(numbers.map((m) => m[1]), Object.keys(app.SUBJECTS));
   assert.deepEqual(numbers.map((m) => m[2]), ['01', '02', '03', '04', '05', '06', '07']);
 });
+
+test('the browser builds each flashcard deck with its own subject, so every deck is full', () => {
+  // buildDeck cycles a round through the subject's question types. Called without a subject it falls
+  // back to the union of every course's types, half of which a single course never uses, and the deck
+  // comes up short of the advertised 3.000. The call site in prepareCards must therefore pass both
+  // DECK_SIZE and subjectId; asserting the pure function alone did not catch this.
+  const source = read('app.js');
+  assert.ok(
+    source.includes('buildDeck(await loadBank(subjectId), DECK_SIZE, subjectId)'),
+    'prepareCards must build the deck with DECK_SIZE and subjectId'
+  );
+  assert.ok(!/buildDeck\(await loadBank\(subjectId\)\)/.test(source), 'no deck is built without its subject');
+  // And the property that call site has to guarantee, checked for real on every course.
+  // These are the deck lengths the browser actually produced while the subject was missing.
+  const shortWithoutSubject = { network: 2970, gdqp: 2997, os: 3000, db: 2970, web: 2970, cg: 2970, oss: 2980 };
+  for (const id of Object.keys(app.SUBJECTS)) {
+    const questions = app.parseQuestionBank(read('courses', id, 'ques.md'), id);
+    assert.equal(app.buildDeck(questions, app.DECK_SIZE).length, shortWithoutSubject[id], `${id} without a subject`);
+    assert.equal(app.buildDeck(questions, app.DECK_SIZE, id).length, app.DECK_SIZE, `${id} is full once the subject is passed`);
+  }
+});

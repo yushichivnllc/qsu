@@ -1,0 +1,38 @@
+{
+ "states": 77,
+ "consoleErrors": [],
+ "overflow": [],
+ "axe": [],
+ "contrast": [],
+ "deck": [
+  {
+   "id": "network",
+   "d": "Thẻ 1/3.000"
+  },
+  {
+   "id": "gdqp",
+   "d": "Thẻ 1/3.000"
+  },
+  {
+   "id": "os",
+   "d": "Thẻ 1/3.000"
+  },
+  {
+   "id": "db",
+   "d": "Thẻ 1/3.000"
+  },
+  {
+   "id": "web",
+   "d": "Thẻ 1/3.000"
+  },
+  {
+   "id": "cg",
+   "d": "Thẻ 1/3.000"
+  },
+  {
+   "id": "oss",
+   "d": "Thẻ 1/3.000"
+  }
+ ],
+ "totals": "30.520biến thể câu hỏitừ 1.176 ý kiến thức nền"
+}

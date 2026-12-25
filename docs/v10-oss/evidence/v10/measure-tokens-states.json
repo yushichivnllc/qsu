@@ -1,0 +1,1100 @@
+{
+ "tokens": {
+  "theme": "poster",
+  "rootVars": {},
+  "type": {
+   "16px": 1,
+   "30px": 9,
+   "12px": 12,
+   "19px": 2,
+   "60px": 1,
+   "15px": 8,
+   "72px": 1,
+   "14px": 8,
+   "20px": 14,
+   "13px": 5
+  },
+  "space": {
+   "normal": 540,
+   "12px": 43,
+   "16px": 41,
+   "8px": 59,
+   "120px": 2,
+   "20px": 6,
+   "32px": 2,
+   "1px": 12,
+   "36px": 4,
+   "28px": 4,
+   "69.5938px": 2,
+   "4px": 21,
+   "75.5938px": 1,
+   "48.5938px": 1,
+   "2px": 6,
+   "24px": 2
+  },
+  "weights": {
+   "400": 25,
+   "600": 22,
+   "700": 14
+  },
+  "radii": {},
+  "shadows": {},
+  "small": [],
+  "hs": [
+   {
+    "tag": "H1",
+    "txt": "Bạn muốn ôn môn nào?",
+    "size": "60px"
+   }
+  ],
+  "focusable": 11,
+  "tinyText": [],
+  "vw": 1440,
+  "sw": 1440
+ },
+ "states": {
+  "gate@1440": {
+   "errs": [],
+   "vw": 1440,
+   "sw": 1440,
+   "contrastFails": [],
+   "axe": [],
+   "smallTargets": 0,
+   "headings": [
+    {
+     "tag": "H1",
+     "txt": "Bạn muốn ôn môn nào?",
+     "size": "60px"
+    }
+   ],
+   "focusable": 11,
+   "tinyText": []
+  },
+  "course-oss@1440": {
+   "errs": [],
+   "vw": 1440,
+   "sw": 1440,
+   "contrastFails": [],
+   "axe": [],
+   "smallTargets": 0,
+   "headings": [
+    {
+     "tag": "H1",
+     "txt": "Phần mềm nguồn mở",
+     "size": "62px"
+    },
+    {
+     "tag": "H2",
+     "txt": "01 Chọn cách học",
+     "size": "19px"
+    },
+    {
+     "tag": "H2",
+     "txt": "02 Giới thiệu khóa học",
+     "size": "19px"
+    },
+    {
+     "tag": "H3",
+     "txt": "Bạn sẽ học được",
+     "size": "28px"
+    },
+    {
+     "tag": "H3",
+     "txt": "Nên học thế nào",
+     "size": "28px"
+    },
+    {
+     "tag": "H3",
+     "txt": "Nội dung khóa học",
+     "size": "28px"
+    },
+    {
+     "tag": "H4",
+     "txt": "Khái niệm, lịch sử, giấy phép và cộng đồ",
+     "size": "16px"
+    },
+    {
+     "tag": "H4",
+     "txt": "Giấy phép thành phần, cộng tác và ứng dụ",
+     "size": "16px"
+    }
+   ],
+   "focusable": 23,
+   "tinyText": []
+  },
+  "study-oss@1440": {
+   "errs": [],
+   "vw": 1440,
+   "sw": 1440,
+   "contrastFails": [],
+   "axe": [],
+   "smallTargets": 3,
+   "headings": [
+    {
+     "tag": "H1",
+     "txt": "Khái niệm phần mềm nguồn mở",
+     "size": "44px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Phần mềm nguồn mở",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Phần mềm tự do",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Phần mềm thương mại",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Phần mềm miễn phí (freeware)",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Mã nguồn và mã máy",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Bản quyền tác giả với phần mềm",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Giấy phép",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Bốn quyền tự do của FSF",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Định nghĩa nguồn mở (OSD)",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Phần mềm nguồn đóng",
+     "size": "20px"
+    }
+   ],
+   "focusable": 27,
+   "tinyText": []
+  },
+  "cards-oss@1440": {
+   "errs": [],
+   "vw": 1440,
+   "sw": 1440,
+   "contrastFails": [],
+   "axe": [],
+   "smallTargets": 0,
+   "headings": [
+    {
+     "tag": "H1",
+     "txt": "Lật thẻ, tự nhớ.",
+     "size": "44px"
+    }
+   ],
+   "focusable": 19,
+   "tinyText": []
+  },
+  "setup-oss@1440": {
+   "errs": [],
+   "vw": 1440,
+   "sw": 1440,
+   "contrastFails": [],
+   "axe": [],
+   "smallTargets": 0,
+   "headings": [
+    {
+     "tag": "H1",
+     "txt": "Tạo lượt trắc nghiệm.",
+     "size": "52px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Chọn một chủ đề",
+     "size": "24px"
+    }
+   ],
+   "focusable": 30,
+   "tinyText": []
+  },
+  "quiz-oss@1440": {
+   "errs": [],
+   "vw": 1440,
+   "sw": 1440,
+   "contrastFails": [],
+   "axe": [],
+   "smallTargets": 0,
+   "headings": [
+    {
+     "tag": "H1",
+     "txt": "Một lượt ôn Phần mềm nguồn mở",
+     "size": "44px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Đọc tình huống: Một trường lưu bài giảng",
+     "size": "24px"
+    }
+   ],
+   "focusable": 8,
+   "tinyText": []
+  },
+  "gate@1024": {
+   "errs": [],
+   "vw": 1024,
+   "sw": 1024,
+   "contrastFails": [],
+   "axe": [],
+   "smallTargets": 0,
+   "headings": [
+    {
+     "tag": "H1",
+     "txt": "Bạn muốn ôn môn nào?",
+     "size": "43.008px"
+    }
+   ],
+   "focusable": 11,
+   "tinyText": []
+  },
+  "course-oss@1024": {
+   "errs": [],
+   "vw": 1024,
+   "sw": 1024,
+   "contrastFails": [],
+   "axe": [],
+   "smallTargets": 0,
+   "headings": [
+    {
+     "tag": "H1",
+     "txt": "Phần mềm nguồn mở",
+     "size": "45.056px"
+    },
+    {
+     "tag": "H2",
+     "txt": "01 Chọn cách học",
+     "size": "19px"
+    },
+    {
+     "tag": "H2",
+     "txt": "02 Giới thiệu khóa học",
+     "size": "19px"
+    },
+    {
+     "tag": "H3",
+     "txt": "Bạn sẽ học được",
+     "size": "28px"
+    },
+    {
+     "tag": "H3",
+     "txt": "Nên học thế nào",
+     "size": "28px"
+    },
+    {
+     "tag": "H3",
+     "txt": "Nội dung khóa học",
+     "size": "28px"
+    },
+    {
+     "tag": "H4",
+     "txt": "Khái niệm, lịch sử, giấy phép và cộng đồ",
+     "size": "16px"
+    },
+    {
+     "tag": "H4",
+     "txt": "Giấy phép thành phần, cộng tác và ứng dụ",
+     "size": "16px"
+    }
+   ],
+   "focusable": 23,
+   "tinyText": []
+  },
+  "study-oss@1024": {
+   "errs": [],
+   "vw": 1024,
+   "sw": 1024,
+   "contrastFails": [],
+   "axe": [],
+   "smallTargets": 3,
+   "headings": [
+    {
+     "tag": "H1",
+     "txt": "Khái niệm phần mềm nguồn mở",
+     "size": "36.864px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Phần mềm nguồn mở",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Phần mềm tự do",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Phần mềm thương mại",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Phần mềm miễn phí (freeware)",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Mã nguồn và mã máy",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Bản quyền tác giả với phần mềm",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Giấy phép",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Bốn quyền tự do của FSF",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Định nghĩa nguồn mở (OSD)",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Phần mềm nguồn đóng",
+     "size": "20px"
+    }
+   ],
+   "focusable": 27,
+   "tinyText": []
+  },
+  "cards-oss@1024": {
+   "errs": [],
+   "vw": 1024,
+   "sw": 1024,
+   "contrastFails": [],
+   "axe": [],
+   "smallTargets": 0,
+   "headings": [
+    {
+     "tag": "H1",
+     "txt": "Lật thẻ, tự nhớ.",
+     "size": "36.864px"
+    }
+   ],
+   "focusable": 19,
+   "tinyText": []
+  },
+  "setup-oss@1024": {
+   "errs": [],
+   "vw": 1024,
+   "sw": 1024,
+   "contrastFails": [],
+   "axe": [],
+   "smallTargets": 0,
+   "headings": [
+    {
+     "tag": "H1",
+     "txt": "Tạo lượt trắc nghiệm.",
+     "size": "47.104px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Chọn một chủ đề",
+     "size": "24px"
+    }
+   ],
+   "focusable": 30,
+   "tinyText": []
+  },
+  "quiz-oss@1024": {
+   "errs": [],
+   "vw": 1024,
+   "sw": 1024,
+   "contrastFails": [],
+   "axe": [],
+   "smallTargets": 0,
+   "headings": [
+    {
+     "tag": "H1",
+     "txt": "Một lượt ôn Phần mềm nguồn mở",
+     "size": "40.96px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Chọn câu trả lời đúng cho câu hỏi sau: H",
+     "size": "22.528px"
+    }
+   ],
+   "focusable": 8,
+   "tinyText": []
+  },
+  "gate@768": {
+   "errs": [],
+   "vw": 768,
+   "sw": 768,
+   "contrastFails": [],
+   "axe": [],
+   "smallTargets": 0,
+   "headings": [
+    {
+     "tag": "H1",
+     "txt": "Bạn muốn ôn môn nào?",
+     "size": "38px"
+    }
+   ],
+   "focusable": 11,
+   "tinyText": []
+  },
+  "course-oss@768": {
+   "errs": [],
+   "vw": 768,
+   "sw": 768,
+   "contrastFails": [],
+   "axe": [],
+   "smallTargets": 0,
+   "headings": [
+    {
+     "tag": "H1",
+     "txt": "Phần mềm nguồn mở",
+     "size": "38px"
+    },
+    {
+     "tag": "H2",
+     "txt": "01 Chọn cách học",
+     "size": "19px"
+    },
+    {
+     "tag": "H2",
+     "txt": "02 Giới thiệu khóa học",
+     "size": "19px"
+    },
+    {
+     "tag": "H3",
+     "txt": "Bạn sẽ học được",
+     "size": "28px"
+    },
+    {
+     "tag": "H3",
+     "txt": "Nên học thế nào",
+     "size": "28px"
+    },
+    {
+     "tag": "H3",
+     "txt": "Nội dung khóa học",
+     "size": "28px"
+    },
+    {
+     "tag": "H4",
+     "txt": "Khái niệm, lịch sử, giấy phép và cộng đồ",
+     "size": "16px"
+    },
+    {
+     "tag": "H4",
+     "txt": "Giấy phép thành phần, cộng tác và ứng dụ",
+     "size": "16px"
+    }
+   ],
+   "focusable": 20,
+   "tinyText": []
+  },
+  "study-oss@768": {
+   "errs": [],
+   "vw": 768,
+   "sw": 768,
+   "contrastFails": [],
+   "axe": [],
+   "smallTargets": 3,
+   "headings": [
+    {
+     "tag": "H1",
+     "txt": "Khái niệm phần mềm nguồn mở",
+     "size": "30px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Phần mềm nguồn mở",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Phần mềm tự do",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Phần mềm thương mại",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Phần mềm miễn phí (freeware)",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Mã nguồn và mã máy",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Bản quyền tác giả với phần mềm",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Giấy phép",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Bốn quyền tự do của FSF",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Định nghĩa nguồn mở (OSD)",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Phần mềm nguồn đóng",
+     "size": "20px"
+    }
+   ],
+   "focusable": 15,
+   "tinyText": []
+  },
+  "cards-oss@768": {
+   "errs": [],
+   "vw": 768,
+   "sw": 768,
+   "contrastFails": [],
+   "axe": [],
+   "smallTargets": 0,
+   "headings": [
+    {
+     "tag": "H1",
+     "txt": "Lật thẻ, tự nhớ.",
+     "size": "30px"
+    }
+   ],
+   "focusable": 16,
+   "tinyText": []
+  },
+  "setup-oss@768": {
+   "errs": [],
+   "vw": 768,
+   "sw": 768,
+   "contrastFails": [],
+   "axe": [],
+   "smallTargets": 0,
+   "headings": [
+    {
+     "tag": "H1",
+     "txt": "Tạo lượt trắc nghiệm.",
+     "size": "36px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Chọn một chủ đề",
+     "size": "24px"
+    }
+   ],
+   "focusable": 27,
+   "tinyText": []
+  },
+  "quiz-oss@768": {
+   "errs": [],
+   "vw": 768,
+   "sw": 768,
+   "contrastFails": [],
+   "axe": [],
+   "smallTargets": 0,
+   "headings": [
+    {
+     "tag": "H1",
+     "txt": "Một lượt ôn Phần mềm nguồn mở",
+     "size": "30.72px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Với tình huống sau: Một dự án lớn có ban",
+     "size": "19px"
+    }
+   ],
+   "focusable": 8,
+   "tinyText": []
+  },
+  "gate@390": {
+   "errs": [],
+   "vw": 390,
+   "sw": 390,
+   "contrastFails": [],
+   "axe": [],
+   "smallTargets": 0,
+   "headings": [
+    {
+     "tag": "H1",
+     "txt": "Bạn muốn ôn môn nào?",
+     "size": "38px"
+    }
+   ],
+   "focusable": 11,
+   "tinyText": [
+    {
+     "t": "Vào khóa học →",
+     "size": "0px"
+    },
+    {
+     "t": "Vào khóa học →",
+     "size": "0px"
+    },
+    {
+     "t": "Vào khóa học →",
+     "size": "0px"
+    },
+    {
+     "t": "Vào khóa học →",
+     "size": "0px"
+    },
+    {
+     "t": "Vào khóa học →",
+     "size": "0px"
+    },
+    {
+     "t": "Vào khóa học →",
+     "size": "0px"
+    },
+    {
+     "t": "Vào khóa học →",
+     "size": "0px"
+    }
+   ]
+  },
+  "course-oss@390": {
+   "errs": [],
+   "vw": 390,
+   "sw": 390,
+   "contrastFails": [],
+   "axe": [],
+   "smallTargets": 0,
+   "headings": [
+    {
+     "tag": "H1",
+     "txt": "Phần mềm nguồn mở",
+     "size": "38px"
+    },
+    {
+     "tag": "H2",
+     "txt": "01 Chọn cách học",
+     "size": "19px"
+    },
+    {
+     "tag": "H2",
+     "txt": "02 Giới thiệu khóa học",
+     "size": "19px"
+    },
+    {
+     "tag": "H3",
+     "txt": "Bạn sẽ học được",
+     "size": "28px"
+    },
+    {
+     "tag": "H3",
+     "txt": "Nên học thế nào",
+     "size": "28px"
+    },
+    {
+     "tag": "H3",
+     "txt": "Nội dung khóa học",
+     "size": "28px"
+    },
+    {
+     "tag": "H4",
+     "txt": "Khái niệm, lịch sử, giấy phép và cộng đồ",
+     "size": "16px"
+    },
+    {
+     "tag": "H4",
+     "txt": "Giấy phép thành phần, cộng tác và ứng dụ",
+     "size": "16px"
+    }
+   ],
+   "focusable": 19,
+   "tinyText": []
+  },
+  "study-oss@390": {
+   "errs": [],
+   "vw": 390,
+   "sw": 390,
+   "contrastFails": [],
+   "axe": [],
+   "smallTargets": 3,
+   "headings": [
+    {
+     "tag": "H1",
+     "txt": "Khái niệm phần mềm nguồn mở",
+     "size": "30px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Phần mềm nguồn mở",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Phần mềm tự do",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Phần mềm thương mại",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Phần mềm miễn phí (freeware)",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Mã nguồn và mã máy",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Bản quyền tác giả với phần mềm",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Giấy phép",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Bốn quyền tự do của FSF",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Định nghĩa nguồn mở (OSD)",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Phần mềm nguồn đóng",
+     "size": "20px"
+    }
+   ],
+   "focusable": 14,
+   "tinyText": []
+  },
+  "cards-oss@390": {
+   "errs": [],
+   "vw": 390,
+   "sw": 390,
+   "contrastFails": [],
+   "axe": [],
+   "smallTargets": 0,
+   "headings": [
+    {
+     "tag": "H1",
+     "txt": "Lật thẻ, tự nhớ.",
+     "size": "30px"
+    }
+   ],
+   "focusable": 15,
+   "tinyText": []
+  },
+  "setup-oss@390": {
+   "errs": [],
+   "vw": 390,
+   "sw": 390,
+   "contrastFails": [],
+   "axe": [],
+   "smallTargets": 0,
+   "headings": [
+    {
+     "tag": "H1",
+     "txt": "Tạo lượt trắc nghiệm.",
+     "size": "36px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Chọn một chủ đề",
+     "size": "24px"
+    }
+   ],
+   "focusable": 26,
+   "tinyText": []
+  },
+  "quiz-oss@390": {
+   "errs": [],
+   "vw": 390,
+   "sw": 390,
+   "contrastFails": [],
+   "axe": [],
+   "smallTargets": 0,
+   "headings": [
+    {
+     "tag": "H1",
+     "txt": "Một lượt ôn Phần mềm nguồn mở",
+     "size": "30px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Phát biểu nào dưới đây nói đúng nội dung",
+     "size": "19px"
+    }
+   ],
+   "focusable": 8,
+   "tinyText": []
+  },
+  "gate@320": {
+   "errs": [],
+   "vw": 320,
+   "sw": 320,
+   "contrastFails": [],
+   "axe": [],
+   "smallTargets": 0,
+   "headings": [
+    {
+     "tag": "H1",
+     "txt": "Bạn muốn ôn môn nào?",
+     "size": "38px"
+    }
+   ],
+   "focusable": 11,
+   "tinyText": [
+    {
+     "t": "Vào khóa học →",
+     "size": "0px"
+    },
+    {
+     "t": "Vào khóa học →",
+     "size": "0px"
+    },
+    {
+     "t": "Vào khóa học →",
+     "size": "0px"
+    },
+    {
+     "t": "Vào khóa học →",
+     "size": "0px"
+    },
+    {
+     "t": "Vào khóa học →",
+     "size": "0px"
+    },
+    {
+     "t": "Vào khóa học →",
+     "size": "0px"
+    },
+    {
+     "t": "Vào khóa học →",
+     "size": "0px"
+    }
+   ]
+  },
+  "course-oss@320": {
+   "errs": [],
+   "vw": 320,
+   "sw": 320,
+   "contrastFails": [],
+   "axe": [],
+   "smallTargets": 0,
+   "headings": [
+    {
+     "tag": "H1",
+     "txt": "Phần mềm nguồn mở",
+     "size": "38px"
+    },
+    {
+     "tag": "H2",
+     "txt": "01 Chọn cách học",
+     "size": "19px"
+    },
+    {
+     "tag": "H2",
+     "txt": "02 Giới thiệu khóa học",
+     "size": "19px"
+    },
+    {
+     "tag": "H3",
+     "txt": "Bạn sẽ học được",
+     "size": "28px"
+    },
+    {
+     "tag": "H3",
+     "txt": "Nên học thế nào",
+     "size": "28px"
+    },
+    {
+     "tag": "H3",
+     "txt": "Nội dung khóa học",
+     "size": "28px"
+    },
+    {
+     "tag": "H4",
+     "txt": "Khái niệm, lịch sử, giấy phép và cộng đồ",
+     "size": "16px"
+    },
+    {
+     "tag": "H4",
+     "txt": "Giấy phép thành phần, cộng tác và ứng dụ",
+     "size": "16px"
+    }
+   ],
+   "focusable": 19,
+   "tinyText": []
+  },
+  "study-oss@320": {
+   "errs": [],
+   "vw": 320,
+   "sw": 320,
+   "contrastFails": [],
+   "axe": [],
+   "smallTargets": 3,
+   "headings": [
+    {
+     "tag": "H1",
+     "txt": "Khái niệm phần mềm nguồn mở",
+     "size": "30px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Phần mềm nguồn mở",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Phần mềm tự do",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Phần mềm thương mại",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Phần mềm miễn phí (freeware)",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Mã nguồn và mã máy",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Bản quyền tác giả với phần mềm",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Giấy phép",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Bốn quyền tự do của FSF",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Định nghĩa nguồn mở (OSD)",
+     "size": "20px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Phần mềm nguồn đóng",
+     "size": "20px"
+    }
+   ],
+   "focusable": 14,
+   "tinyText": []
+  },
+  "cards-oss@320": {
+   "errs": [],
+   "vw": 320,
+   "sw": 320,
+   "contrastFails": [],
+   "axe": [],
+   "smallTargets": 0,
+   "headings": [
+    {
+     "tag": "H1",
+     "txt": "Lật thẻ, tự nhớ.",
+     "size": "30px"
+    }
+   ],
+   "focusable": 15,
+   "tinyText": []
+  },
+  "setup-oss@320": {
+   "errs": [],
+   "vw": 320,
+   "sw": 320,
+   "contrastFails": [],
+   "axe": [],
+   "smallTargets": 0,
+   "headings": [
+    {
+     "tag": "H1",
+     "txt": "Tạo lượt trắc nghiệm.",
+     "size": "36px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Chọn một chủ đề",
+     "size": "24px"
+    }
+   ],
+   "focusable": 26,
+   "tinyText": []
+  },
+  "quiz-oss@320": {
+   "errs": [],
+   "vw": 320,
+   "sw": 320,
+   "contrastFails": [],
+   "axe": [],
+   "smallTargets": 0,
+   "headings": [
+    {
+     "tag": "H1",
+     "txt": "Một lượt ôn Phần mềm nguồn mở",
+     "size": "30px"
+    },
+    {
+     "tag": "H2",
+     "txt": "Tình huống: Một nhóm cần chọn nơi đặt kh",
+     "size": "19px"
+    }
+   ],
+   "focusable": 8,
+   "tinyText": []
+  }
+ }
+}

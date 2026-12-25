@@ -1,0 +1,310 @@
+{
+ "tab-gate@1440": [
+  {
+   "tag": "A",
+   "txt": "Bỏ qua điều hướng",
+   "outline": "3px solid rgb(180, 125, 255)",
+   "visible": true,
+   "w": 179,
+   "h": 50
+  },
+  {
+   "tag": "A",
+   "txt": "ÔN PHÒNGHỌC VUI · NHỚ DAI",
+   "outline": "3px solid rgb(180, 125, 255)",
+   "visible": true,
+   "w": 168,
+   "h": 47
+  },
+  {
+   "tag": "BUTTON",
+   "txt": "Môn 01\n            Mạng má",
+   "outline": "3px solid rgb(180, 125, 255)",
+   "visible": true,
+   "w": 179,
+   "h": 498
+  },
+  {
+   "tag": "BUTTON",
+   "txt": "Môn 02\n            Giáo dụ",
+   "outline": "3px solid rgb(180, 125, 255)",
+   "visible": true,
+   "w": 179,
+   "h": 498
+  },
+  {
+   "tag": "BUTTON",
+   "txt": "Môn 03\n            Nguyên ",
+   "outline": "3px solid rgb(180, 125, 255)",
+   "visible": true,
+   "w": 179,
+   "h": 498
+  },
+  {
+   "tag": "BUTTON",
+   "txt": "Môn 04\n            Cơ sở d",
+   "outline": "3px solid rgb(180, 125, 255)",
+   "visible": true,
+   "w": 179,
+   "h": 498
+  },
+  {
+   "tag": "BUTTON",
+   "txt": "Môn 05\n            Cơ sở l",
+   "outline": "3px solid rgb(180, 125, 255)",
+   "visible": true,
+   "w": 179,
+   "h": 498
+  },
+  {
+   "tag": "BUTTON",
+   "txt": "Môn 06\n            Đồ họa ",
+   "outline": "3px solid rgb(180, 125, 255)",
+   "visible": true,
+   "w": 179,
+   "h": 450
+  },
+  {
+   "tag": "BUTTON",
+   "txt": "Môn 07\n            Phần mề",
+   "outline": "3px solid rgb(180, 125, 255)",
+   "visible": true,
+   "w": 179,
+   "h": 450
+  },
+  {
+   "tag": "A",
+   "txt": "ÔN PHÒNGHỌC VUI · NHỚ DAI",
+   "outline": "3px solid rgb(180, 125, 255)",
+   "visible": true,
+   "w": 168,
+   "h": 47
+  },
+  {
+   "tag": "A",
+   "txt": "Lên đầu trang ↑",
+   "outline": "3px solid rgb(180, 125, 255)",
+   "visible": true,
+   "w": 102,
+   "h": 44
+  },
+  {
+   "tag": "A",
+   "txt": "Bỏ qua điều hướng",
+   "outline": "3px solid rgb(180, 125, 255)",
+   "visible": true,
+   "w": 179,
+   "h": 50
+  },
+  {
+   "tag": "A",
+   "txt": "ÔN PHÒNGHỌC VUI · NHỚ DAI",
+   "outline": "3px solid rgb(180, 125, 255)",
+   "visible": true,
+   "w": 168,
+   "h": 47
+  },
+  {
+   "tag": "BUTTON",
+   "txt": "Môn 01\n            Mạng má",
+   "outline": "3px solid rgb(180, 125, 255)",
+   "visible": true,
+   "w": 179,
+   "h": 498
+  },
+  {
+   "tag": "BUTTON",
+   "txt": "Môn 02\n            Giáo dụ",
+   "outline": "3px solid rgb(180, 125, 255)",
+   "visible": true,
+   "w": 179,
+   "h": 498
+  }
+ ],
+ "tab-gate@390": [
+  {
+   "tag": "A",
+   "txt": "Bỏ qua điều hướng",
+   "outline": "3px solid rgb(180, 125, 255)",
+   "visible": true,
+   "w": 179,
+   "h": 50
+  },
+  {
+   "tag": "A",
+   "txt": "ÔN PHÒNGHỌC VUI · NHỚ DAI",
+   "outline": "3px solid rgb(180, 125, 255)",
+   "visible": true,
+   "w": 168,
+   "h": 47
+  },
+  {
+   "tag": "BUTTON",
+   "txt": "Môn 01\n            Mạng má",
+   "outline": "3px solid rgb(180, 125, 255)",
+   "visible": true,
+   "w": 364,
+   "h": 111
+  },
+  {
+   "tag": "BUTTON",
+   "txt": "Môn 02\n            Giáo dụ",
+   "outline": "3px solid rgb(180, 125, 255)",
+   "visible": true,
+   "w": 364,
+   "h": 155
+  },
+  {
+   "tag": "BUTTON",
+   "txt": "Môn 03\n            Nguyên ",
+   "outline": "3px solid rgb(180, 125, 255)",
+   "visible": true,
+   "w": 364,
+   "h": 133
+  },
+  {
+   "tag": "BUTTON",
+   "txt": "Môn 04\n            Cơ sở d",
+   "outline": "3px solid rgb(180, 125, 255)",
+   "visible": true,
+   "w": 364,
+   "h": 111
+  },
+  {
+   "tag": "BUTTON",
+   "txt": "Môn 05\n            Cơ sở l",
+   "outline": "3px solid rgb(180, 125, 255)",
+   "visible": true,
+   "w": 364,
+   "h": 111
+  },
+  {
+   "tag": "BUTTON",
+   "txt": "Môn 06\n            Đồ họa ",
+   "outline": "3px solid rgb(180, 125, 255)",
+   "visible": true,
+   "w": 364,
+   "h": 111
+  },
+  {
+   "tag": "BUTTON",
+   "txt": "Môn 07\n            Phần mề",
+   "outline": "3px solid rgb(180, 125, 255)",
+   "visible": true,
+   "w": 364,
+   "h": 111
+  },
+  {
+   "tag": "A",
+   "txt": "ÔN PHÒNGHỌC VUI · NHỚ DAI",
+   "outline": "3px solid rgb(180, 125, 255)",
+   "visible": true,
+   "w": 168,
+   "h": 47
+  },
+  {
+   "tag": "A",
+   "txt": "Lên đầu trang ↑",
+   "outline": "3px solid rgb(180, 125, 255)",
+   "visible": true,
+   "w": 102,
+   "h": 44
+  },
+  {
+   "tag": "A",
+   "txt": "Bỏ qua điều hướng",
+   "outline": "3px solid rgb(180, 125, 255)",
+   "visible": true,
+   "w": 179,
+   "h": 50
+  },
+  {
+   "tag": "A",
+   "txt": "ÔN PHÒNGHỌC VUI · NHỚ DAI",
+   "outline": "3px solid rgb(180, 125, 255)",
+   "visible": true,
+   "w": 168,
+   "h": 47
+  },
+  {
+   "tag": "BUTTON",
+   "txt": "Môn 01\n            Mạng má",
+   "outline": "3px solid rgb(180, 125, 255)",
+   "visible": true,
+   "w": 364,
+   "h": 111
+  },
+  {
+   "tag": "BUTTON",
+   "txt": "Môn 02\n            Giáo dụ",
+   "outline": "3px solid rgb(180, 125, 255)",
+   "visible": true,
+   "w": 364,
+   "h": 155
+  }
+ ],
+ "journey-quiz@1440": {
+  "setupClicks": 4,
+  "answersClicks": 30,
+  "totalClicks": 35,
+  "first": {
+   "q": "Với tình huống sau: Một thư viện miễn phí gặp lỗi ",
+   "opts": 4
+  },
+  "result": {
+   "screen": [
+    "quiz"
+   ]
+  },
+  "errs": []
+ },
+ "journey-quiz@390": {
+  "setupClicks": 4,
+  "answersClicks": 30,
+  "totalClicks": 35,
+  "first": {
+   "q": "Áp dụng vào tình huống: Một trang web cho tải chươ",
+   "opts": 4
+  },
+  "result": {
+   "screen": [
+    "quiz"
+   ]
+  },
+  "errs": []
+ },
+ "journey-study@1440": {
+  "steps": 2,
+  "screen": [
+   "study"
+  ],
+  "topics": 10,
+  "anchors": 10,
+  "firstText": 5774,
+  "errs": []
+ },
+ "journey-study@390": {
+  "steps": 2,
+  "screen": [
+   "study"
+  ],
+  "topics": 10,
+  "anchors": 10,
+  "firstText": 5774,
+  "errs": []
+ },
+ "journey-cards@1440": {
+  "clicksToFirstCard": 2,
+  "clicksToReveal": 3,
+  "front": "",
+  "back": "Đáp án\n            Tự động thuộc về tác giả, mặc định cấm sa",
+  "errs": []
+ },
+ "journey-cards@390": {
+  "clicksToFirstCard": 2,
+  "clicksToReveal": 3,
+  "front": "",
+  "back": "Đáp án\n            Tự động thuộc về tác giả, mặc định cấm sa",
+  "errs": []
+ }
+}

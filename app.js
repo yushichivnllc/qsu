@@ -1271,7 +1271,8 @@ async function prepareCards() {
   if (!deckCache.has(subjectId)) {
     setModeStatus('cards', `Đang tạo bộ ${formatNumber(DECK_SIZE)} thẻ…`);
     try {
-      deckCache.set(subjectId, buildDeck(await loadBank(subjectId)));
+      // The subject decides the question types a round cycles through; without it the deck comes up short.
+      deckCache.set(subjectId, buildDeck(await loadBank(subjectId), DECK_SIZE, subjectId));
     } catch (error) {
       console.error(error);
       if (activeSubject === subjectId) setModeStatus('cards', `${error.message} Hãy kiểm tra kết nối rồi thử lại.`, true);

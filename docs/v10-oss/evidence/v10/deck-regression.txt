@@ -1,0 +1,49 @@
+# Hồi quy bộ thẻ do PR #38 gây ra — đo, nguyên nhân, cách sửa
+
+Ngày đo: 2026-12-25. Nhánh arena/fd3e9591-qsu.
+So sánh: 6c8fdc4 (trước PR #38) với 67b5901 (sau PR #38) và với bản đã sửa.
+
+## 1. Đo trên trình duyệt, bảy môn
+
+| Môn | 6c8fdc4 (trước #38) | 67b5901 (sau #38) | sau khi sửa |
+|---|---|---|---|
+| network | Thẻ 1/3.000 · Vòng 1/30 | Thẻ 1/2.970 · Vòng 1/60 | Thẻ 1/3.000 · Vòng 1/30 |
+| gdqp | Thẻ 1/3.000 · Vòng 1/7 | Thẻ 1/2.997 · Vòng 1/19 | Thẻ 1/3.000 · Vòng 1/7 |
+| os | Thẻ 1/3.000 · Vòng 1/15 | Thẻ 1/3.000 · Vòng 1/32 | Thẻ 1/3.000 · Vòng 1/15 |
+| db | Thẻ 1/3.000 · Vòng 1/30 | Thẻ 1/2.970 · Vòng 1/60 | Thẻ 1/3.000 · Vòng 1/30 |
+| web | Thẻ 1/3.000 · Vòng 1/30 | Thẻ 1/2.970 · Vòng 1/60 | Thẻ 1/3.000 · Vòng 1/30 |
+| cg | Thẻ 1/3.000 · Vòng 1/30 | Thẻ 1/2.970 · Vòng 1/60 | Thẻ 1/3.000 · Vòng 1/30 |
+| oss | (chưa có) | Thẻ 1/2.980 · Vòng 1/60 | Thẻ 1/3.000 · Vòng 1/30 |
+
+## 2. Nguyên nhân
+
+`app.js:1274` gọi `buildDeck(await loadBank(subjectId))` — thiếu đối số thứ ba.
+`buildDeck` nay có tham số `subjectId = null`; khi thiếu, nó dùng `ALL_QUESTION_TYPES` (10 dạng) thay vì 5 dạng của chính môn đó.
+Một môn chỉ dùng 5 trong 10 dạng, nên một nửa số ô của mỗi vòng trả về `undefined` và bị bỏ qua.
+
+Độ dài bộ thẻ khi gọi thiếu môn, đo bằng Node:
+
+```
+network 100 ý nền · không môn 2970 · có môn 3000
+gdqp    476 ý nền · không môn 2997 · có môn 3000
+os      200 ý nền · không môn 3000 · có môn 3000
+db      100 ý nền · không môn 2970 · có môn 3000
+web     100 ý nền · không môn 2970 · có môn 3000
+cg      100 ý nền · không môn 2970 · có môn 3000
+oss     100 ý nền · không môn 2980 · có môn 3000
+```
+
+## 3. Vì sao kiểm thử cũ không bắt được
+
+`tests/app.test.js` kiểm `buildDeck(questions, DECK_SIZE, id)` — CÓ truyền môn — nên luôn ra 3.000.
+Đường đi trong trình duyệt lại gọi KHÔNG truyền môn. Kiểm thử xanh, sản phẩm sai.
+
+## 4. Cách sửa đã áp dụng
+
+```diff
+-      deckCache.set(subjectId, buildDeck(await loadBank(subjectId)));
++      // The subject decides the question types a round cycles through; without it the deck comes up short.
++      deckCache.set(subjectId, buildDeck(await loadBank(subjectId), DECK_SIZE, subjectId));
+```
+
+Kèm kiểm thử mới số 30 trong `tests/app.test.js`. Kiểm thử này ĐỎ khi hoàn nguyên bản sửa (29 đạt / 1 hỏng) và XANH khi có bản sửa (30/30).

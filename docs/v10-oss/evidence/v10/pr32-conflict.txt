@@ -1,0 +1,20 @@
+# PR #32 xung đột với main hiện tại — dựng lại được
+
+Ngày đo: 2026-12-25, nhánh arena/fd3e9591-qsu, gốc 67b5901.
+
+Cách làm: `git archive HEAD | tar -x -C /tmp/pr32`, rồi thay đúng một dòng index.html mà PR #32 đề nghị:
+
+```diff
+-          <p><b>30.520</b><span>biến thể câu hỏi</span><small>từ 1.176 ý kiến thức nền</small></p>
++          <p><b>18.520</b><span>biến thể câu hỏi</span><small>từ 776 ý kiến thức nền</small></p>
+```
+
+Kết quả `node --test tests/app.test.js`:
+
+```
+not ok 22 - the course gate shows the totals derived from every course
+# pass 28
+# fail 1
+```
+
+Kết luận: merge PR #32 vào main hôm nay sẽ làm hỏng kiểm thử số 22 và đẩy tổng sai 18.520/776 lên trang chủ thay vì 30.520/1.176. Phần kiểm thử mà PR #32 thêm vào cũng đã có sẵn trên main dưới tên khác.
