@@ -1,4 +1,4 @@
-"""Đo khả năng đoán đúng mà không cần kiến thức, cho cả sáu môn. Đoán bừa là 25%."""
+"""Đo khả năng đoán đúng mà không cần kiến thức, cho cả bảy môn. Đoán bừa là 25%."""
 import collections
 from pathlib import Path
 
@@ -18,7 +18,7 @@ def solver(question):
     return expected(None, question)
 
 
-for subject in ("network", "gdqp", "os", "db", "web", "cg"):
+for subject in ("network", "gdqp", "os", "db", "web", "cg", "oss"):
     questions = audit["parse"](f"courses/{subject}/ques.md")
     total = len(questions)
     keys = collections.Counter(q["correct"] for q in questions)

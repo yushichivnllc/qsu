@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Roll back the commit that added a course (Web, Computer Graphics) without switching branches.
+# Roll back the commit that added a course (Web, Computer Graphics, Open Source Software) without switching branches.
 # Default: dry-run. Apply only after committing all intended work and running in a clean tree.
 set -euo pipefail
 
@@ -47,6 +47,9 @@ run_checks() {
     fi
     if [[ -f scripts/build_cg_question_bank.py ]]; then
       python3 scripts/build_cg_question_bank.py --check
+    fi
+    if [[ -f scripts/build_oss_question_bank.py ]]; then
+      python3 scripts/build_oss_question_bank.py --check
     fi
   )
 }

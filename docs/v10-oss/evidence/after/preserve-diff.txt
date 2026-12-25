@@ -1,0 +1,64 @@
+# Kiểm bảo toàn: màn cũ trên 6c8fdc4 so với nhánh hiện tại
+
+Chụp cây phần tử (đường dẫn + x, y, rộng, cao, màu chữ, màu nền, cỡ chữ, độ đậm, màu viền, độ dày viền, bo góc)
+trên 12 màn × 3 bề rộng (1440×900, 768×1024, 390×844), bỏ qua mọi nút có đường dẫn khớp `-os(s)?(-|$|\.)`.
+
+- Tổng số trạng thái phần tử đem so: **18429** (12 màn × 3 bề rộng).
+- Số trạng thái khác: **119**, số nút thêm/bớt: **0**.
+
+| Màn | Số trạng thái khác |
+|---|---|
+| cards-web-1440 | 0 |
+| cards-web-390 | 0 |
+| cards-web-768 | 0 |
+| course-cg-1440 | 0 |
+| course-cg-390 | 0 |
+| course-cg-768 | 0 |
+| course-db-1440 | 0 |
+| course-db-390 | 0 |
+| course-db-768 | 0 |
+| course-gdqp-1440 | 0 |
+| course-gdqp-390 | 0 |
+| course-gdqp-768 | 0 |
+| course-network-1440 | 0 |
+| course-network-390 | 0 |
+| course-network-768 | 0 |
+| course-os-1440 | 0 |
+| course-os-390 | 0 |
+| course-os-768 | 0 |
+| course-web-1440 | 0 |
+| course-web-390 | 0 |
+| course-web-768 | 0 |
+| gate-1440 | 0 |
+| gate-390 | 27 |
+| gate-768 | 27 |
+| quiz-db-1440 | 16 |
+| quiz-db-390 | 23 |
+| quiz-db-768 | 26 |
+| setup-cg-1440 | 0 |
+| setup-cg-390 | 0 |
+| setup-cg-768 | 0 |
+| study-network-1440 | 0 |
+| study-network-390 | 0 |
+| study-network-768 | 0 |
+
+Trường nào khác (chỉ số 0–10 ở trên):
+
+| Trường | Số lần khác |
+|---|---|
+| x | 3 |
+| y | 87 |
+| rộng | 8 |
+| cao | 23 |
+
+## Đối chứng: cùng một cây, chạy hai lần
+
+Chạy lại đúng cây `6c8fdc4` thêm một lần nữa rồi so với lần đầu: **69/18429** trạng thái khác,
+chỉ ở quiz-db-1440, quiz-db-390, quiz-db-768 — đề trắc nghiệm lấy ngẫu nhiên nên chữ dài ngắn khác nhau.
+Vì vậy khác biệt ở màn trắc nghiệm không phải do nhánh này.
+
+## Kết luận
+
+- Cổng chọn môn ở 1440: **0 khác biệt trên 541 phần tử**. Bố cục, màu, chữ, viền giữ nguyên.
+- Sáu màn giới thiệu môn, màn Học, màn Flashcard, màn chọn cách làm: **0 khác biệt**.
+- Cổng ở 390 và 768: chỉ `y` và `cao` khác, do thẻ môn thứ bảy thêm một dòng; không có màu, cỡ chữ, viền hay bo góc nào đổi.

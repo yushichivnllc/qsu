@@ -1,0 +1,29 @@
+# Đo độc lập trên courses/oss/ques.md đã ghi
+
+Đếm trực tiếp trong tệp đã commit, không lấy số do trình sinh tự báo.
+
+| Nhóm câu | Số câu | Đáp án là phương án dài nhất duy nhất | Tỉ lệ |
+|---|---|---|---|
+| Định nghĩa | 600 | 150 | 25.0% |
+| Tình huống | 600 | 142 | 23.7% |
+| Chọn giấy phép | 600 | 138 | 23.0% |
+| So sánh | 600 | 150 | 25.0% |
+| Vận dụng | 600 | 150 | 25.0% |
+| **Tổng** | **3000** | **730** | **24.3%** |
+
+## So với sáu ngân hàng còn lại (scripts/answer_leak.py của repo)
+
+| Môn | Đoán được | Dài nhất | Lộ nhãn |
+|---|---|---|---|
+| network | 59,5% | 52,0% | 16,7% |
+| gdqp | 61,3% | 24,9% | 19,4% |
+| os | 60,0% | 48,4% | 16,9% |
+| db | 59,4% | 58,4% | 16,7% |
+| web | 64,9% | 56,3% | 16,7% |
+| cg | 31,5% | 24,0% | 0,0% |
+| **oss** | **21,7%** | **27,2%** | **0,0%** |
+
+Đoán bừa: 25%. `oss` là ngân hàng đầu tiên trong repo mà người giải đoán mò **không** hơn đoán bừa.
+
+Vị trí đáp án: {'A': 722, 'B': 755, 'C': 787, 'D': 736}
+Chênh lệch độ dài bốn phương án trong một câu: trung vị 7 ký tự, phân vị 90 18, phân vị 99 32, lớn nhất 52; 3/3000 câu vượt 40 ký tự.
