@@ -1,0 +1,44 @@
+# 6c8fdc4 (trước khi sửa)
+== app.js
+3:const COURSE_IDS = ['network', 'gdqp', 'os', 'db', 'web', 'cg'];
+14:const CG_TOPICS = SUBJECTS.cg.topics;
+157:  if (first.module && first.module.startsWith('cg') || first.topic && first.topic.startsWith('cg-')) return 'cg';
+179:    const requiresDifficulty = ['network', 'os', 'db', 'web', 'cg'].includes(subjectId) || ['net', 'os', 'db', 'web', 'cg'].some((prefix) => modul
+280:  for (const [id, module] of [['countHp1', 'hp1'], ['countHp2', 'hp2'], ['countNet1', 'net1'], ['countNet2', 'net2'], ['countOs1', 'os1'], ['count
+== index.html
+14:  <link rel="stylesheet" href="styles/sky-study-poster.css?v=cg-1">
+27:    <symbol id="icon-cg" viewBox="0 0 10 8"><path fill="currentColor" d="M2 0h8v1h-8zM1 1h1v1h-1zM8 1h2v1h-2zM0 2h8v1h-8zM9 2h1v1h-1zM0 3h1v1h-1zM7
+62:          <p><b>27.520</b><span>biến thể câu hỏi</span><small>từ 1.076 ý kiến thức nền</small></p>
+121:        <button class="subject-card subject-card-cg" type="button" data-subject="cg" aria-pressed="false">
+123:            <svg class="subject-icon" focusable="false"><use href="#icon-cg"/></svg>
+150:        <div class="art-icon"><svg class="hero-icon hero-icon-network" focusable="false"><use href="#icon-network"/></svg><svg class="hero-icon he
+347:        <button class="module-card module-card-cg-one" type="button" data-module="cg1" aria-pressed="false" hidden>
+352:        <button class="module-card module-card-cg-two" type="button" data-module="cg2" aria-pressed="false" hidden>
+440:  <script src="courses/network/course.js?v=hp2-1" defer></script>
+441:  <script src="courses/gdqp/course.js?v=cg-1" defer></script>
+442:  <script src="courses/os/course.js?v=hp2-1" defer></script>
+443:  <script src="courses/db/course.js?v=db-1" defer></script>
+444:  <script src="courses/web/course.js?v=web-1" defer></script>
+445:  <script src="courses/cg/course.js?v=cg-1" defer></script>
+446:  <script src="app.js?v=cg-1" defer></script>
+== styles/sky-study-poster.css
+35:  --c-cg: #5c9dff;
+66:body[data-subject="cg"] { --accent: var(--c-cg); --px-2: #ffffff; }
+158:.subject-card-cg { --accent: var(--c-cg); --px-2: #ffffff; }
+204:body[data-subject="cg"] .hero-icon-cg { display: block; }
+== tests/app.test.js
+14:const cgBankMarkdown = read('courses', 'cg', 'ques.md');
+168:  const parsed = app.parseQuestionBank(cgBankMarkdown, 'cg');
+170:  assert.equal(app.validateBank(parsed, 'cg'), 100);
+173:  assert.equal(parsed.filter((q) => q.module === 'cg1').length, 1500);
+174:  assert.equal(parsed.filter((q) => q.module === 'cg2').length, 1500);
+183:  const parsed = app.parseQuestionBank(cgBankMarkdown, 'cg');
+184:  const pool = parsed.filter((q) => q.topic === 'cg-04');
+190:  const invalid = app.parseQuestionBank(wrongDifficulty, 'cg');
+191:  assert.throws(() => app.validateBank(invalid, 'cg'), /độ khó không hợp lệ/);
+202:  assert.match(html, /data-subject="cg"/);
+207:  assert.ok(html.indexOf('data-subject="web"') < html.indexOf('data-subject="cg"'), 'Computer Graphics is subject 06');
+235:  for (const [markdown, subjectId] of [[networkBankMarkdown, 'network'], [osBankMarkdown, 'os'], [dbBankMarkdown, 'db'], [webBankMarkdown, 'web'],
+249:  assert.deepEqual(Object.keys(app.SUBJECTS), ['network', 'gdqp', 'os', 'db', 'web', 'cg']);
+286:  for (const [id, markdown] of [['network', networkBankMarkdown], ['gdqp', bankMarkdown], ['os', osBankMarkdown], ['db', dbBankMarkdown], ['web', 
+== scripts/rollback_web_course.sh

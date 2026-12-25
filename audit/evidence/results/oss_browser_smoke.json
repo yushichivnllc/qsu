@@ -1,0 +1,346 @@
+{
+ "run": "2026-12-23",
+ "branch": "arena/a31fefb4-qsu",
+ "base": "6c8fdc430958b4e60fb13decd071c3254b6ff00e",
+ "course": "oss",
+ "tool": "Chromium 158 headless via puppeteer-core, axe-core 4.x",
+ "widths": [
+  "1440x900",
+  "1024x768",
+  "768x1024",
+  "390x844",
+  "320x568"
+ ],
+ "states": {
+  "gate@1440": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 1440,
+   "viewportWidth": 1440
+  },
+  "course@1440": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 1440,
+   "viewportWidth": 1440
+  },
+  "study@1440": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 1440,
+   "viewportWidth": 1440
+  },
+  "cards@1440": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 1440,
+   "viewportWidth": 1440
+  },
+  "cardsFlip@1440": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 1440,
+   "viewportWidth": 1440
+  },
+  "setup@1440": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 1440,
+   "viewportWidth": 1440
+  },
+  "quiz@1440": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 1440,
+   "viewportWidth": 1440
+  },
+  "quizAnswered@1440": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 1440,
+   "viewportWidth": 1440
+  },
+  "gate@1024": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 1024,
+   "viewportWidth": 1024
+  },
+  "course@1024": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 1024,
+   "viewportWidth": 1024
+  },
+  "study@1024": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 1024,
+   "viewportWidth": 1024
+  },
+  "cards@1024": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 1024,
+   "viewportWidth": 1024
+  },
+  "cardsFlip@1024": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 1024,
+   "viewportWidth": 1024
+  },
+  "setup@1024": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 1024,
+   "viewportWidth": 1024
+  },
+  "quiz@1024": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 1024,
+   "viewportWidth": 1024
+  },
+  "quizAnswered@1024": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 1024,
+   "viewportWidth": 1024
+  },
+  "gate@768": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 768,
+   "viewportWidth": 768
+  },
+  "course@768": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 768,
+   "viewportWidth": 768
+  },
+  "study@768": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 768,
+   "viewportWidth": 768
+  },
+  "cards@768": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 768,
+   "viewportWidth": 768
+  },
+  "cardsFlip@768": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 768,
+   "viewportWidth": 768
+  },
+  "setup@768": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 768,
+   "viewportWidth": 768
+  },
+  "quiz@768": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 768,
+   "viewportWidth": 768
+  },
+  "quizAnswered@768": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 768,
+   "viewportWidth": 768
+  },
+  "gate@390": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 390,
+   "viewportWidth": 390
+  },
+  "course@390": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 390,
+   "viewportWidth": 390
+  },
+  "study@390": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 390,
+   "viewportWidth": 390
+  },
+  "cards@390": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 390,
+   "viewportWidth": 390
+  },
+  "cardsFlip@390": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 390,
+   "viewportWidth": 390
+  },
+  "setup@390": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 390,
+   "viewportWidth": 390
+  },
+  "quiz@390": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 390,
+   "viewportWidth": 390
+  },
+  "quizAnswered@390": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 390,
+   "viewportWidth": 390
+  },
+  "gate@320": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 320,
+   "viewportWidth": 320
+  },
+  "course@320": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 320,
+   "viewportWidth": 320
+  },
+  "study@320": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 320,
+   "viewportWidth": 320
+  },
+  "cards@320": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 320,
+   "viewportWidth": 320
+  },
+  "cardsFlip@320": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 320,
+   "viewportWidth": 320
+  },
+  "setup@320": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 320,
+   "viewportWidth": 320
+  },
+  "quiz@320": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 320,
+   "viewportWidth": 320
+  },
+  "quizAnswered@320": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 320,
+   "viewportWidth": 320
+  },
+  "fullround@1440": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 1440,
+   "viewportWidth": 1440
+  },
+  "fullround@390": {
+   "actionError": null,
+   "consoleErrors": 0,
+   "overflow": [],
+   "scrollWidth": 390,
+   "viewportWidth": 390
+  }
+ },
+ "consoleErrors": 0,
+ "pageErrors": 0,
+ "horizontalOverflow": 0,
+ "axeViolations": 0,
+ "axeStates": 21,
+ "contrast": {
+  "oss": "#f472b6",
+  "vars": {
+   "--c-lime": "#c8f401",
+   "--c-purple": "",
+   "--c-yellow": "#ffff01",
+   "--c-cyan": "#67e8f9",
+   "--c-orange": "",
+   "--c-blue": "",
+   "--c-oss": "#f472b6",
+   "--ink": "",
+   "--bg": "",
+   "--panel": "",
+   "--card": ""
+  },
+  "on_ink": "7.48",
+  "on_black": "7.93",
+  "on_panel": "7.13",
+  "on_white": "2.65",
+  "others": {
+   "lime": "15.46",
+   "purple": "7.43",
+   "blue": "7.79"
+  }
+ },
+ "notes": [
+  "Every state was opened fresh; oss bank, facts.tsv and course.js are the ones checked in.",
+  "Two full 30-question rounds were answered to the result screen at 1440x900 and 390x844.",
+  "Structural validation is not proof of academic truth."
+ ],
+ "actionErrors": []
+}
