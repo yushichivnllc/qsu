@@ -22,16 +22,16 @@ FACTS_PATH = ROOT / "courses" / "prog" / "facts.tsv"
 BANK_PATH = ROOT / "courses" / "prog" / "ques.md"
 
 TOPICS = {
-    'prog-01': ('prog1', 1, 'Tư duy thuật toán và chương trình', 'Cormen et al., Introduction to Algorithms — phát triển và phân tích thuật toán; Python Software Foundation, Python Tutorial.'),
-    'prog-02': ('prog1', 2, 'Biến, kiểu dữ liệu và nhập/xuất', 'Python Software Foundation, The Python Language Reference; Python Tutorial — An Informal Introduction to Python.'),
-    'prog-03': ('prog1', 3, 'Toán tử và biểu thức', 'Python Software Foundation, The Python Language Reference — Expressions; operator precedence.'),
-    'prog-04': ('prog1', 4, 'Rẽ nhánh if/elif/else', 'Python Software Foundation, Python Tutorial — Control Flow Tools; The Python Language Reference — Compound statements.'),
-    'prog-05': ('prog1', 5, 'Vòng lặp for và while', 'Python Software Foundation, Python Tutorial — Control Flow Tools; The Python Language Reference — Compound statements.'),
-    'prog-06': ('prog2', 1, 'Hàm và tổ chức chương trình', 'Python Software Foundation, Python Tutorial — Defining Functions; The Python Language Reference — Function definitions, scope and return.'),
-    'prog-07': ('prog2', 2, 'Danh sách và duyệt dữ liệu', 'Python Software Foundation, Python Tutorial — Data Structures; Python Standard Library — list.'),
-    'prog-08': ('prog2', 3, 'Chuỗi và xử lý văn bản', 'Python Software Foundation, Python Tutorial — Strings; Python Standard Library — String Methods.'),
-    'prog-09': ('prog2', 4, 'Dict, set, tuple và dữ liệu có cấu trúc', 'Python Software Foundation, Python Tutorial — Data Structures; Python Standard Library — dict, set, tuple.'),
-    'prog-10': ('prog2', 5, 'Thuật toán cơ bản, đệ quy và kiểm thử', 'Cormen et al., Introduction to Algorithms — searching/sorting cơ bản; Python Software Foundation, Python Standard Library — unittest.'),
+    'prog-01': ('prog1', 1, 'Tư duy thuật toán và chương trình', 'Cormen et al., Introduction to Algorithms — phát triển và phân tích thuật toán; Kernighan & Ritchie, The C Programming Language — một chương trình C đầu tiên.'),
+    'prog-02': ('prog1', 2, 'Biến, kiểu dữ liệu và nhập/xuất trong C', 'Kernighan & Ritchie, The C Programming Language — kiểu dữ liệu, khai báo biến và nhập/xuất cơ bản bằng printf/scanf.'),
+    'prog-03': ('prog1', 3, 'Toán tử và biểu thức', 'Kernighan & Ritchie, The C Programming Language — toán tử và thứ tự ưu tiên; ISO/IEC 9899 — biểu thức.'),
+    'prog-04': ('prog1', 4, 'Rẽ nhánh if/else/switch', 'Kernighan & Ritchie, The C Programming Language — Statements and Control Flow; ISO/IEC 9899 — câu lệnh lựa chọn.'),
+    'prog-05': ('prog1', 5, 'Vòng lặp for, while và do-while', 'Kernighan & Ritchie, The C Programming Language — Statements and Control Flow; ISO/IEC 9899 — câu lệnh lặp.'),
+    'prog-06': ('prog2', 1, 'Hàm và tổ chức chương trình', 'Kernighan & Ritchie, The C Programming Language — Functions and Program Structure; ISO/IEC 9899 — định nghĩa và khai báo hàm, phạm vi.'),
+    'prog-07': ('prog2', 2, 'Mảng và duyệt dữ liệu', 'Kernighan & Ritchie, The C Programming Language — Arrays; ISO/IEC 9899 — mảng và chỉ số.'),
+    'prog-08': ('prog2', 3, 'Chuỗi ký tự và xử lý văn bản', 'Kernighan & Ritchie, The C Programming Language — Character Arrays and Pointers; thư viện string.h và ctype.h.'),
+    'prog-09': ('prog2', 4, 'Struct, enum, union và con trỏ cơ bản', 'Kernighan & Ritchie, The C Programming Language — Structures và typedef; ISO/IEC 9899 — cấu trúc, kiểu liệt kê và con trỏ (giới thiệu).'),
+    'prog-10': ('prog2', 5, 'Thuật toán cơ bản, đệ quy và kiểm thử', 'Cormen et al., Introduction to Algorithms — tìm kiếm/sắp xếp cơ bản; Kernighan & Ritchie, The C Programming Language — kiểm thử, gỡ lỗi và file bằng stdio.h.'),
 }
 TOPIC_ORDER = tuple(TOPICS)
 EXPECTED_FACT_COUNT = 200
@@ -235,7 +235,7 @@ def build_markdown(facts: list[ProgFact]) -> str:
         "",
         "> **Cấu trúc minh bạch:** 200 ý nền × 30 dạng = 6.000 biến thể Markdown, gồm 10 chủ đề. Phân bổ độ khó đúng **400 Dễ + 2.000 Trung bình + 3.600 Khó**. Mỗi biến thể có bốn lựa chọn, đáp án, giải thích chi tiết và nguồn tham khảo.",
         "> Đây là các biến thể ôn tập của 200 ý nền, không phải 6.000 sự kiện độc lập. Nội dung được biên soạn để luyện tập; hãy đối chiếu giáo trình và tài liệu chuyên môn trước khi dùng làm đáp án chính thức.",
-        "> Trạng thái `study` nghĩa là nội dung ôn tập lập trình Python, không phải trích dẫn pháp luật.",
+        "> Trạng thái `study` nghĩa là nội dung ôn tập lập trình C, không phải trích dẫn pháp luật.",
         "",
     ]
     number = 0
