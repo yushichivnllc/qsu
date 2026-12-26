@@ -29,7 +29,7 @@
 
   // Dữ liệu
   facts: 'courses/cg/facts.tsv',
-  factColumns: ['topic', 'label', 'prompt', 'answer', 'distractors', 'scenario', 'explanation'],
+  factColumns: ['topic', 'label', 'prompt', 'answer', 'distractors', 'scenario', 'explanation', 'code'],
   bank: 'courses/cg/ques.md',
   questionCount: 3000,
   anchorCount: 100,

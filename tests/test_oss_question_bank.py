@@ -193,7 +193,7 @@ class OpenSourceQuestionBankTests(unittest.TestCase):
         text = (ROOT / "courses" / "oss" / "facts.tsv").read_text(encoding="utf-8")
         rows = [line for line in text.splitlines() if line.strip() and not line.startswith("#")]
         self.assertEqual(len(rows), 100)
-        self.assertTrue(all(len(row.split("\t")) == 7 for row in rows))
+        self.assertTrue(all(len(row.split("\t")) == 8 for row in rows))  # 8 cột gồm 'code' hiển thị ở Học
         self.assertTrue(re.search(r"^# ---- oss-01", text, re.M))
 
     def test_validator_rejects_a_damaged_bank(self):

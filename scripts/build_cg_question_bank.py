@@ -137,8 +137,9 @@ def load_facts() -> list[GraphicsFact]:
         if not raw.strip() or raw.lstrip().startswith("#"):
             continue
         columns = raw.split("\t")
-        if len(columns) != 7:
-            raise SystemExit(f"{FACTS_PATH.name}:{line_number}: cần 7 cột, nhận được {len(columns)}")
+        if len(columns) not in (7, 8):  # cot 8 'code' chi de hien thi o che do Hoc, khong sinh vao ngan hang
+            raise SystemExit(f"{FACTS_PATH.name}:{line_number}: cần 7 hoặc 8 cột, nhận được {len(columns)}")
+        columns = columns[:7]  # bỏ cột code hiển thị, ngân hàng giữ nguyên
         topic, label, prompt, answer, distractor_text, scenario, explanation = [part.strip() for part in columns]
         if topic not in TOPICS:
             raise SystemExit(f"{FACTS_PATH.name}:{line_number}: chủ đề không hợp lệ: {topic}")

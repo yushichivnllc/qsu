@@ -1,6 +1,6 @@
 # Ôn Phòng — Học chắc, nhớ lâu
 
-A static Vietnamese study app with seven courses:
+A static Vietnamese study app with eight courses:
 
 - **Mạng máy tính tổng (môn 01)**: 10 chủ đề từ mô hình mạng, địa chỉ IP, định tuyến đến DNS, HTTP, bảo mật và khắc phục sự cố.
 - **Giáo dục quốc phòng và an ninh (GDQP-AN, môn 02)**: Học phần I — Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam; Học phần II — Công tác quốc phòng và an ninh. Học phần I theo dự thảo chương trình 2026; Học phần II theo đề cương ôn tập (7 bài như TT 05/2020).
@@ -9,6 +9,7 @@ A static Vietnamese study app with seven courses:
 - **Cơ sở lập trình web (môn 05)**: 10 chủ đề từ web/HTTP, HTML, CSS, JavaScript, DOM, fetch đến accessibility, hiệu năng và bảo mật.
 - **Đồ họa máy tính (môn 06)**: 10 chủ đề từ ảnh số, màu sắc, thuật toán vẽ, biến đổi và xén hình 2D đến phép chiếu 3D, đường cong, khử mặt khuất, chiếu sáng, GPU và ray tracing.
 - **Phần mềm nguồn mở (môn 07)**: 10 chủ đề từ khái niệm, lịch sử, các bản phân phối, giấy phép bản quyền và copyleft đến cộng đồng, mô hình kinh doanh, ứng dụng trong tổ chức và công cụ Git.
+- **Nhập môn lập trình (môn 08)**: 10 chủ đề Python từ thuật toán, biến và biểu thức đến rẽ nhánh, vòng lặp, hàm, list, chuỗi, dict/set/tuple và thuật toán cơ bản; 6.000 câu trắc nghiệm với bộ flashcard 3.000 thẻ.
 
 Choosing a course opens its introduction (what you will learn and the topic map) with three ways to study it:
 
@@ -20,7 +21,7 @@ Choosing a course opens its introduction (what you will learn and the topic map)
 
 The initial screen is the course gate. Neither the gate nor the introduction fetches course data; a mode loads only the chosen course's file when it needs it. Study progress is kept in the browser (`localStorage`). There is no external font or runtime dependency.
 
-The 3,000 cards are question-bank variants, not 3,000 independent facts: the network, Database and Web banks contain 100 anchors × 30 forms, GDQP-AN contains 476 anchors × 20 forms, and OS contains 200 anchors × 30 forms. Each 3,000-card deck goes through every anchor once before it asks any of them another way; GDQP-AN and OS decks sample the larger banks.
+The 3,000 cards are question-bank variants, not 3,000 independent facts: the network, Database and Web banks contain 100 anchors × 30 forms, GDQP-AN contains 476 anchors × 20 forms, and OS and Introductory Programming each contain 200 anchors × 30 forms. Each 3,000-card deck goes through every anchor once before it asks any of them another way; the GDQP-AN, OS and Programming decks sample banks larger than the deck.
 
 ## One folder per course
 
@@ -31,7 +32,9 @@ courses/
 ├── os/        course.js  facts.tsv  ques.md
 ├── db/        course.js  facts.tsv  ques.md
 ├── web/       course.js  facts.tsv  ques.md
-└── cg/        course.js  facts.tsv  ques.md
+├── cg/        course.js  facts.tsv  ques.md
+├── oss/       course.js  facts.tsv  ques.md
+└── prog/      course.js  facts.tsv  ques.md
 ```
 
 - `course.js` — introduction, modules, topic map and the settings the app validates against.
@@ -167,6 +170,7 @@ Its generator [`scripts/build_oss_question_bank.py`](scripts/build_oss_question_
 ```sh
 python3 scripts/build_oss_question_bank.py
 python3 scripts/build_oss_question_bank.py --check
+python3 scripts/build_prog_question_bank.py --check
 ```
 
 ### Nguyên lý hệ điều hành
@@ -189,7 +193,27 @@ python3 scripts/build_os_question_bank.py
 python3 scripts/build_os_question_bank.py --check
 ```
 
-All seven `--check` commands rebuild the expected Markdown in memory and verify that the checked-in file matches the current source and generator. The browser validator additionally checks subject-specific topic/module maps, anchor counts, question types and the network/OS/Database/Web/Computer Graphics difficulty totals.
+### Nhập môn lập trình
+
+[`courses/prog/ques.md`](courses/prog/ques.md) contains **6,000 Markdown multiple-choice items**, with **400 Dễ + 2.000 Trung bình + 3.600 Khó**. The app's fixed 3,000-card flashcard deck samples this larger bank, so the course ships **3,000 flashcards and 6,000 quiz questions**. Every item has four distinct A–D options, a keyed answer, a detailed explanation, a knowledge-anchor ID, a `study` source-status label, and a reference.
+
+The Programming count model mirrors OS:
+
+- **200 study anchors × 30 assessment forms = 6,000 items**.
+- **prog1:** 100 anchors → 3,000 items across **5 topics**; **prog2:** 100 anchors → 3,000 items across **5 topics**.
+- Each of **10 topics** has 20 anchors and 600 items: 40 Dễ, 200 Trung bình and 360 Khó per topic.
+- Each anchor contributes 2 Dễ, 10 Trung bình and 18 Khó forms.
+- Five families are balanced at 1,200 items each: *Ghi nhớ*, *Nhận diện*, *Đảo chiều*, *Liên hệ*, *Ghép nối*.
+- These are variants of study anchors, **not 6,000 independent facts**. The eighth `code` column in `facts.tsv` is display-only for Học (Python examples with a copy button) and is ignored by the generator, so the bank stays reproducible from the first seven columns.
+
+The editable source is [`courses/prog/facts.tsv`](courses/prog/facts.tsv), with eight tab-separated columns: topic, label, prompt, answer, three pipe-separated distractors, scenario, explanation and code. References use the Python Language Reference/Tutorial, the Python standard library and *Introduction to Algorithms*. Rebuild or validate it with:
+
+```sh
+python3 scripts/build_prog_question_bank.py
+python3 scripts/build_prog_question_bank.py --check
+```
+
+All eight `--check` commands rebuild the expected Markdown in memory and verify that the checked-in file matches the current source and generator. The browser validator additionally checks subject-specific topic/module maps, anchor counts, question types and the network/OS/Database/Web/Computer Graphics/Introductory Programming difficulty totals.
 
 ## GDQP-AN curriculum status — read before using answers
 
@@ -218,7 +242,7 @@ This distinction is intentional. The repository does **not** claim that all 476 
 
 The app has **one fixed theme**, not a theme or layout picker. Once a course is chosen the header shows its tabs (**Giới thiệu**, **Học**, **Flashcard**, **Trắc nghiệm**) and **Đổi môn**. There is no `Giao diện` dialog and no `onphong.layout` preference.
 
-**Lưới pixel** (pixel grid) is a black poster built from 1px grid cells, blocky pixel art, dot-matrix marks and square components, with one accent per subject (lime: Network, violet: GDQP-AN, yellow: Operating Systems, cyan: Database, orange: Web). All artwork is inline SVG; no raster images are loaded. Two fonts are self-hosted in `assets/fonts/` with their SIL OFL licences: Handjet for display text and Be Vietnam Pro for body text (Vietnamese and Latin subsets). Base tokens and component rules come from [`audit/07B_DESIGN_SYSTEM.md`](audit/07B_DESIGN_SYSTEM.md); the DB cyan and Web orange tokens are recorded additions. No new style image was attached in this session; the existing repository theme is retained, and both accents are recorded assumptions.
+**Lưới pixel** (pixel grid) is a black poster built from 1px grid cells, blocky pixel art, dot-matrix marks and square components, with one accent per subject (lime: Network, violet: GDQP-AN, yellow: Operating Systems, cyan: Database, orange: Web, blue: Computer Graphics, pink: Open Source Software, mint: Introductory Programming). All artwork is inline SVG; no raster images are loaded. Two fonts are self-hosted in `assets/fonts/` with their SIL OFL licences: Handjet for display text and Be Vietnam Pro for body text (Vietnamese and Latin subsets). Base tokens and component rules come from [`audit/07B_DESIGN_SYSTEM.md`](audit/07B_DESIGN_SYSTEM.md); the DB cyan and Web orange tokens are recorded additions. No new style image was attached in this session; the existing repository theme is retained, and both accents are recorded assumptions.
 
 Interaction notes:
 
@@ -246,7 +270,7 @@ python3 scripts/build_cg_question_bank.py --check
 python3 scripts/build_oss_question_bank.py --check
 ```
 
-The tests cover the course folders, the Học data, the 3,000-card decks and all six banks: the GDQP 9,520-item parse, 476×20 grouping and one HP II anchor per outline line; the network 3,000-item parse with exact 200/800/2,000 difficulty totals and 100×30 grouping; the OS 6,000-item parse with exact 400/2,000/3,600 difficulty totals and 200×30 grouping; the Database 3,000-item parse with exact 200/800/2,000 difficulty totals, 100×30 grouping and two 1,500-item modules; and the Web and Computer Graphics 3,000-item parses with the same count model, `web`/`cg` inference and two 1,500-item modules each. The Computer Graphics tests also measure whether the answer can be guessed from option length or from the stem. They also cover all topic maps, distinct options, source statuses, explicit application pairs, sampler uniqueness, malformed-input rejection, the initial six-course gate, the three study modes, and the single fixed theme. Current results are **24/24 Node tests** and **38/38 Python tests**, with all six generator reproducibility checks passing.
+The tests cover the course folders, the Học data, the 3,000-card decks and all eight banks: the GDQP 9,520-item parse, 476×20 grouping and one HP II anchor per outline line; the network 3,000-item parse with exact 200/800/2,000 difficulty totals and 100×30 grouping; the OS 6,000-item parse with exact 400/2,000/3,600 difficulty totals and 200×30 grouping; the Introductory Programming 6,000-item parse with the same 200×30 model, exact 400/2,000/3,600 difficulty totals, two 3,000-item modules and an eight-column facts source; the Database 3,000-item parse with exact 200/800/2,000 difficulty totals, 100×30 grouping and two 1,500-item modules; and the Web and Computer Graphics 3,000-item parses with the same count model, `web`/`cg` inference and two 1,500-item modules each. The Computer Graphics tests also measure whether the answer can be guessed from option length or from the stem. They also cover all topic maps, distinct options, source statuses, explicit application pairs, sampler uniqueness, malformed-input rejection, the initial eight-course gate, the three study modes, and the single fixed theme. Current results are **35/35 Node tests** and **63/63 Python tests**, with all eight generator reproducibility checks passing.
 
 Earlier headless Chromium checks covered the original three courses on the gate, introduction, Học, Flashcard (front and back), setup, feedback and result screens. The Database smoke run covered intro, Học, Flashcard, setup, quiz and result at 1440×900 and 390×844; evidence: [`audit/evidence/results/db_browser_smoke.json`](audit/evidence/results/db_browser_smoke.json).
 
