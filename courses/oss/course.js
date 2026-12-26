@@ -29,7 +29,7 @@
 
   // Dữ liệu
   facts: 'courses/oss/facts.tsv',
-  factColumns: ['topic', 'label', 'prompt', 'answer', 'distractors', 'scenario', 'explanation'],
+  factColumns: ['topic', 'label', 'prompt', 'answer', 'distractors', 'scenario', 'explanation', 'code'],
   requiresDifficulty: true,
   // Each question of this course belongs to one of five families, 600 items each: a definition, a situation, a
   // comparison, a licence decision and a worked case. The other courses share the five types of TYPE_ROTATION.

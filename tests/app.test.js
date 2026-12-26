@@ -13,6 +13,7 @@ const dbBankMarkdown = read('courses', 'db', 'ques.md');
 const webBankMarkdown = read('courses', 'web', 'ques.md');
 const cgBankMarkdown = read('courses', 'cg', 'ques.md');
 const ossBankMarkdown = read('courses', 'oss', 'ques.md');
+const progBankMarkdown = read('courses', 'prog', 'ques.md');
 
 test('the browser parser and validator accept the generated 9,520-item bank', () => {
   const parsed = app.parseQuestionBank(bankMarkdown);
@@ -109,6 +110,33 @@ test('OS rounds use unique questions and reject a difficulty outside the OS map'
   const wrongDifficulty = osBankMarkdown.replace(/^\*\*Độ khó:\*\* Khó$/m, '**Độ khó:** Nâng cao');
   const invalid = app.parseQuestionBank(wrongDifficulty, 'os');
   assert.throws(() => app.validateBank(invalid, 'os'), /độ khó không hợp lệ/);
+});
+
+test('the browser parser and validator accept the generated 6,000-item programming bank', () => {
+  const parsed = app.parseQuestionBank(progBankMarkdown, 'prog');
+  assert.equal(parsed.length, 6000);
+  assert.equal(app.validateBank(parsed, 'prog'), 200);
+  assert.equal(app.validateBank(parsed), 200, 'subject is inferred for the pure validator API');
+  assert.equal(app.PROG_TOPICS.length, 10);
+  assert.equal(parsed.filter((q) => q.module === 'prog1').length, 3000);
+  assert.equal(parsed.filter((q) => q.module === 'prog2').length, 3000);
+  assert.deepEqual(parsed.reduce((counts, q) => {
+    counts[q.difficulty] = (counts[q.difficulty] || 0) + 1;
+    return counts;
+  }, {}), { 'Dễ': 400, 'Trung bình': 2000, 'Khó': 3600 });
+  assert.ok(parsed.every((q) => q.answers.length === 4 && q.why.length >= 160 && q.reference.length > 0 && q.status === 'study'));
+});
+
+test('programming rounds use unique questions and reject a difficulty outside the prog map', () => {
+  const parsed = app.parseQuestionBank(progBankMarkdown, 'prog');
+  const pool = parsed.filter((q) => q.topic === 'prog-05');
+  const round = app.chooseRoundQuestions(pool, 30);
+  assert.equal(round.length, 30);
+  assert.equal(new Set(round.map((q) => q.id)).size, 30);
+  assert.equal(new Set(round.map((q) => q.sourceId)).size, 20);
+  const wrongDifficulty = progBankMarkdown.replace(/^\*\*Độ khó:\*\* Khó$/m, '**Độ khó:** Nâng cao');
+  const invalid = app.parseQuestionBank(wrongDifficulty, 'prog');
+  assert.throws(() => app.validateBank(invalid, 'prog'), /độ khó không hợp lệ/);
 });
 
 test('the browser parser and validator accept the generated 3,000-item database bank', () => {
@@ -242,12 +270,14 @@ test('the initial page gates study content behind an explicit subject choice', (
   assert.match(html, /data-subject="web"/);
   assert.match(html, /data-subject="cg"/);
   assert.match(html, /data-subject="oss"/);
+  assert.match(html, /data-subject="prog"/);
   assert.ok(html.indexOf('data-subject="network"') < html.indexOf('data-subject="gdqp"'), 'network is subject 01 and GDQP is subject 02');
   assert.ok(html.indexOf('data-subject="gdqp"') < html.indexOf('data-subject="os"'), 'OS is subject 03');
   assert.ok(html.indexOf('data-subject="os"') < html.indexOf('data-subject="db"'), 'Database is subject 04');
   assert.ok(html.indexOf('data-subject="db"') < html.indexOf('data-subject="web"'), 'Web is subject 05');
   assert.ok(html.indexOf('data-subject="web"') < html.indexOf('data-subject="cg"'), 'Computer Graphics is subject 06');
   assert.ok(html.indexOf('data-subject="cg"') < html.indexOf('data-subject="oss"'), 'Open Source Software is subject 07');
+  assert.ok(html.indexOf('data-subject="oss"') < html.indexOf('data-subject="prog"'), 'Introductory Programming is subject 08');
   for (const id of ['hero', 'modes', 'source-note', 'course', 'study', 'cards', 'practice', 'topics', 'quiz']) {
     assert.match(html, new RegExp(`id="${id}"[^>]*\\shidden|hidden[^>]*id="${id}"`), `${id} starts hidden`);
   }
@@ -261,6 +291,8 @@ test('the initial page gates study content behind an explicit subject choice', (
   assert.match(html, /id="countCg2"/);
   assert.match(html, /id="countOss1"/);
   assert.match(html, /id="countOss2"/);
+  assert.match(html, /id="countProg1"/);
+  assert.match(html, /id="countProg2"/);
 });
 
 test('the app ships one fixed poster theme without a theme switcher', () => {
@@ -277,7 +309,7 @@ test('topic search folds Vietnamese diacritics', () => {
 });
 
 test('feedback drops the repeated answer sentence and separates per-option reviews', () => {
-  for (const [markdown, subjectId] of [[networkBankMarkdown, 'network'], [osBankMarkdown, 'os'], [dbBankMarkdown, 'db'], [webBankMarkdown, 'web'], [cgBankMarkdown, 'cg'], [ossBankMarkdown, 'oss']]) {
+  for (const [markdown, subjectId] of [[networkBankMarkdown, 'network'], [osBankMarkdown, 'os'], [dbBankMarkdown, 'db'], [webBankMarkdown, 'web'], [cgBankMarkdown, 'cg'], [ossBankMarkdown, 'oss'], [progBankMarkdown, 'prog']]) {
     for (const question of app.parseQuestionBank(markdown, subjectId)) {
       const trimmed = app.trimLead(question.why, 'ABCD'[question.correct], question.answers[question.correct]);
       assert.ok(!trimmed.startsWith('Đáp án đúng là'), question.id);
@@ -291,7 +323,7 @@ test('feedback drops the repeated answer sentence and separates per-option revie
 
 test('every course is one folder: introduction, facts and generated bank', () => {
   const html = read('index.html');
-  assert.deepEqual(Object.keys(app.SUBJECTS), ['network', 'gdqp', 'os', 'db', 'web', 'cg', 'oss']);
+  assert.deepEqual(Object.keys(app.SUBJECTS), ['network', 'gdqp', 'os', 'db', 'web', 'cg', 'oss', 'prog']);
   for (const [id, subject] of Object.entries(app.SUBJECTS)) {
     assert.deepEqual(fs.readdirSync(path.join(root, 'courses', id)).sort(), ['course.js', 'facts.tsv', 'ques.md'], id);
     assert.equal(subject.facts, `courses/${id}/facts.tsv`);
@@ -328,7 +360,7 @@ test('the study mode reads every anchor of a course from its facts.tsv', () => {
 
 test('each course has a 3,000-card flashcard deck that goes through every anchor first', () => {
   assert.equal(app.DECK_SIZE, 3000);
-  for (const [id, markdown] of [['network', networkBankMarkdown], ['gdqp', bankMarkdown], ['os', osBankMarkdown], ['db', dbBankMarkdown], ['web', webBankMarkdown], ['cg', cgBankMarkdown], ['oss', ossBankMarkdown]]) {
+  for (const [id, markdown] of [['network', networkBankMarkdown], ['gdqp', bankMarkdown], ['os', osBankMarkdown], ['db', dbBankMarkdown], ['web', webBankMarkdown], ['cg', cgBankMarkdown], ['oss', ossBankMarkdown], ['prog', progBankMarkdown]]) {
     const { anchorCount } = app.SUBJECTS[id];
     const deck = app.buildDeck(app.parseQuestionBank(markdown, id), app.DECK_SIZE, id);
     assert.equal(deck.length, 3000, id);
@@ -402,7 +434,7 @@ test('the gate names every course once and shows its own number', () => {
   const numbers = [...html.matchAll(/subject-card subject-card-(\w+)"[\s\S]{0,600}?subject-card-number">Môn (\d+)</g)];
   assert.equal(numbers.length, Object.keys(app.SUBJECTS).length);
   assert.deepEqual(numbers.map((m) => m[1]), Object.keys(app.SUBJECTS));
-  assert.deepEqual(numbers.map((m) => m[2]), ['01', '02', '03', '04', '05', '06', '07']);
+  assert.deepEqual(numbers.map((m) => m[2]), ['01', '02', '03', '04', '05', '06', '07', '08']);
 });
 
 test('the browser builds each flashcard deck with its own subject, so every deck is full', () => {
@@ -418,10 +450,45 @@ test('the browser builds each flashcard deck with its own subject, so every deck
   assert.ok(!/buildDeck\(await loadBank\(subjectId\)\)/.test(source), 'no deck is built without its subject');
   // And the property that call site has to guarantee, checked for real on every course.
   // These are the deck lengths the browser actually produced while the subject was missing.
-  const shortWithoutSubject = { network: 2970, gdqp: 2997, os: 3000, db: 2970, web: 2970, cg: 2970, oss: 2980 };
+  const shortWithoutSubject = { network: 2970, gdqp: 2997, os: 3000, db: 2970, web: 2970, cg: 2970, oss: 2980, prog: 3000 };
   for (const id of Object.keys(app.SUBJECTS)) {
     const questions = app.parseQuestionBank(read('courses', id, 'ques.md'), id);
     assert.equal(app.buildDeck(questions, app.DECK_SIZE).length, shortWithoutSubject[id], `${id} without a subject`);
     assert.equal(app.buildDeck(questions, app.DECK_SIZE, id).length, app.DECK_SIZE, `${id} is full once the subject is passed`);
   }
+});
+
+test('the Học lesson code column decodes \\n and only programming courses carry it', () => {
+  assert.equal(app.decodeFactCode({ code: 'dòng 1\\ndòng 2' }), 'dòng 1\ndòng 2');
+  assert.equal(app.decodeFactCode({}), '');
+  assert.equal(app.decodeFactCode(null), '');
+  for (const id of ['web', 'db', 'cg', 'oss', 'prog']) {
+    const facts = app.parseFacts(read('courses', id, 'facts.tsv'), id);
+    assert.ok(facts.every((fact) => app.decodeFactCode(fact).length > 0), `${id}: every anchor shows a code example`);
+    assert.ok(facts.every((fact) => !fact.code.includes('\t')), `${id}: code stays one TSV cell`);
+  }
+  const gdqpFacts = app.parseFacts(read('courses', 'gdqp', 'facts.tsv'), 'gdqp');
+  assert.ok(gdqpFacts.every((fact) => app.decodeFactCode(fact) === ''), 'gdqp has no code column');
+});
+
+test('lesson explanations split into steps without breaking decimal numbers', () => {
+  assert.deepEqual(
+    app.sentenceSteps('Gamma dùng số mũ 2.2 cho màu sRGB. Kết quả là tuyến tính. Sai lầm thường gặp là quên bước này.'),
+    ['Gamma dùng số mũ 2.2 cho màu sRGB.', 'Kết quả là tuyến tính.', 'Sai lầm thường gặp là quên bước này.']
+  );
+  assert.deepEqual(app.sentenceSteps('Chỉ một câu duy nhất'), ['Chỉ một câu duy nhất']);
+});
+
+test('the try-it document wraps JS, CSS and HTML snippets safely', () => {
+  const js = app.tryDocument("const diem = [7, 8];\nconsole.log(diem.map(d => d + 1));");
+  assert.match(js, /id="demo"/);
+  assert.match(js, /console\.log/);
+  assert.ok(!js.includes('window.diem'), 'declared names are not predeclared');
+  const js2 = app.tryDocument("console.log(lop);");
+  assert.match(js2, /window\.lop = 'CNTT1';/, 'undeclared fixtures are predeclared');
+  const css = app.tryDocument('.card { color: navy; }');
+  assert.match(css, /<style>\.card \{ color: navy; \}<\/style>/);
+  const html = app.tryDocument('<p>Xin chào</p>');
+  assert.match(html, /^<!DOCTYPE html>/);
+  assert.match(html, /<p>Xin chào<\/p>/);
 });

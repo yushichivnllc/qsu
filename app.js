@@ -1,6 +1,6 @@
 // Each course lives in courses/<id>/: course.js holds its introduction and topic map,
 // facts.tsv feeds the Học mode, ques.md feeds Flashcard and Trắc nghiệm.
-const COURSE_IDS = ['network', 'gdqp', 'os', 'db', 'web', 'cg', 'oss'];
+const COURSE_IDS = ['network', 'gdqp', 'os', 'db', 'web', 'cg', 'oss', 'prog'];
 const COURSES = typeof module === 'object' && module.exports
   ? COURSE_IDS.map((id) => require(`./courses/${id}/course.js`))
   : window.ONPHONG_COURSES || [];
@@ -13,6 +13,7 @@ const DB_TOPICS = SUBJECTS.db.topics;
 const WEB_TOPICS = SUBJECTS.web.topics;
 const CG_TOPICS = SUBJECTS.cg.topics;
 const OSS_TOPICS = SUBJECTS.oss.topics;
+const PROG_TOPICS = SUBJECTS.prog.topics;
 
 // TOPICS remains the original GDQP map for backwards compatibility with the
 // existing question-bank tools. ALL_TOPICS is used by the subject UI.
@@ -162,6 +163,7 @@ function inferSubject(parsed) {
   if (first.module && first.module.startsWith('db') || first.topic && first.topic.startsWith('db-')) return 'db';
   if (first.module && first.module.startsWith('web') || first.topic && first.topic.startsWith('web-')) return 'web';
   if (first.module && first.module.startsWith('cg') || first.topic && first.topic.startsWith('cg-')) return 'cg';
+  if (first.module && first.module.startsWith('prog') || first.topic && first.topic.startsWith('prog-')) return 'prog';
   return 'gdqp';
 }
 
@@ -188,7 +190,7 @@ function parseQuestionBank(markdown, subjectId = null) {
     const owner = SUBJECTS[subjectId];
     const requiresDifficulty = owner && typeof owner.requiresDifficulty === 'boolean'
       ? owner.requiresDifficulty
-      : ['net', 'os', 'db', 'web', 'cg', 'oss'].some((prefix) => moduleId.startsWith(prefix));
+      : ['net', 'os', 'db', 'web', 'cg', 'oss', 'prog'].some((prefix) => moduleId.startsWith(prefix));
 
     if (!moduleMatch || !topicMatch || !lessonMatch || !sourceMatch || !typeMatch || !statusMatch || !questionMatch || choices.length !== 4 || !answerMatch || !explanationMatch || !referenceMatch || requiresDifficulty && !difficultyMatch) {
       throw new Error(`Câu hỏi ${index + 1} thiếu trường bắt buộc, trạng thái nguồn, độ khó hoặc không có đủ bốn lựa chọn.`);
@@ -1073,15 +1075,150 @@ function renderStudyNav() {
   }));
 }
 
+// Môn lập trình khai báo thêm cột 'code' trong factColumns: các dòng mã nối bằng \n trong ô TSV.
+// Cột này chỉ để hiển thị ở chế độ Học — generator bỏ qua nên ngân hàng câu hỏi không đổi.
+function decodeFactCode(fact) {
+  return fact && fact.code ? fact.code.replace(/\\n/g, '\n').trim() : '';
+}
+
+function sentenceSteps(text) {
+  const parts = String(text || '').replace(/\s+/g, ' ')
+    .split(/(?<=[.!?])\s+(?=[A-ZÀ-Ỹ0-9“"])/u)
+    .map((part) => part.trim()).filter((part) => part.length > 1);
+  return parts.length ? parts : [String(text || '')];
+}
+
+function stepsNode(text) {
+  const steps = sentenceSteps(text);
+  if (steps.length < 2) return textElement('p', 'fact-explanation', text);
+  const list = textElement('ol', 'fact-steps');
+  steps.forEach((step) => list.append(textElement('li', '', step)));
+  return list;
+}
+
+const TRY_FIXTURE = '<p id="demo" style="white-space:pre-wrap;font-family:monospace"></p>'
+  + '<button id="save" type="button">Lưu</button> '
+  + '<input id="ten" value="An"> <input id="email" type="email" required>'
+  + '<ul id="danhSach"><li>Mục 1</li><li>Mục 2</li></ul>'
+  + '<form id="f"><input name="q" value="DOM"><button type="submit">Tìm</button></form>'
+  + '<h1 class="card">Tiêu đề mẫu</h1>'
+  + '<div class="container"><div class="card">Thẻ mẫu</div><div class="hop">Hộp mẫu</div></div>'
+  + '<div class="grid"><div>Ô 1</div><div>Ô 2</div><div>Ô 3</div></div>';
+
+// Dựng tài liệu chạy thử cho một đoạn mã HTML/CSS/JS của môn web.
+function tryDocument(code) {
+  const snippet = String(code || '').trim();
+  const page = (body) => `<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Chạy thử</title></head><body>${body}</body></html>`;
+  if (snippet.startsWith('<')) {
+    return snippet.includes('<html') ? snippet : page(snippet);
+  }
+  if (!/\b(const|let|var|function|console\.|document\.)\b/.test(snippet) && /[^{]+\{[^}]*:/s.test(snippet)) {
+    return `<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><style>${snippet}</style></head><body>${TRY_FIXTURE}</body></html>`;
+  }
+  const declared = new Set([...snippet.matchAll(/\b(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g)].map((m) => m[1]));
+  const prelude = [
+    ['diem', /diem\.(map|filter|reduce)/.test(snippet) ? '[7, 8, 9]' : '8'],
+    ['lop', "'CNTT1'"], ['siSo', '12'], ['sv', "{ ten: 'An', diem: 9 }"],
+    ['lopA', "['An', 'Bình']"], ['lopB', "['Chi']"],
+    ['btn', "document.getElementById('save')"], ['danhSach', "document.getElementById('danhSach')"],
+    ['form', "document.getElementById('f')"], ['input', "document.getElementById('ten')"],
+    ['res', "{ ok: true, status: 200, json: async () => ({ lop: 'CNTT1', diem: 9 }) }"],
+    ['xuLyGui', "e => { if (e && e.preventDefault) e.preventDefault(); }"],
+    ['taiDiem', "async () => ({ lop: 'CNTT1', diem: 9 })"]
+  ].filter(([name]) => !declared.has(name)).map(([name, value]) => `window.${name} = ${value};`).join('\n');
+  const capture = "window.addEventListener('error', e => { var d = document.getElementById('demo'); if (d) d.textContent += 'Lỗi: ' + e.message + '\\n'; });\n"
+    + "['log', 'table', 'info', 'warn'].forEach(k => { var o = console[k].bind(console); console[k] = function () { o.apply(console, arguments); var d = document.getElementById('demo'); if (d) { try { d.textContent += Array.prototype.map.call(arguments, String).join(' ') + '\\n'; } catch (_) {} } }; });";
+  const safe = snippet.replace(/<\/script/gi, '<\\/script');
+  // Nhiều đoạn mã chỉ khai báo biến/hàm mà không in gì: hiển thị thêm các tên quen thuộc nếu có.
+  const showNames = [...declared].filter((n) => ['chuoi', 'dat', 'obj', 'text', 'msg', 'tatCa', 'hopLe', 'same', 'chacChan', 'root', 'u', 'sv', 'ten', 'kq', 'diem', 'lop', 'siSo'].includes(n));
+  const tail = `${JSON.stringify(showNames)}.forEach(function (k) { try { var v = eval(k); if (v !== undefined) console.log(k + ' =', (v && typeof v === 'object') ? JSON.stringify(v) : String(v)); } catch (e) {} });\n`
+    + "[['tinhTrungBinh', [7, 9]], ['lonHon', [7, 9]], ['cong', [3, 4]], ['taoBoDem', []]].forEach(function (pair) { try { var f = eval(pair[0]); if (typeof f === 'function') { var v = f.apply(null, pair[1]); console.log(pair[0] + ' =', (v && typeof v === 'object') ? JSON.stringify(v) : String(v)); } } catch (e) {} });";
+  return `<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Chạy thử</title></head><body>${TRY_FIXTURE}<script>${capture}\n${prelude}\n${safe}\n${tail}<\/script></body></html>`;
+}
+
+let tryOpener = null;
+function openTryIt(code, label) {
+  $('tryItTitle').textContent = `Chạy thử — ${label}`;
+  $('tryFrame').srcdoc = tryDocument(code);
+  $('tryIt').hidden = false;
+  $('tryItClose').focus();
+}
+
+function closeTryIt() {
+  $('tryIt').hidden = true;
+  $('tryFrame').removeAttribute('srcdoc');
+  if (tryOpener) tryOpener.focus();
+  tryOpener = null;
+}
+
+function exampleNode(code, label) {
+  const box = textElement('div', 'fact-example');
+  const head = textElement('div', 'fact-example-head');
+  const actions = textElement('span', 'fact-example-actions');
+  const copy = textElement('button', 'text-button fact-action', 'Chép mã');
+  copy.type = 'button';
+  copy.addEventListener('click', async () => {
+    let copied = false;
+    try { await navigator.clipboard.writeText(code); copied = true; }
+    catch {
+      const area = textElement('textarea', '');
+      area.value = code;
+      area.setAttribute('readonly', '');
+      area.style.cssText = 'position:fixed;opacity:0';
+      document.body.append(area);
+      area.select();
+      try { copied = document.execCommand('copy'); } catch { copied = false; }
+      area.remove();
+    }
+    showToast(copied ? 'Đã chép đoạn mã' : 'Chưa chép được — hãy chọn đoạn mã rồi chép tay');
+  });
+  actions.append(copy);
+  if (activeSubject === 'web') {
+    const run = textElement('button', 'text-button fact-action', '▶ Chạy thử');
+    run.type = 'button';
+    run.addEventListener('click', () => { tryOpener = run; openTryIt(code, label); });
+    actions.append(run);
+  }
+  head.append(textElement('span', 'fact-example-title', 'Ví dụ'), actions);
+  box.append(head, textElement('pre', 'fact-code', code));
+  return box;
+}
+
+function lessonIntroNode(subject, facts) {
+  const intro = textElement('article', 'fact-card lesson-intro');
+  const hasCode = facts.some((fact) => decodeFactCode(fact));
+  const text = hasCode
+    ? `Bài này gồm ${facts.length} phần. Mỗi phần có một kết luận ngắn, đoạn mã minh hoạ, lời giải thích từng bước và tình huống áp dụng. Hãy đọc mã, dự đoán kết quả rồi đối chiếu.`
+    : `Bài này gồm ${facts.length} phần. Mỗi phần có một kết luận ngắn, lời giải thích từng bước và tình huống thực tế để đối chiếu.`;
+  intro.append(textElement('p', 'fact-number', 'Bài học'), textElement('p', 'fact-intro-text', text));
+  const goals = textElement('ul', 'fact-goals');
+  facts.forEach((fact) => goals.append(textElement('li', '', fact.label)));
+  intro.append(textElement('p', 'fact-goals-title', 'Trong bài này:'), goals);
+  return intro;
+}
+
 function factNode(fact, index, total) {
-  const article = textElement('article', 'fact-card');
-  article.append(textElement('p', 'fact-number', `Ý ${index + 1}/${total}`), textElement('h2', '', fact.label));
+  const article = textElement('article', 'fact-card fact-lesson');
+  article.append(textElement('p', 'fact-number', `Bài ${index + 1}/${total}`), textElement('h2', '', fact.label));
   if (fact.prompt) article.append(textElement('p', 'fact-prompt', fact.prompt));
-  article.append(textElement('p', 'fact-answer', fact.answer), textElement('p', 'fact-explanation', fact.explanation));
+  const code = decodeFactCode(fact);
+  if (code) article.append(exampleNode(code, fact.label));
+  const answer = textElement('p', 'fact-answer');
+  answer.append(textElement('b', '', 'Kết luận: '), fact.answer);
+  article.append(answer);
+  if (fact.explanation) article.append(stepsNode(fact.explanation));
   if (fact.scenario) {
-    const scenario = textElement('p', 'fact-scenario');
-    scenario.append(textElement('b', '', 'Tình huống: '), fact.scenario);
-    article.append(scenario);
+    if (code) {
+      const tip = textElement('div', 'fact-tip');
+      tip.append(textElement('b', '', 'Tình huống: '), fact.scenario);
+      article.append(tip);
+    } else {
+      const box = textElement('div', 'fact-example');
+      const head = textElement('div', 'fact-example-head');
+      head.append(textElement('span', 'fact-example-title', 'Tình huống thực tế'));
+      box.append(head, textElement('p', 'fact-example-text', fact.scenario));
+      article.append(box);
+    }
   }
   if (fact.status) article.append(textElement('span', 'fact-status', STATUS_SHORT[fact.status] || fact.status));
   if (fact.reference) article.append(referenceNode(fact.reference));
@@ -1095,9 +1232,9 @@ function renderStudy() {
   const { done } = readStudyProgress(activeSubject);
   setModeStatus('study', null);
   $('studyTitle').textContent = topic.title;
-  $('studyMeta').textContent = `${moduleFor(topic.module).short} · Chủ đề ${topic.lesson} · ${facts.length} ý · Đã học ${done.size}/${subject.topics.length} chủ đề`;
+  $('studyMeta').textContent = `${moduleFor(topic.module).short} · Chủ đề ${topic.lesson} · ${facts.length} bài · Đã học ${done.size}/${subject.topics.length} chủ đề`;
   renderStudyNav();
-  const nodes = facts.map((fact, index) => factNode(fact, index, facts.length));
+  const nodes = [lessonIntroNode(subject, facts), ...facts.map((fact, index) => factNode(fact, index, facts.length))];
   // Network and OS cite their sources per topic rather than per idea.
   if (topic.reference) nodes.push(referenceNode(topic.reference));
   $('studyFacts').replaceChildren(...nodes);
@@ -1350,6 +1487,8 @@ function bindModeControls() {
   $('studyPrev').addEventListener('click', () => stepStudyTopic(-1));
   $('studyNext').addEventListener('click', () => stepStudyTopic(1));
   $('studyDone').addEventListener('click', toggleStudied);
+  $('tryItClose').addEventListener('click', closeTryIt);
+  $('tryIt').addEventListener('click', (event) => { if (event.target === $('tryIt')) closeTryIt(); });
   $('studyRetry').addEventListener('click', prepareStudy);
   $('studyToCards').addEventListener('click', () => {
     cardFilter = { ...cardFilter, module: 'all', topic: studyTopic };
@@ -1491,6 +1630,10 @@ function bindControls() {
   document.querySelectorAll('.main-nav button').forEach((button) => button.addEventListener('click', () => setMenu(false)));
 
   document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !$('tryIt').hidden) {
+      closeTryIt();
+      return;
+    }
     if (event.key === 'Escape' && $('mainNav').classList.contains('is-open')) {
       setMenu(false);
       $('menuToggle').focus();
@@ -1528,6 +1671,6 @@ function initialize() {
 // Export pure parser/sampler functions for the repository's Node tests. The
 // browser initializes only when a document exists.
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { MODULES, TOPICS, GDQP_TOPICS, NETWORK_TOPICS, OS_TOPICS, DB_TOPICS, WEB_TOPICS, CG_TOPICS, OSS_TOPICS, ALL_TOPICS, SUBJECTS, THEME_ID, DECK_SIZE, parseQuestionBank, validateBank, chooseRoundQuestions, parseFacts, buildDeck, foldText, trimLead, splitExplanation, readCardProgress, readStudyProgress };
+  module.exports = { MODULES, TOPICS, GDQP_TOPICS, NETWORK_TOPICS, OS_TOPICS, DB_TOPICS, WEB_TOPICS, CG_TOPICS, OSS_TOPICS, PROG_TOPICS, ALL_TOPICS, SUBJECTS, THEME_ID, DECK_SIZE, parseQuestionBank, validateBank, chooseRoundQuestions, parseFacts, buildDeck, foldText, trimLead, splitExplanation, readCardProgress, readStudyProgress, decodeFactCode, sentenceSteps, tryDocument };
 }
 if (typeof document !== 'undefined') initialize();
