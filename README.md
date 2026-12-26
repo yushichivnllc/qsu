@@ -9,7 +9,7 @@ A static Vietnamese study app with eight courses:
 - **Cơ sở lập trình web (môn 05)**: 10 chủ đề từ web/HTTP, HTML, CSS, JavaScript, DOM, fetch đến accessibility, hiệu năng và bảo mật.
 - **Đồ họa máy tính (môn 06)**: 10 chủ đề từ ảnh số, màu sắc, thuật toán vẽ, biến đổi và xén hình 2D đến phép chiếu 3D, đường cong, khử mặt khuất, chiếu sáng, GPU và ray tracing.
 - **Phần mềm nguồn mở (môn 07)**: 10 chủ đề từ khái niệm, lịch sử, các bản phân phối, giấy phép bản quyền và copyleft đến cộng đồng, mô hình kinh doanh, ứng dụng trong tổ chức và công cụ Git.
-- **Nhập môn lập trình (môn 08)**: 10 chủ đề Python từ thuật toán, biến và biểu thức đến rẽ nhánh, vòng lặp, hàm, list, chuỗi, dict/set/tuple và thuật toán cơ bản; 6.000 câu trắc nghiệm với bộ flashcard 3.000 thẻ.
+- **Nhập môn lập trình (môn 08)**: 10 chủ đề bằng C từ thuật toán, biến và kiểu dữ liệu đến toán tử, rẽ nhánh, vòng lặp, hàm, mảng, chuỗi, struct/con trỏ giới thiệu và thuật toán cơ bản; 6.000 câu trắc nghiệm với bộ flashcard 3.000 thẻ.
 
 Choosing a course opens its introduction (what you will learn and the topic map) with three ways to study it:
 
@@ -204,9 +204,9 @@ The Programming count model mirrors OS:
 - Each of **10 topics** has 20 anchors and 600 items: 40 Dễ, 200 Trung bình and 360 Khó per topic.
 - Each anchor contributes 2 Dễ, 10 Trung bình and 18 Khó forms.
 - Five families are balanced at 1,200 items each: *Ghi nhớ*, *Nhận diện*, *Đảo chiều*, *Liên hệ*, *Ghép nối*.
-- These are variants of study anchors, **not 6,000 independent facts**. The eighth `code` column in `facts.tsv` is display-only for Học (Python examples with a copy button) and is ignored by the generator, so the bank stays reproducible from the first seven columns.
+- These are variants of study anchors, **not 6,000 independent facts**. The eighth `code` column in `facts.tsv` is display-only for Học (C examples with a copy button) and is ignored by the generator, so the bank stays reproducible from the first seven columns.
 
-The editable source is [`courses/prog/facts.tsv`](courses/prog/facts.tsv), with eight tab-separated columns: topic, label, prompt, answer, three pipe-separated distractors, scenario, explanation and code. References use the Python Language Reference/Tutorial, the Python standard library and *Introduction to Algorithms*. Rebuild or validate it with:
+The editable source is [`courses/prog/facts.tsv`](courses/prog/facts.tsv), with eight tab-separated columns: topic, label, prompt, answer, three pipe-separated distractors, scenario, explanation and code. References use *The C Programming Language* (Kernighan & Ritchie), the C standard (ISO/IEC 9899) and *Introduction to Algorithms*. Rebuild or validate it with:
 
 ```sh
 python3 scripts/build_prog_question_bank.py
